@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TBW — Midterm II Exam Prep &amp; Solved Past Papers</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../notes.css" />
+  </head>
+  <body>
+    <button id="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SIDEBAR
+         ═══════════════════════════════════════════════════════ -->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-header-text">
+          <div class="sidebar-course-label">Course Notes</div>
+          <div class="sidebar-title">Technical &amp; Business Writing</div>
+        </div>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search topics…"
+          onkeyup="filterContent()"
+        />
+      </div>
+
+      <ul class="nav-list" id="nav-list">
+        <li>
+          <a class="nav-module-link" href="./1- Technical Communication in the Workplace.html">
+            <span class="nav-num">01</span>Technical Communication in the Workplace
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./2- Correspondence.html">
+            <span class="nav-num">02</span>Correspondence
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./3- Presentations.html">
+            <span class="nav-num">03</span>Presentations &amp; Delivery
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./4- Exam Prep Midterm I.html">
+            <span class="nav-num">04</span>Exam Prep: Midterm I
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./5- Technical Research.html">
+            <span class="nav-num">05</span>Technical Research &amp; IEEE
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./6- Formatting Reports and Proposals.html">
+            <span class="nav-num">06</span>Formatting Reports &amp; Proposals
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./7- Reports for Information and Analysis.html">
+            <span class="nav-num">07</span>Reports for Information &amp; Analysis
+          </a>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <span>8. Midterm II Preparation</span>
+            <span class="chevron">▼</span>
+          </div>
+          <ul class="nav-sublist">
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-1')" class="active">
+                <span class="nav-num">01</span>Mid 2 Fast-Track Cheat Sheet
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-2')">
+                <span class="nav-num">02</span>Master Document Layout Templates
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-3')">
+                <span class="nav-num">03</span>Solved Past Papers: 20-Mark Reports
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-4')">
+                <span class="nav-num">04</span>Solved Past Papers: Case Studies
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-5')">
+                <span class="nav-num">05</span>Solved Past Papers: Abstract Writing
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN CONTENT AREA
+         ═══════════════════════════════════════════════════════ -->
+    <div id="main-content">
+      <div class="module-container">
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 1: MID 2 FAST-TRACK CHEAT SHEET
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-1">
+          <h2><span class="topic-num">1</span>Midterm II Fast-Track Cheat Sheet: High-Yield Summary (Chapters 9, 10 &amp; 11)</h2>
+
+          <p>
+            This rapid-review cheat sheet condenses the entire Midterm II syllabus into an ultra-concise, high-yield reference guide. Use this page for last-minute revision before entering the exam room.
+          </p>
+
+          <div class="definition">
+            <div class="callout-label">Syllabus Overview: FAST Midterm II</div>
+            <strong>Chapters Covered:</strong> Chapter 9 (Technical Research), Chapter 10 (Formatting Reports &amp; Proposals), and Chapter 11 (Reports for Information &amp; Analysis).<br>
+            <strong>Question Archetypes:</strong> (1) Writing Documents (Informal Reports &amp; Proposals: 20 Marks), (2) Case Study (5–10 Marks), (3) Short Answers &amp; Abstract Reordering (5–10 Marks), and (4) MCQs. Total marks: 30 or 35.
+          </div>
+
+          <h3>1. Chapter 9: Technical Research Foundations</h3>
+          <ul>
+            <li><strong>Primary Research:</strong> First-hand empirical data collected directly for the study (Surveys, Questionnaires, User Interviews, Field Observations, Laboratory Experiments, Prototype Testing).</li>
+            <li><strong>Secondary Research:</strong> Published data collected by someone else (Books, Peer-Reviewed Journals, Whitepapers, Statistics, Government Databases, Company Directories).</li>
+            <li><strong>Quantitative vs. Qualitative:</strong>
+              <ul>
+                <li><em>Quantitative:</em> Numerical data, measurable metrics (percentages, compilation latency, failure rates, downtime hours). Judged by <strong>validity</strong> (measures what it claims to measure) and <strong>reliability</strong> (repeatable with identical results).</li>
+                <li><em>Qualitative:</em> Subjective, thematic descriptive data (interview quotes, sentiment feedback, user behavior observations). Analyzed via coding themes (e.g., using NVivo).</li>
+              </ul>
+            </li>
+            <li><strong>Four Survey Question Types:</strong>
+              <ol>
+                <li><em>Open-Ended:</em> Qualitative, free text (e.g., <em>"What primary obstacle do you face when compiling code in Lab 2?"</em>).</li>
+                <li><em>Dichotomous / Closed:</em> Two choices (e.g., <em>"Have you experienced projector freezing during lectures? [Yes / No]"</em>).</li>
+                <li><em>Multiple-Choice:</em> Bounded categorical options (e.g., <em>"Which operating system do you use on your personal laptop? [Windows / macOS / Linux]"</em>).</li>
+                <li><em>Likert-Scale / Rating:</em> Graduated ordinal agreement (e.g., <em>"The library study area provides adequate quiet space: [1-Strongly Disagree to 5-Strongly Agree]"</em>).</li>
+              </ol>
+            </li>
+            <li><strong>Academic Integrity:</strong>
+              <ul>
+                <li><em>Plagiarism:</em> Submitting another's intellectual work or words without attribution.</li>
+                <li><em>Patchwriting:</em> Copying text and substituting a few synonyms while preserving syntax—<strong>this is plagiarism!</strong> You must read, close the source, re-write from conceptual understanding, and cite.</li>
+                <li><em>Common Knowledge:</em> Universally established facts (e.g., "Water boils at 100°C at sea level") do not require citation. All other ideas, statistics, figures, and direct quotes require IEEE citation.</li>
+                <li><em>GenAI Tools:</em> AI tools hallucinate citations. <strong>Always verify</strong> that the referenced journal paper physically exists before citing it.</li>
+              </ul>
+            </li>
+            <li><strong>IEEE Citation Rules:</strong>
+              <ul>
+                <li>Numeric brackets in line with text: <code>[1]</code>, <code>[1], [2]</code>, <code>[3]–[5]</code>, <code>[8], [10], [13]–[17]</code>.</li>
+                <li>Multiple authors in text: <code>Fan et al. [4]</code> (or omit author name and write <code>In [4]...</code>).</li>
+                <li>Reference list order: Ordered <strong>numerically in sequence of appearance</strong>, NOT alphabetically!</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3>2. Chapter 10: Formatting Reports &amp; Proposals</h3>
+          <ul>
+            <li><strong>Informal Report (1–4 pages):</strong> Addressed to immediate internal or external readers. Uses Memo or Letter format. Headings do all navigational work. Zero front/back matter.</li>
+            <li><strong>Formal Report (5–50+ pages):</strong> Modular apparatus designed for permanent archiving and broad executive stakeholders. Contains Front Matter (Transmittal, Executive Summary, TOC), Body, and Back Matter (Appendices, References).</li>
+            <li><strong>Three Often-Confused Parts:</strong>
+              <ul>
+                <li><em>Transmittal Letter:</em> 1 page, hands over the document, states authorization, expresses thanks.</li>
+                <li><em>Executive Summary / Abstract:</em> 1 page standalone synthesis, states findings and <strong>recommendations upfront</strong> for busy decision-makers.</li>
+                <li><em>Introduction:</em> Sets context, problem, scope, and reading plan. <strong>Never reveals recommendations!</strong></li>
+              </ul>
+            </li>
+            <li><strong>Three Types of Proposals:</strong>
+              <ul>
+                <li><em>Solicited Proposal:</em> Requested by a supervisor or client via an RFP or internal audit mandate. Focuses on strict compliance with specifications.</li>
+                <li><em>Unsolicited Proposal:</em> Proactively initiated by the author. Must first convince the reader that an expensive hidden problem exists before pitching the solution.</li>
+                <li><em>Grant Proposal:</em> Submitted to external funding foundations/councils adhering to published criteria and demonstrating societal return on investment.</li>
+              </ul>
+            </li>
+            <li><strong>Three Proposal Pillars:</strong> Technical Plan (methodology), Management Plan (personnel and milestones), Cost Proposal (itemized budget table with units and contingency).</li>
+          </ul>
+
+          <h3>3. Chapter 11: Reports for Information &amp; Analysis</h3>
+          <ul>
+            <li><strong>Four Core Informal Reports:</strong>
+              <ol>
+                <li><em>Equipment Evaluation:</em> Evaluates machinery against criteria to recommend Retain, Repair, or Replace.</li>
+                <li><em>Problem Analysis:</em> Diagnoses root causes of operational bottlenecks and evaluates multi-option fixes.</li>
+                <li><em>Progress Report:</em> Tracks ongoing project lifecycle (Work Completed, Work in Progress, Work Scheduled, Variance Analysis).</li>
+                <li><em>Activity Report:</em> Summarizes routine periodic tasks or specific site events without project end-dates.</li>
+              </ol>
+            </li>
+            <li><strong>The ABC Structure:</strong> Abstract (Introductory Summary upfront), Body (Factual details &amp; calculations under numbered headings), and Conclusion (Actionable recommendations &amp; call to action).</li>
+            <li><strong>Abstract Essentials (5 Components):</strong>
+              <ol>
+                <li><em>Background:</em> Context and significance (1–2 sentences).</li>
+                <li><em>Aim:</em> Research objective and scope (1–2 sentences).</li>
+                <li><em>Methodology:</em> Approach, sample size, models, tools (2–3 sentences).</li>
+                <li><em>Findings:</em> Concrete quantitative metrics, percentages, gains (2–3 sentences).</li>
+                <li><em>Conclusion:</em> Real-world impact and future directions (1–2 sentences).</li>
+                <li><em>Keywords:</em> <strong>Strictly 5 to 7 terms</strong> on a separate line (3 marks!).</li>
+              </ol>
+            </li>
+          </ul>
+
+          <div class="note-box">
+            <div class="callout-label">Formula: Downtime Share and Financial Impact</div>
+            <p>
+              $$\text{Share of Downtime (\%)} = \left(\frac{\text{Device Downtime Hours}}{\text{Total Fleet Downtime Hours}}\right) \times 100$$
+              $$\text{Downtime Cost} = \text{Total Downtime Hours} \times \text{Hourly Operating Loss (PKR)}$$
+              <em>Example:</em> Van 2 downtime = 40 hrs; Total downtime = 52 hrs; Hourly cost = PKR 5,000.<br>
+              $$\text{Share} = (40 / 52) \times 100 = 76.9\% \approx 77\%$$
+              $$\text{Cost} = 52 \times 5,000 = \text{PKR } 260,000$$
+            </p>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: Which of the following is primary research? A) Reading an online blog review, B) Quoting an equipment datasheet, C) Logging server temperatures during a 4-week internal test, D) Citing a newspaper article.</summary>
+            <p><strong>Answer:</strong> <strong>C.</strong> Logging server temperatures during your own 4-week workshop test. You collected this data first-hand for this specific study. A, B, and D are secondary sources.</p>
+          </details>
+
+          <details>
+            <summary>Q2: A student writes: "Sales plummeted 14% following the price adjustment." In technical report anatomy, what is this sentence?</summary>
+            <p><strong>Answer:</strong> A <strong>Finding (Fact)</strong>. It states an empirical piece of data. A conclusion would state what the drop implies (e.g., "The price increase exceeded customer willingness to pay"), and a recommendation would propose what to do (e.g., "Roll back price to PKR 150").</p>
+          </details>
+
+          <details>
+            <summary>Q3: How many keywords must be provided in an abstract to receive full marks according to the official FAST rubric?</summary>
+            <p><strong>Answer:</strong> <strong>Between 5 and 7 keywords</strong>. Providing fewer than 5 or more than 7 results in penalty deductions under the 3.0-mark keywords rubric criterion.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 1 Key Takeaways</h4>
+            <ul>
+              <li>Informal reports rely on Memo or Letter headers, ABC structure, and headings rather than formal front matter.</li>
+              <li>Proposals persuade decision-makers using three pillars: Technical solution, Management plan, and Itemized budget.</li>
+              <li>Always quantify findings: compute totals, shares (%), and costs in Pakistani Rupees (PKR).</li>
+              <li>Abstracts require 5 components (Background, Aim, Methodology, Findings, Conclusion) plus 5–7 domain keywords.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 2: MASTER DOCUMENT LAYOUT TEMPLATES
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-2" style="display: none;">
+          <h2><span class="topic-num">2</span>Master Document Layout Templates: Memos, Letters, Proposals &amp; Abstracts</h2>
+
+          <p>
+            When sitting for Midterm II, you should not waste cognitive energy pondering layout structure. Memorize these four standard layout templates to guarantee maximum rubric points for Format, Subject, Readability, and Content.
+          </p>
+
+          <h3>Template 1: Informal Memo Report (Internal)</h3>
+          <p>
+            <em>Use when writing to an internal university official (Director, Dean, HoD, Academic Manager) or corporate supervisor.</em>
+          </p>
+
+          <div class="example">
+            <div class="callout-label">Universal Memo Report Template</div>
+            <pre><code>MEMORANDUM
+
+TO:        [Recipient Name], [Official Recipient Title], [Department / Organization]
+FROM:      [Your Name], [Your Role / Title / Student Committee]
+DATE:      [Full Date, e.g., November 2, 2026]
+SUBJECT:   [Document Type]: [Specific Problem / Equipment] and [Action Taken / Recommended]
+
+INTRODUCTORY SUMMARY
+[Paragraph 1: State the clear purpose of the report, the investigative background or authorization, 
+the time window of observation, and the primary high-level recommendation upfront. State the bottom-line 
+cost and operational impact immediately.]
+
+1. SCOPE AND EVALUATION METHODOLOGY
+[Explain criteria used to evaluate the issue, sample sizes, testing periods, or benchmark standards. 
+Establish the objective framework before presenting raw observations.]
+
+2. FACTUAL FINDINGS AND DATA ANALYSIS
+2.1 [Subtopic 1: Primary Operational Failure or Trend]
+[Present empirical findings with specific figures, percentages, and observed user impacts.]
+
+2.2 [Subtopic 2: Root-Cause Technical Factor]
+[Explain technical bottlenecks, hardware limitations, or procedural errors.]
+
+Table 1: [Descriptive Title of the Audit or Performance Comparison]
+┌────────────────────────┬────────────────┬───────────────────┬───────────────────────┐
+│ Category / Location    │ Metric A (Hrs) │ Metric B (%)      │ Failure Mode / Status │
+├────────────────────────┼────────────────┼───────────────────┼───────────────────────┤
+│ [Entity 1]             │ [Data]         │ [Data]            │ [Specific Issue]      │
+│ [Entity 2]             │ [Data]         │ [Data]            │ [Specific Issue]      │
+└────────────────────────┴────────────────┴───────────────────┴───────────────────────┘
+
+3. COST AND FEASIBILITY ANALYSIS
+[Provide an itemized budget table with clear quantities, unit rates in PKR, and total investment.]
+
+4. ACTIONABLE RECOMMENDATIONS
+Based on the empirical findings, we recommend the following phased actions:
+  1. [Immediate Action Step]: [Who does it, what is done, and by what specific deadline].
+  2. [Secondary Action Step]: [Longer-term policy, maintenance contract, or training overhaul].
+  3. [Administrative Action]: [Call to action requesting approval, voucher sign-off, or meeting].
+
+[Polite closing sentence offering further briefing upon request.]</code></pre>
+          </div>
+
+          <h3>Template 2: Informal Letter Report (External)</h3>
+          <p>
+            <em>Use when addressing a third-party client, external donor, government director, or vendor.</em>
+          </p>
+
+          <div class="example">
+            <div class="callout-label">Universal Letter Report Template (Block Format)</div>
+            <pre><code>[INSTITUTIONAL LETTERHEAD OR SENDER ADDRESS]
+FAST National University of Computer and Emerging Sciences
+Lahore Campus, Block B, Faisal Town, Lahore, Pakistan
+
+[Date, e.g., October 25, 2026]
+
+[Recipient Name], [Title]
+[Recipient Organization]
+[Street Address / Campus]
+[City, Country]
+
+SUBJECT: [Document Type]: [Specific Subject of Investigation]
+
+Dear [Honorific and Surname, e.g., Dr. Summaira]:
+
+INTRODUCTORY SUMMARY
+The purpose of this report is to evaluate [subject] and propose feasible improvements to enhance 
+[operational outcome]. Our team conducted surveys, stakeholder interviews, and on-site observations. 
+Findings indicate that while [subject] serves as a vital resource, several key issues—such as [Problem A] 
+and [Problem B]—compromise effectiveness. We recommend [Primary Recommendation] at an estimated cost of 
+[PKR Amount].
+
+1. CURRENT STATE AND FACTUAL FINDINGS
+1.1 [First Major Finding Area]
+[Discuss factual survey percentages and observations under clear run-in headings.]
+
+1.2 [Second Major Finding Area]
+[Discuss secondary findings, connectivity limitations, or equipment bottlenecks.]
+
+2. EVALUATION AND FINANCIAL IMPLICATIONS
+[Present comparative metrics and cost projections.]
+
+3. RECOMMENDATIONS AND NEXT STEPS
+We propose that the administration implement the following remediation steps:
+  1. [Step 1 with timeline].
+  2. [Step 2 with timeline].
+
+We believe these targeted investments will significantly boost user satisfaction and institutional performance. 
+We welcome the opportunity to discuss these findings in detail at your convenience.
+
+Sincerely,
+
+[Handwritten Signature]
+
+[Your Name]
+[Your Professional Title / Committee Role]
+Enclosure: [List attached detailed datasheets or survey forms if applicable]</code></pre>
+          </div>
+
+          <h3>Template 3: Informal Proposal Memo (ABC Structure)</h3>
+          <p>
+            <em>Use when proposing a student-led initiative, software system, or lab upgrade to management.</em>
+          </p>
+
+          <div class="example">
+            <div class="callout-label">Universal Proposal Memo Template</div>
+            <pre><code>MEMORANDUM
+
+TO:        [Executive Name], [Director / Dean Title]
+FROM:      [Your Name], [Your Leadership Role / Committee]
+DATE:      [Date]
+SUBJECT:   Proposal: Implementation of [Proposed Program / Software System] at [Institution]
+
+INTRODUCTORY SUMMARY (ABSTRACT)
+This proposal outlines the implementation of [Project Name] to address [Core Crisis/Need] among [Target 
+Audience]. Empirical research and campus surveys confirm that [State metric, e.g., 42% of students struggle 
+with prerequisite programming courses]. By establishing [Proposed Solution], the university can enhance 
+retention by an estimated [X%], improve course pass rates, and foster collaborative engagement. We request 
+an initial seed budget of PKR [Total Amount] to launch a pilot program for the upcoming semester.
+
+1. STATEMENT OF NEED AND FACTUAL JUSTIFICATION
+[Present quantitative data proving the problem exists: student dropout rates, failure percentages, or 
+untested safety procedures. Cite external benchmark data showing why the solution works.]
+
+2. TECHNICAL AND OPERATIONAL LOGISTICS
+2.1 System Architecture / Program Workflow
+[Explain step-by-step how the program or software will operate on a daily basis.]
+
+2.2 Administrative Requirements and Facility Allocation
+[Detail room bookings, timetable scheduling, faculty supervisory oversight, and verification protocols.]
+
+3. PERSONNEL AND MANAGEMENT ROSTER
+  • Project Director: [Name/Role] — Responsible for overall milestone delivery and budget auditing.
+  • Lead Coordinators: [Names/Roles] — Responsible for student scheduling, training, and reporting.
+
+4. IMPLEMENTATION SCHEDULE AND MILESTONES
+┌──────────────────────┬────────────────────────────────────────────────┬─────────────────────┐
+│ Phase / Milestone    │ Key Deliverables / Tasks                       │ Completion Deadline │
+├──────────────────────┼────────────────────────────────────────────────┼─────────────────────┤
+│ Phase 1: Preparation │ Recruitment of tutors / software environment   │ Month 1, Week 2     │
+│ Phase 2: Pilot Launch│ Deployment across 3 pilot sections / user testing│ Month 2, Week 1     │
+│ Phase 3: Evaluation  │ Mid-semester audit and performance survey      │ Month 3, Week 4     │
+└──────────────────────┴────────────────────────────────────────────────┴─────────────────────┘
+
+5. ITEMIZED BUDGET JUSTIFICATION
+[Itemized table covering Hardware, Software, Personnel Stipends, Contingency, and Grand Total].
+
+6. CONCLUSION AND CALL TO ACTION
+Implementing [Project Name] represents a proactive, high-yield investment in institutional excellence. 
+Upon your written endorsement, our committee will initiate recruitment on [Date]. Please sign below to 
+authorize program commencement.</code></pre>
+          </div>
+
+          <h3>Template 4: Standalone Research Abstract (5 Components)</h3>
+          <div class="example">
+            <div class="callout-label">Sentence-Stem Abstract Framework</div>
+            <p>
+              <code>[Component 1: Background]</code> In modern [domain], [core subject] is recognized as an indispensable enabler of [industry benefit], yet [specific gap or challenge] remains inadequately addressed.<br>
+              <code>[Component 2: Aim / Problem]</code> This study investigates the impact of [intervention/system] on [target problem] within [context/scope].<br>
+              <code>[Component 3: Methodology]</code> Employing a [qualitative / quantitative / mixed-methods] approach, the researchers evaluated [sample size/corpus] using [specific tools, algorithms, or statistical packages].<br>
+              <code>[Component 4: Findings]</code> Empirical results demonstrate that [Key Metric 1, e.g., latency fell by 42%], while [Key Metric 2, e.g., accuracy reached 94.6%], significantly outperforming traditional methods.<br>
+              <code>[Component 5: Conclusion]</code> Consequently, adopting [proposed framework] offers a viable pathway for [practical outcome], with future research warranted in [future direction].<br>
+              <code>[Keywords]</code> <strong>Keywords:</strong> Term 1, Term 2, Term 3, Term 4, Term 5, Term 6. (Strictly 5–7 terms).
+            </p>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: In Template 1, why must the "Cost and Feasibility Analysis" precede the "Actionable Recommendations"?</summary>
+            <p><strong>Answer:</strong> Because executive recommendations must be grounded in financial reality. Stating costs first proves that the recommended actions are affordable, justifiable, and within budgetary limits before requesting executive authorization.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What visual element separates the Memo header from the body in standard professional layout?</summary>
+            <p><strong>Answer:</strong> A clean horizontal rule (or two line breaks with a solid border line) directly following the <code>SUBJECT:</code> line, visually demarcating administrative routing fields from analytical content.</p>
+          </details>
+
+          <details>
+            <summary>Q3: Why should Template 4's keywords be separated by commas rather than bullets or semicolons?</summary>
+            <p><strong>Answer:</strong> Standard IEEE and academic indexing conventions mandate that keywords appear on a single horizontal line separated by commas to facilitate automated keyword indexing and metadata extraction in digital libraries.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 2 Key Takeaways</h4>
+            <ul>
+              <li>Use the 4 standard templates to structure your exam answers without hesitation.</li>
+              <li>Memos use standard four-field routing headers; Letters use letterhead, inside address, and salutation with colon.</li>
+              <li>Proposals require three core sections: Technical specs, Administrative logistics, and an Itemized budget table.</li>
+              <li>Always append strictly 5–7 keywords on a dedicated line beneath your abstract.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 3: SOLVED PAST PAPERS: 20-MARK REPORTS
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-3" style="display: none;">
+          <h2><span class="topic-num">3</span>Complete Solved Past Papers: 20-Mark Reports &amp; Proposals</h2>
+
+          <p>
+            This topic presents full, authentic model solutions for every major 20-mark writing prompt appearing in FAST-NUCES Midterm II past exams. Each solution is engineered to score 20/20 against the official grading rubric.
+          </p>
+
+          <!-- ── MODEL 1 ── -->
+          <h3>Model 1: Multimedia Equipment Evaluation Memo (Fall 2025 Exam)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Prompt (Fall 2025, 20 Marks)</div>
+            Your university's administration is considering upgrading classroom multimedia equipment (projectors, speakers, audio-visual systems) in use for over 3 years. Mixed reports cite poor sound in large rooms and display issues with modern laptops. After a 1-month evaluation across lecture halls and seminar rooms, write an informal memo report addressed to Academic Manager Usama Zafar summarizing equipment performance and recommending whether to retain, repair, or replace the systems.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Full Solved Solution: Fall 2025 (20/20 Marks)</div>
+            <pre><code>MEMORANDUM
+
+TO:        Usama Zafar, Academic Manager, FAST-NUCES Lahore
+FROM:      Ahmad Bilal, Lead Teaching Assistant &amp; Media Committee Coordinator
+DATE:      November 1, 2025
+SUBJECT:   Equipment Evaluation: Classroom Multimedia Performance and Capital Upgrade Plan
+
+INTRODUCTORY SUMMARY
+This report delivers an objective evaluation of existing classroom multimedia equipment following a 
+30-day testing phase (October 1–30, 2025) and presents budget recommendations for the upcoming semester. 
+Our committee monitored audio-visual systems across six large lecture halls (120+ seats) and eight seminar 
+rooms (40 seats). While seminar room systems perform reliably, lecture hall systems suffer severe acoustic 
+distortion and bulb degradation, causing an average of 11.2 hours of weekly instructional downtime. We 
+recommend retaining seminar room equipment, executing minor audio recabling, and replacing aging lecture 
+hall projectors with modern high-lumen laser systems at a total investment of PKR 635,000.
+
+1. EVALUATION CRITERIA
+Equipment was evaluated across four functional parameters:
+  1. Optical Output: Minimum 4,000 ANSI lumens required for clear code visibility in large halls.
+  2. Acoustic Intelligibility: Sound pressure levels &gt;70 dB with zero clipping across all seating tiers.
+  3. Device Interoperability: Direct HDMI/USB-C connection latency under 20 seconds without external dongles.
+  4. Operational Reliability: MTBF exceeding 100 hours of continuous classroom operation.
+
+2. PERFORMANCE AUDIT AND FACTUAL FINDINGS
+2.1 Audio Deficiencies in Large Lecture Halls
+  • Acoustic Clipping: Built-in wall speakers in Lecture Halls 1, 3, and 5 exhibited severe harmonic 
+    distortion at volume levels above 55%. In a survey of 140 enrolled students, 79% seated in rows 8–15 
+    reported inability to understand audio from recorded guest lectures.
+  • Wireless Microphone Dropout: Legacy 2.4 GHz lapel transmitters suffered radio-frequency interference 
+    from campus Wi-Fi access points, causing periodic 10-second audio dropouts during lectures.
+
+2.2 Optical Degradation and Port Compatibility
+  • Faded Metal-Halide Bulbs: Projectors in Lecture Halls 2 and 4 have exceeded 3,500 operating hours, 
+    degrading lumen output by 45%. Syntax highlighting in dark-themed IDEs is illegible in ambient light.
+  • Legacy VGA Cabling: 84% of faculty use laptops lacking analog VGA ports. The absence of native 
+    USB-C/HDMI switchers caused 26 documented class disruptions due to faulty adapter handshakes.
+
+Table 1: 30-Day Classroom Multimedia Audit Summary
+┌───────────────────┬──────────────┬───────────────────┬────────────────────┬─────────────────────┐
+│ Facility Type     │ Units Tested │ Weekly Downtime   │ Faculty Pass Rate  │ Primary Bottleneck  │
+├───────────────────┼──────────────┼───────────────────┼────────────────────┼─────────────────────┤
+│ Seminar Rooms     │ 8 rooms      │ 1.5 hours / week  │ 87.5% (Acceptable) │ Loose Wall Faceplate│
+│ Lecture Halls     │ 6 halls      │ 11.2 hours / week │ 33.3% (Critical)   │ Dim Bulbs &amp; Clipping│
+└───────────────────┴──────────────┴───────────────────┴────────────────────┴─────────────────────┘
+
+3. COST AND LIFECYCLE REPAIR VS. REPLACE ANALYSIS
+Repairing existing lecture hall projectors requires replacing six specialized bulbs at PKR 35,000 each 
+(PKR 210,000), which provides only a short-term 8-month fix without solving port compatibility. Transitioning 
+to modern solid-state laser projection systems eliminates ongoing lamp replacements for 20,000 hours.
+
+Table 2: Proposed Capital Modernization Budget
+┌─────────────────────────────────────────┬──────────┬─────────────────┬──────────────────────┐
+│ Equipment / Service Item                │ Quantity │ Unit Price (PKR)│ Subtotal (PKR)       │
+├─────────────────────────────────────────┼──────────┼─────────────────┼──────────────────────┤
+│ Epson PowerLite 5,000-Lumen Laser Proj. │ 3 units  │ 155,000         │ 465,000              │
+│ Powered Wall-Mount PA Column Speakers   │ 3 pairs  │ 38,000          │ 114,000              │
+│ Tethered 4K USB-C / HDMI Lectern Hubs   │ 6 units  │ 6,000           │ 36,000               │
+│ Cabling, Mounting &amp; Acoustic Balancing  │ Fixed    │ —               │ 20,000               │
+├─────────────────────────────────────────┴──────────┴─────────────────┼──────────────────────┤
+│ Total Capital Expenditure Required:                                  │ PKR 635,000          │
+└──────────────────────────────────────────────────────────────────────┴──────────────────────┘
+
+4. RECOMMENDATIONS AND ACTION PLAN
+To prepare campus facilities for Spring 2026 instruction, we recommend the following phased steps:
+  1. Authorize Lecture Hall Replacement: Procure and install three laser projector and speaker packages 
+     for Lecture Halls 1, 3, and 5 before December 22, 2025.
+  2. Retain and Service Seminar Units: Retain all eight seminar room projectors; authorize internal IT 
+     technicians to fasten loose HDMI faceplates at an estimated cost under PKR 10,000.
+  3. Deploy Tethered Adapter Hubs: Permanently tether multi-port USB-C hubs to all podium lecterns.
+
+Please sign the attached capital expenditure voucher to initiate procurement prior to semester break.</code></pre>
+          </div>
+
+          <!-- ── MODEL 2 ── -->
+          <h3>Model 2: Student-Led Peer Tutoring Informal Proposal (Fall 2024 Exam)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Prompt (Fall 2024 / Spring 2024, 20 Marks)</div>
+            Write an informal proposal addressed to Dr. Amir Masood, Director of Student Affairs, suggesting the creation of a student-led peer tutoring program at FAST-NUCES Lahore. Use the ABC format: introduction explaining purpose and benefits, overall idea focusing on logistics and administrative requirements, conclusion with future benefits and perspectives. Support with factual data/research on peer tutoring in academic performance and retention.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Full Solved Solution: Fall 2024 (20/20 Marks)</div>
+            <pre><code>MEMORANDUM
+
+TO:        Dr. Amir Masood, Director of Student Affairs, FAST-NUCES Lahore
+FROM:      Zainab Mustafa, Vice President, Academic Welfare Society
+DATE:      November 2, 2024
+SUBJECT:   Proposal: Student-Led Peer Tutoring Initiative for Undergraduate CS &amp; SE Programs
+
+INTRODUCTORY SUMMARY (ABSTRACT)
+This proposal outlines the establishment of a structured Student-Led Peer Tutoring Program at FAST-NUCES 
+Lahore to support freshmen and sophomore students experiencing academic difficulty in foundational computing 
+courses (Programming Fundamentals, Object-Oriented Programming, and Discrete Structures). Academic research 
+indicates that structured peer-assisted learning enhances course pass rates by 18–24% and significantly 
+reduces first-year attrition. By mobilizing high-achieving senior students under faculty supervision, the 
+university can provide accessible, low-anxiety academic support, elevate student retention, and reinforce 
+institutional community. We request administrative approval and an operating seed grant of PKR 195,000 to 
+launch an 8-week pilot program for the Spring 2025 semester.
+
+1. STATEMENT OF NEED AND FACTUAL JUSTIFICATION
+Freshman academic transition at FAST-NUCES presents severe challenges in rigorous introductory programming 
+sequences. Departmental grade distributions from the past academic year reveal alarming attrition:
+  • High D/F/Withdrawal Rates: In Fall 2023, 27.4% of enrolled students in Programming Fundamentals 
+    received grades of D+ or lower, triggering academic warning probation for 86 freshmen.
+  • Reluctance to Approach Faculty: A campus-wide survey conducted by our society (n = 210 freshmen) revealed 
+    that 64% of struggling students feel intimidated asking questions during formal faculty office hours, 
+    whereas 91% stated they would readily attend walk-in help sessions conducted by senior peers.
+  • Research-Backed Effectiveness: Published studies in the Journal of Higher Education confirm that 
+    peer tutoring programs increase student course completion rates by 21% and foster higher overall 
+    satisfaction and retention among undergraduate STEM cohorts.
+
+2. PROGRAM ARCHITECTURE AND OPERATIONAL LOGISTICS
+The program will operate on a structured, hybrid walk-in and appointment framework:
+  • Tutor Recruitment Criteria: Senior students (6th–8th semester) with a minimum CGPA of 3.50 and an 'A' 
+    grade in target courses will be recruited and vetted by course instructors.
+  • Physical Facility: Allocate Seminar Rooms B-102 and B-104 on weekdays between 3:30 PM and 6:30 PM 
+    (low classroom utilization window) for drop-in study tables.
+  • Administrative Oversight: Each target course will have one assigned faculty advisor from the Computer 
+    Science Department to inspect weekly tutor logs and approve pedagogical lesson plans.
+  • Digital Attendance and Logging: Tutors will log student attendance, topic areas covered, and difficulty 
+    ratings using a Google Forms / QR check-in dashboard to generate transparent weekly analytics.
+
+Table 1: Operational Milestone Schedule (Spring 2025 Pilot)
+┌──────────────────────┬────────────────────────────────────────────────┬─────────────────────┐
+│ Phase / Milestone    │ Key Deliverables / Tasks                       │ Completion Target   │
+├──────────────────────┼────────────────────────────────────────────────┼─────────────────────┤
+│ Phase 1: Setup       │ Faculty liaison meetings &amp; tutor applications  │ January 10, 2025    │
+│ Phase 2: Training    │ 2-day pedagogy &amp; ethical tutoring workshop     │ January 20, 2025    │
+│ Phase 3: Launch      │ Tutoring sessions commence across 3 courses    │ February 3, 2025    │
+│ Phase 4: Mid-Review  │ Analysis of Midterm I exam results &amp; feedback │ March 28, 2025      │
+│ Phase 5: Final Audit │ Program outcome report submitted to Director   │ May 20, 2025        │
+└──────────────────────┴────────────────────────────────────────────────┴─────────────────────┘
+
+3. ITEMIZED BUDGET JUSTIFICATION
+To attract dedicated, high-performing student tutors and maintain professional standards, tutors will 
+receive an hourly honorarium:
+
+Table 2: Proposed 8-Week Pilot Operating Budget
+┌─────────────────────────────────────────┬──────────┬─────────────────┬──────────────────────┐
+│ Expense Description                     │ Quantity │ Unit Rate (PKR) │ Subtotal (PKR)       │
+├─────────────────────────────────────────┼──────────┼─────────────────┼──────────────────────┤
+│ Peer Tutor Honoraria (6 Tutors)         │ 6 tutors │ 25,000 / term   │ 150,000              │
+│ Tutor Training Workshops &amp; Materials    │ Lump-sum │ —               │ 15,000               │
+│ Promotion, Flyers &amp; Rollup Banners      │ 4 sets   │ 3,750           │ 15,000               │
+│ Program Contingency Reserve Fund        │ Fixed    │ —               │ 15,000               │
+├─────────────────────────────────────────┴──────────┴─────────────────┼──────────────────────┤
+│ Total Operating Investment Required:                                 │ PKR 195,000          │
+└──────────────────────────────────────────────────────────────────────┴──────────────────────┘
+
+4. FUTURE PERSPECTIVES AND INSTITUTIONAL RETURN
+Beyond immediate grade improvement, the Peer Tutoring Program delivers profound institutional benefits:
+  • Enhanced Freshman Retention: Reducing course failure rates directly increases tuition retention and 
+    reduces delayed graduation backlogs.
+  • Leadership Development: Senior tutors gain invaluable pedagogical, communication, and leadership skills 
+    that enhance their employability upon graduation.
+  • Scalability: Following a successful Spring 2025 pilot, the framework can effortlessly scale to cover 
+    Mathematics, Physics, and Electrical Engineering departments.
+
+5. ACTION REQUEST
+We kindly request your formal approval of the program charter and authorization of the PKR 195,000 pilot 
+grant. Upon your approval, tutor recruitment notices will be posted across campus portals on December 1, 2024.</code></pre>
+          </div>
+
+          <!-- ── MODEL 3 ── -->
+          <h3>Model 3: Common Room Equipment Evaluation Report (Fall 2023 Exam)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Prompt (Fall 2023, 20 Marks)</div>
+            You are the Student Representative of the Campus Committee at FAST-NUCES Lahore. You have been tasked with overseeing the setup of a recreational area (Common Room for boys and girls). Write an Equipment Evaluation Report to Director Dr. Hammad Naveed about current appliances in use (toaster, coffee maker), outlining performance, user-friendliness, suitability, student preferences, and potential purchase of additional equipment (exercise machines).
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Full Solved Solution: Fall 2023 (20/20 Marks)</div>
+            <pre><code>MEMORANDUM
+
+TO:        Dr. Hammad Naveed, Director, FAST-NUCES Lahore
+FROM:      Usman Khalid, Student Representative, Campus Recreational Committee
+DATE:      November 8, 2023
+SUBJECT:   Equipment Evaluation: Common Room Appliances and Recreational Facility Expansion
+
+INTRODUCTORY SUMMARY
+This report evaluates the performance, user-friendliness, and operational suitability of existing food-prep 
+appliances in the campus common rooms (Boys' and Girls' Recreational Lounges) and outlines equipment expansion 
+requirements for the Spring 2024 term. Over a 3-week observational audit coupled with a student survey 
+(n = 310), our committee determined that current domestic-grade toasters and drip coffee makers are failing 
+under high campus demand, causing electrical trip incidents and 45-minute queues during peak break hours. We 
+recommend replacing domestic appliances with heavy-duty commercial food units and allocating dedicated floor 
+space for low-maintenance cardio exercise equipment at a total investment of PKR 520,000.
+
+1. EVALUATION CRITERIA
+Appliances were assessed against four criteria vital to a shared student lounge:
+  1. Throughput Capacity: Capable of servicing &gt;50 students per hour during the 1:00–2:00 PM common break.
+  2. Durability and Maintenance: Commercial-grade heating elements and stainless-steel housing resistant 
+     to continuous operation.
+  3. Hygiene and Ease of Cleaning: Removable crumb trays, washable filter assemblies, and anti-scald safety.
+  4. Electrical Safety Compliance: Grounded 3-pin wiring with overload circuit protection.
+
+2. CURRENT APPLIANCE PERFORMANCE AUDIT
+2.1 Toaster Performance Bottlenecks
+  • Domestic Capacity Limits: The existing 2-slice domestic toasters take 3.5 minutes per cycle, producing 
+    a maximum throughput of only 34 slices per hour. During peak lunch intervals, queues regularly exceed 
+    18 students, causing class tardiness.
+  • Heating Element Burnout: Due to continuous back-to-back operation, internal nichrome wires in the Boys' 
+    Lounge toaster warped, causing bread jamming and repeated short-circuit trips on the 2nd-floor breaker.
+
+2.2 Coffee Maker Deficiencies
+  • Glass Carafe Breakage: The current domestic drip coffee maker uses a fragile glass carafe that has 
+    shattered twice over the semester, posing serious burn and laceration risks.
+  • Maintenance Overhead: Unfiltered hard water has caused heavy calcium scaling inside water conduits, 
+    reducing dispensing speed by 60% and producing bitter, unpalatable beverages.
+
+Table 1: Common Room Appliance Performance and Failure Log (3-Week Period)
+┌──────────────────────┬──────────────────┬─────────────────┬──────────────────┬──────────────────────┐
+│ Current Appliance    │ Capacity / Cycle │ Peak Wait Times │ Weekly Incidents │ Primary Safety Issue │
+├──────────────────────┼──────────────────┼─────────────────┼──────────────────┼──────────────────────┤
+│ 2-Slice Toaster      │ 2 slices / 3.5m  │ 22 minutes      │ 4 element trips  │ Overheating &amp; Smoke  │
+│ Domestic Drip Brewer │ 1.2 L / 12 min   │ 35 minutes      │ 2 carafe cracks  │ Boiling Water Hazard │
+└──────────────────────┴──────────────────┴─────────────────┴──────────────────┴──────────────────────┘
+
+3. STUDENT PREFERENCES AND RECREATIONAL EXPANSION
+Survey data indicates overwhelming demand for diversified wellness facilities:
+  • Food Preparation Demand: 89% of respondents requested a commercial 4-slice conveyor toaster and a 
+    dual-dispensing automatic bean-to-cup espresso/coffee machine.
+  • Wellness &amp; Fitness Demand: 74% of students expressed a desire for basic indoor cardio exercise equipment 
+    to manage academic stress. Given room dimensions (400 sq. ft. per lounge), compact commercial elliptical 
+    cross-trainers and stationary exercise bikes offer high fitness utility with zero noise disturbance.
+
+Table 2: Proposed Recreational Upgrade and Procurement Budget
+┌─────────────────────────────────────────┬──────────┬─────────────────┬──────────────────────┐
+│ Proposed Appliance / Equipment Item     │ Quantity │ Unit Cost (PKR) │ Subtotal (PKR)       │
+├─────────────────────────────────────────┼──────────┼─────────────────┼──────────────────────┤
+│ Heavy-Duty 4-Slice Commercial Toaster   │ 2 units  │ 42,000          │ 84,000               │
+│ Commercial Automatic Twin Coffee Maker  │ 2 units  │ 88,000          │ 176,000              │
+│ Commercial Stationary Exercise Bikes    │ 2 units  │ 95,000          │ 190,000              │
+│ High-Density Rubber Gym Flooring Tiles  │ 200 sq.ft│ 250 / sq. ft.   │ 50,000               │
+│ Electrical Outlets &amp; Plumbing Hookup    │ Lump-sum │ —               │ 20,000               │
+├─────────────────────────────────────────┴──────────┴─────────────────┼──────────────────────┤
+│ Total Capital Expenditure Required:                                  │ PKR 520,000          │
+└──────────────────────────────────────────────────────────────────────┴──────────────────────┘
+
+4. RECOMMENDATIONS AND ACTION PLAN
+To elevate campus student life and ensure safety compliance, we recommend:
+  1. Retire Domestic Units: Immediately decommission current domestic appliances and install commercial 
+     stainless-steel units equipped with thermal overload protection by December 15, 2023.
+  2. Implement Cardio Corner: Install rubber floor tiles and two commercial stationary exercise bikes in 
+     the partitioned north quadrant of both common rooms.
+  3. Janitorial Protocol: Contract with campus facilities for twice-daily descaling and cleaning.
+
+Upon your approval, the committee will coordinate procurement with the university purchasing department.</code></pre>
+          </div>
+
+          <!-- ── MODEL 4 ── -->
+          <h3>Model 4: COVID-19 Health Screening &amp; Attendance Software Proposal (Fall 2021 Exam)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Prompt (Fall 2021, 20 Marks)</div>
+            Due to the spread of COVID-19, educational institutions face immense screening burdens. Gate fever checking is questionable because students go untested after peak arrival hours. As an active member of the research committee at FAST, ORIC, present a proposal for a software solution to record temperature and maintain attendance for foolproof record-keeping. Address the proposal to Dean of CS, Mr. Kashif Zafar. Include Technical Requirements, Personnel &amp; Time Management, and Cost Details.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Full Solved Solution: Fall 2021 (20/20 Marks)</div>
+            <pre><code>MEMORANDUM
+
+TO:        Mr. Kashif Zafar, Dean of Computer Science, FAST-NUCES Lahore
+FROM:      Bilal Shakeel, Research Associate, Office of Research, Innovation &amp; Commercialization (ORIC)
+DATE:      December 3, 2021
+SUBJECT:   Proposal: Automated Non-Contact Temperature Screening and RFID Attendance System
+
+INTRODUCTORY SUMMARY (ABSTRACT)
+This proposal recommends the development and deployment of an integrated, automated thermal screening and 
+contactless attendance system across campus entry points at FAST-NUCES Lahore. Current manual handheld fever 
+checks create severe pedestrian bottlenecks, expose security personnel to infection, and leave 40% of late-arriving 
+students unmonitored. By deploying automated infrared thermal sensor kiosks synchronized with student RFID 
+smartcards, the university can achieve rapid, foolproof health verification (sub-second throughput), automated 
+provincial COVID-19 compliance reporting, and real-time biometric attendance recording. We request PKR 340,000 
+to engineer and install a four-station prototype system operational prior to the Spring 2022 session.
+
+1. STATEMENT OF THE PROBLEM
+Manual temperature screening at university entrance gates has proven operationally deficient:
+  • Severe Gate Congestion: Manually checking 2,500 students arriving between 8:15 AM and 8:45 AM creates 
+    crowds that violate social distancing guidelines.
+  • Data Logging Void: Handheld infrared guns display temperature momentarily but record zero permanent 
+    logs. If an attendee tests positive later, backward contact tracing is impossible.
+  • Security Staff Exhaustion: Manual checks become lax after 9:00 AM, allowing unmonitored campus entry.
+
+2. TECHNICAL REQUIREMENTS AND SYSTEM ARCHITECTURE
+The proposed solution comprises three integrated hardware-software tiers:
+  • Sensor Hardware Layer: Medical-grade Melexis MLX90614 non-contact infrared temperature sensors coupled 
+    with RC522 13.56 MHz RFID card readers interfaced to an ESP32 microcontroller kiosk.
+  • Automated Gate Barrier Logic: If temperature &le; 37.3°C (99.1°F), the system logs the student's roll 
+    number, timestamps attendance, and triggers turnstile release. If temperature exceeds threshold, an 
+    audible alarm sounds and an SMS alert is instantly transmitted to the campus medical officer.
+  • Backend Database &amp; Analytics: A lightweight Flask/PostgreSQL dashboard hosted on local university servers 
+    maintains real-time attendance logs and generates automated HEC/government compliance reports.
+
+3. MANAGEMENT OF PERSONNEL AND TIMELINE
+The project will be executed by ORIC student researchers under departmental faculty mentorship:
+  • Project Lead (Dr. Tariq Mahmood, Faculty Mentor): Technical supervision and safety calibration.
+  • Firmware Engineer (Bilal Shakeel, ORIC Lead): Microcontroller programming and sensor integration.
+  • Database Developer (1 Graduate Student): Web portal, database schema, and SMS gateway integration.
+
+Table 1: 6-Week Implementation Milestone Timeline
+┌──────────────────────┬────────────────────────────────────────────────┬─────────────────────┐
+│ Week Number          │ Key Engineering Milestone                      │ Target Completion   │
+├──────────────────────┼────────────────────────────────────────────────┼─────────────────────┤
+│ Weeks 1–2            │ Component procurement, sensor accuracy testing │ December 20, 2021   │
+│ Weeks 3–4            │ Firmware development &amp; turnstile relay logic   │ January 5, 2022     │
+│ Week 5               │ Network integration &amp; database stress testing │ January 15, 2022    │
+│ Week 6               │ On-site gate installation &amp; guard orientation  │ January 25, 2022    │
+└──────────────────────┴────────────────────────────────────────────────┴─────────────────────┘
+
+4. ITEMIZED PROJECT COST BREAKDOWN
+Table 2: Complete Prototype Budget (Four Gate Turnstile Kiosks)
+┌─────────────────────────────────────────┬──────────┬─────────────────┬──────────────────────┐
+│ Component / Service Item                │ Quantity │ Unit Cost (PKR) │ Subtotal (PKR)       │
+├─────────────────────────────────────────┼──────────┼─────────────────┼──────────────────────┤
+│ MLX90614 Medical IR Temperature Sensors │ 4 units  │ 12,000          │ 48,000               │
+│ ESP32 Microcontrollers &amp; RFID Modules   │ 4 sets   │ 8,000           │ 32,000               │
+│ Acrylic / Steel Floor-Mount Enclosures  │ 4 units  │ 22,000          │ 88,000               │
+│ Relay Switches, Wiring &amp; Power Supplies │ 4 sets   │ 5,500           │ 22,000               │
+│ Server Setup, SMS API &amp; Cloud Database  │ Package  │ —               │ 40,000               │
+│ Student Developer Stipends (2 Months)   │ 2 devs   │ 40,000 / dev    │ 80,000               │
+│ Contingency Reserve Fund (10%)          │ Fixed    │ —               │ 30,000               │
+├─────────────────────────────────────────┴──────────┴─────────────────┼──────────────────────┤
+│ Total Project Investment Required:                                   │ PKR 340,000          │
+└──────────────────────────────────────────────────────────────────────┴──────────────────────┘
+
+5. CONCLUSION AND ACTION REQUEST
+Deploying this automated system ensures complete public health compliance, eliminates human screening error, 
+and modernizes attendance logging at a modest investment. We request your administrative authorization to 
+procure components and begin development on December 10, 2021.</code></pre>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: In Model 1, why is the inclusion of Table 1 critical to earning full marks in the Readability and Content criteria?</summary>
+            <p><strong>Answer:</strong> Table 1 directly juxtaposes seminar rooms against lecture halls across quantitative metrics (weekly downtime hours and faculty pass rates). This enables busy administrators to verify the empirical difference between facilities instantly, demonstrating visual structuring (Readability: 2.0 marks) and factual justification (Content: 4.0 marks).</p>
+          </details>
+
+          <details>
+            <summary>Q2: In Model 2, why did the author include both high failure rates and student psychological hesitation in the Statement of Need?</summary>
+            <p><strong>Answer:</strong> Grounding the need in both quantitative failure data (27.4% D/F rates) and qualitative behavioral insights (64% intimidating office hours) proves that the issue is systemic and that traditional office hours are insufficient, presenting an unshakeable case for peer tutoring.</p>
+          </details>
+
+          <details>
+            <summary>Q3: In Model 4, what is the strategic purpose of including a 10% contingency reserve fund in the cost table?</summary>
+            <p><strong>Answer:</strong> It accounts for unforeseen electrical component price variations, import shipping delays, or extra cabling, demonstrating professional engineering budgeting and financial foresight.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 3 Key Takeaways</h4>
+            <ul>
+              <li>Always memorize standard header lines and introductory summary patterns for 20-mark reports.</li>
+              <li>Structure the body logically using numbered subheadings (H1, H2) and visual data comparison tables.</li>
+              <li>Provide realistic itemized budgets in Pakistani Rupees (PKR) with quantities, unit rates, and totals.</li>
+              <li>Close with a decisive, milestone-driven call to action.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 4: SOLVED PAST PAPERS: CASE STUDIES
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-4" style="display: none;">
+          <h2><span class="topic-num">4</span>Complete Solved Past Papers: Case Studies, Research Data &amp; Citations</h2>
+
+          <p>
+            The analytical case study questions test your capacity to apply research methods, diagnose document design failures, classify proposals, and execute academic citation standards. Here are the complete worked solutions from recent exam papers.
+          </p>
+
+          <!-- ── CASE 1 ── -->
+          <h3>Case 1: Tech Nova Analytics AI Energy Research Report (Fall 2025 Exam, 15 Marks)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Case Narrative</div>
+            Tech Nova Analytics was contracted by Green Energy Pakistan (GEP) to research ways to reduce corporate building electricity consumption using AI. The team collected:
+            (1) Energy audits in 5 corporate offices,
+            (2) Structured interviews with facility managers and IT administrators,
+            (3) An online survey measuring employee energy behavior,
+            (4) Published academic studies and industry reports on smart energy systems.<br>
+            However, during internal review, several problems became evident: lack of clear and logical organization, inconsistent formatting (fonts, headings, tables varied), failure to distinguish raw data from analysis, and zero visuals (charts/graphs) for non-technical stakeholders.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Solved Answer Part A: Data Types Collected (10 Marks)</div>
+            <p>
+              Tech Nova Analytics collected a robust <strong>mixed-methods data set</strong> encompassing both primary and secondary sources:
+            </p>
+            <ol>
+              <li><strong>Quantitative Primary Data (Energy Audits):</strong> Direct first-hand empirical measurements of kilowatt-hour consumption, peak-load timestamps, and thermal sensor readings collected across five corporate office buildings. This numerical data provides objective baseline benchmarks for energy waste.</li>
+              <li><strong>Qualitative Primary Data (Structured Interviews):</strong> In-depth, first-hand professional insights gathered from facility managers and IT administrators regarding HVAC operational protocols, scheduling constraints, and human compliance barriers.</li>
+              <li><strong>Combined Quantitative &amp; Qualitative Primary Data (Online Surveys):</strong> First-hand survey instruments measuring employee awareness levels (Likert-scale numerical ratings) and open-ended feedback on office temperature satisfaction.</li>
+              <li><strong>Secondary Data (Published Academic Studies &amp; Industry Reports):</strong> Pre-existing, published literature documenting smart grid AI architectures, machine learning load-forecasting algorithms, and external commercial benchmarks. This provided theoretical validation and established industry context without primary collection costs.</li>
+            </ol>
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Solved Answer Part B: Report Errors &amp; Corrective Strategies (5 Marks)</div>
+            <p><strong>Two Identified Errors:</strong></p>
+            <ul>
+              <li><strong>Error 1: Inconsistent Formatting and Typography:</strong> Varying fonts, haphazard heading sizes, and mismatched table borders across sections destroy document credibility, making the report look like an unedited collage of student notes rather than an authoritative consulting deliverable.</li>
+              <li><strong>Error 2: Failure to Distinguish Raw Data from Analysis:</strong> Intermingling uninterpreted audit logs with interpretive conclusions confuses executive readers, forcing them to guess whether a sentence represents a verified empirical fact or a subjective analyst opinion.</li>
+            </ul>
+            <p><strong>Two Specific Corrective Strategies:</strong></p>
+            <ul>
+              <li><strong>Strategy 1: Enforce a Unified Heading Hierarchy and Design Style Sheet:</strong> Standardize the document on an institutional style sheet (e.g., Poppins/Calibri, 14pt bold for H1, 12pt bold for H2, 11pt regular for body). Format all data tables uniformly with styled headers, alternating row fills, and explicit measurement units (e.g., kWh, PKR).</li>
+              <li><strong>Strategy 2: Introduce Visual Infographics and Modular Segregation:</strong> Transform dense tabular metrics into visual Pareto bar charts and time-series line graphs highlighting energy peak trends for non-technical GEP executives. Structurally isolate data by placing raw audit logs into Back Matter <em>Appendices</em> while reserving the <em>Discussion</em> section exclusively for interpreted findings.</li>
+            </ul>
+          </div>
+
+          <!-- ── CASE 2 ── -->
+          <h3>Case 2: CodeMatrix Solutions Mixed-Methods Case (Spring 2025 Exam, 5 Marks)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Case Narrative</div>
+            CodeMatrix Solutions initiated a research project to improve employee productivity and client satisfaction using a mixed-method approach: surveys with Likert-scale questions distributed to employees and clients (over 80 employees and 50 clients responded), complemented by in-depth interviews and focus group discussions with Project Managers and senior developers regarding workflow challenges, motivation, and communication gaps.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Solved Answer: Types of Data Collected (5 Marks)</div>
+            <p>
+              CodeMatrix Solutions utilized a <strong>Mixed-Methods Research Design</strong> combining:
+            </p>
+            <ol>
+              <li><strong>Primary Quantitative Data (Likert-Scale Surveys):</strong> Numerical rating data gathered from 80 employees and 50 clients measuring discrete satisfaction variables, task completion hours, and communication efficiency ratings. This enabled statistical cross-tabulation and objective satisfaction scoring.</li>
+              <li><strong>Primary Qualitative Data (Interviews &amp; Focus Groups):</strong> Subjective, narrative data gathered from senior developers and Project Managers capturing human perceptions, workplace friction, motivational roadblocks, and interpersonal communication breakdowns that numerical ratings alone cannot explain.</li>
+            </ol>
+            <p>
+              <em>Synthesis:</em> Combining broad quantitative breadths (survey sample n = 130) with deep qualitative nuance (interviews) provided triangulated validation, ensuring the company addressed both measurable output metrics and root human factors.
+            </p>
+          </div>
+
+          <!-- ── CASE 3 ── -->
+          <h3>Case 3: Proposal Classification Cases (Fall 2023 Exam, 6 Marks)</h3>
+          <div class="example">
+            <div class="callout-label">Solved Classification &amp; Justifications (2 Marks Each)</div>
+            <ol>
+              <li>
+                <strong>Case A:</strong> <em>"A county health department doctor reads that a medical tech company offers grants for community health literacy. He develops a specific plan meeting the company's guidelines."</em><br>
+                <strong>Classification: Grant Proposal.</strong><br>
+                <em>Justification:</em> It is a competitive formal application submitted to an external funding institution adhering to published funding rules to secure institutional capital for community public health education.
+              </li>
+              <li>
+                <strong>Case B:</strong> <em>"Hassan, CFO, receives internal audit results showing client information security flaws. He asks his manager to write a proposal proposing changes in IS security and employee training."</em><br>
+                <strong>Classification: Solicited Proposal.</strong><br>
+                <em>Justification:</em> The proposal was explicitly commissioned and mandated by an executive superior (CFO) in direct response to an identified internal operational need.
+              </li>
+              <li>
+                <strong>Case C:</strong> <em>"Ali finds out company equipment breaches safety standards. Without discussing it with colleagues, he decides to write a proposal offering changes in equipment procurement."</em><br>
+                <strong>Classification: Unsolicited Proposal.</strong><br>
+                <em>Justification:</em> Ali authored the proposal entirely on his own initiative without prior managerial request or formal invitation, requiring him to first convince management of the safety risk.
+              </li>
+            </ol>
+          </div>
+
+          <!-- ── CASE 4 ── -->
+          <h3>Case 4: Literature Review Synthesis &amp; IEEE Citations (Fall 2020 Exam, 5 Marks)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Prompt: Literature Review Synthesis</div>
+            Synthesize the two provided research excerpts into a cohesive literature review paragraph demonstrating <strong>Argument and Voice</strong>, followed by both <strong>In-Text Citations</strong> and full <strong>Reference List Entries</strong> formatted in IEEE style.<br>
+            <em>Source 1:</em> Erik Brynjolfsson and Andrew McAfee, "How AI Fits into Your Data Science Team," Harvard Business Review, July 2020.<br>
+            <em>Source 2:</em> Ming-Hui Huang and Roland T. Rust, "Artificial Intelligence in Service," Journal of Service Research, Vol. 21, No. 2, pp. 155-172, 2018.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Full Solved Solution: Literature Review &amp; IEEE Documentation</div>
+            <p><strong>Synthesized Literature Review Paragraph:</strong></p>
+            <p>
+              Recent breakthroughs in machine learning have dramatically reshaped enterprise operations, primarily by accelerating perceptual automation while simultaneously redefining knowledge-work requirements. While early industrial artificial intelligence centered largely on sensory capabilities such as speech transcription and computer vision [1], contemporary service environments increasingly demand cognitive augmentation where algorithms handle high-volume analytical tasks alongside specialized human personnel [2]. In particular, empirical benchmarking confirms that automated speech interfaces now process dictated data at three times the speed of human keyboard input [1], catalyzing an unprecedented transition from administrative data logging toward analytical decision-making. However, as organizations integrate predictive modeling into routine service delivery, corporate leaders must balance the operational efficiencies of algorithmic automation against the structural challenges of workforce retraining and task displacement [2].
+            </p>
+            <p><strong>IEEE In-Text Citations Used:</strong> <code>[1]</code> and <code>[2]</code>.</p>
+            <p><strong>IEEE Reference List Entries:</strong></p>
+            <pre><code>REFERENCES
+
+[1] E. Brynjolfsson and A. McAfee, "How AI fits into your data science team," Harvard Business Review, 
+    Jul. 2020.
+[2] M.-H. Huang and R. T. Rust, "Artificial intelligence in service," Journal of Service Research, 
+    vol. 21, no. 2, pp. 155–172, May 2018.</code></pre>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: In Case 4, why is writing "According to Brynjolfsson and McAfee [1]..." less desirable than integrating authorial voice?</summary>
+            <p><strong>Answer:</strong> Relying on repetitive lead-ins ("Author X says..., Author Y states...") produces an "annotated bibliography" rather than a true literature review. A high-scoring literature review uses <strong>Authorial Voice</strong> to synthesize concepts around a central argument (e.g., perceptual automation vs. cognitive augmentation), positioning the citations parenthetically to support the thesis.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What is the rule for author initials in IEEE reference list entries?</summary>
+            <p><strong>Answer:</strong> First and middle names are always abbreviated to initials followed by a period and a space, followed by the full surname (e.g., <code>E. Brynjolfsson</code>, not <code>Erik Brynjolfsson</code>). Authors are not inverted with commas as in APA.</p>
+          </details>
+
+          <details>
+            <summary>Q3: If three authors write a paper (e.g., Ali, Bilal, and Tariq), how are they cited in-text when mentioned by name?</summary>
+            <p><strong>Answer:</strong> In IEEE, for three or more authors, write the first author's surname followed by "et al." and the citation bracket: <code>Ali et al. [3]</code>.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 4 Key Takeaways</h4>
+            <ul>
+              <li>Always distinguish between primary (first-hand audits, surveys, interviews) and secondary (published literature) data.</li>
+              <li>Identify document design flaws (formatting inconsistency, orphan data) and recommend structured typographic hierarchies and visual graphics.</li>
+              <li>Memorize proposal definitions: Solicited (mandated by boss/RFP), Unsolicited (self-initiated problem), and Grant (external funding guidelines).</li>
+              <li>Synthesize literature using authorial argument and voice; format IEEE references using author initials, article title in quotes, journal italicized, and publication date.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 5: SOLVED PAST PAPERS: ABSTRACT WRITING
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-5" style="display: none;">
+          <h2><span class="topic-num">5</span>Complete Solved Past Papers: Abstract Writing &amp; Reordering</h2>
+
+          <p>
+            Abstract questions appear consistently across all midterm and final papers. Examiners test two distinct proficiencies: (1) <strong>Sentence Reordering</strong> (reconstructing scrambled abstract components into logical sequence), and (2) <strong>Autonomous Abstract Synthesis</strong> (drafting a 15-mark abstract from raw research excerpts).
+          </p>
+
+          <!-- ── EXAM REORDERING ── -->
+          <h3>Exercise 1: Solved Abstract Reordering (Spring 2025 Exam, Q3)</h3>
+          <div class="note-box">
+            <div class="callout-label">Exam Prompt: Spring 2025 (10 Marks Total)</div>
+            (a) Why is an abstract/executive summary considered an essential component of a formal report? [5 Marks]<br>
+            (b) Using the sample abstract provided, identify its key parts and arrange them in the correct order:
+            "Title: Enhancing Strategic Decision-Making through AI-Powered Data Analytics" [5 Marks]
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Solved Answer Part (a): Why an Abstract is Essential (5 Marks)</div>
+            <p>
+              An abstract or executive summary is an indispensable component of a formal report for three critical workplace reasons:
+            </p>
+            <ol>
+              <li><strong>Executive Decision-Making &amp; Time Conservation:</strong> Senior managers, CEOs, and government officials rarely possess time to read a 40-page technical body. The abstract delivers standalone, high-density access to core problems, findings, and actionable recommendations in under two minutes.</li>
+              <li><strong>Electronic Cataloguing &amp; Search Visibility:</strong> In modern digital repositories (IEEE Xplore, Google Scholar, corporate intranets), search algorithms index only the title, abstract, and keywords. A well-crafted abstract ensures the report is discoverable by relevant researchers and decision-makers.</li>
+              <li><strong>Screening Instrument:</strong> Readers inspect the abstract to gauge technical relevance before committing hours to reading the full methodological apparatus or purchasing proprietary research papers.</li>
+            </ol>
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Solved Answer Part (b): Logical Sentence Reordering (5 Marks)</div>
+            <p><strong>Step-by-Step Component Identification:</strong></p>
+            <ul>
+              <li><strong>Sentence (3) = Component 1: Background Information:</strong> <em>"This project explores the integration of data analytics and artificial intelligence (AI) to enhance business decision-making processes."</em> (Introduces context and relevance).</li>
+              <li><strong>Sentence (5) = Component 2: Aim &amp; Objective:</strong> <em>"The objective was to design a predictive analytics model capable of analyzing large datasets and generating real-time insights to support strategic planning."</em> (Specifies project scope and design goal).</li>
+              <li><strong>Sentence (1) = Component 3: Methodology &amp; Tools:</strong> <em>"Using machine learning algorithms and advanced data visualization tools, the system identifies patterns and trends that would otherwise remain hidden."</em> (Explains tools and technical approach).</li>
+              <li><strong>Sentence (4) = Component 4: Results &amp; Major Findings:</strong> <em>"The project achieved an accuracy rate of 92% in predicting customer behavior and significantly reduced decision-making time by 35%."</em> (Presents concrete statistical outcomes).</li>
+              <li><strong>Sentence (2) = Component 5: Conclusion &amp; Implications:</strong> <em>"These results demonstrate the potential of combining AI with data analytics to drive efficiency and innovation across various industries."</em> (Outlines broader real-world application).</li>
+            </ul>
+            <p>
+              <strong>Final Correct Order:</strong> <code>(3) → (5) → (1) → (4) → (2)</code>
+            </p>
+          </div>
+
+          <!-- ── REORDERING 2 ── -->
+          <h3>Exercise 2: Urdu NLP Translator Abstract Reordering (Activity Sheet)</h3>
+          <div class="note-box">
+            <div class="callout-label">Scrambled Abstract Text: Urdu Language Translator</div>
+            Arrange the following jumbled sentences in the correct academic order:
+            (A) It was clearly seen that the proposed model shows high accuracy when the input is recorded audio...<br>
+            (B) This paper proposes an interactive Urdu to English language speech translator using Deep Neural Networks...<br>
+            (C) ASR module in proposed pipeline is composed of deep neural network and is simpler as compared to traditional ASR...<br>
+            (D) The proposed speech recognition model outperforms traditional automatic speech recognition systems in efficiency, simplicity, and robustness...<br>
+            (E) Furthermore, we have tested and provided statistical findings showing scalar maximum values...
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Solved Order &amp; Structural Mapping</div>
+            <ol>
+              <li><strong>Sentence B (Aim / Objective):</strong> Proposes the interactive Urdu-to-English speech translator using DNN.</li>
+              <li><strong>Sentence C (Methodology &amp; Architecture):</strong> Details the ASR pipeline, neural network structure, and simplification over traditional models.</li>
+              <li><strong>Sentence E (Experimental Testing / Technical Parameters):</strong> Describes parameter tuning (beta1, beta2, learning rate, dropout).</li>
+              <li><strong>Sentence A (Major Findings &amp; Data):</strong> Highlights recorded audio accuracy vs. real-time lag and translation latency under 30 seconds.</li>
+              <li><strong>Sentence D (Conclusion &amp; Implications):</strong> Affirms superiority over traditional ASR in efficiency and robustness.</li>
+            </ol>
+            <p><strong>Correct Sequence:</strong> <code>B → C → E → A → D</code></p>
+          </div>
+
+          <!-- ── SYNTHESIS MODEL ── -->
+          <h3>Exercise 3: Full Model Abstract: Automated Writing Evaluation (W-Pal Article)</h3>
+          <div class="note-box">
+            <div class="callout-label">Writing Brief</div>
+            Draft an abstract for the research paper "Toward Revision-Sensitive Feedback in Automated Writing Evaluation" (TBW Ch 11 Handout) following the 15-mark rubric.
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Model Solved Abstract (15 Marks Standard)</div>
+            <p>
+              Automated Writing Evaluation (AWE) systems offer computer-based scoring and feedback, yet existing models evaluate student essays as static drafts while ignoring iterative patterns of textual modification. This study examines how computational linguistic features and human-coded revision behaviors correlate with gains in essay quality to design revision-sensitive automated feedback. Using the Writing Pal (W-Pal) tutoring environment, persuasive essays written by 85 high school students across draft iterations were evaluated using Coh-Metrix natural language processing indices alongside human annotation of adding, deleting, substituting, and reorganizing behaviors. Findings reveal that while overall essay quality improved significantly from initial to revised drafts (p &lt; .001), raw revision volume showed no correlation with score gains. Rather, substantive deletions were uniquely associated with reductions in narrativity, increased vocabulary concreteness, and improved argumentative maturity. Consequently, developers should integrate keystroke-logging and revision-tracking algorithms into AWE systems to generate actionable formative feedback that guides students toward meaningful structural editing rather than superficial modifications.
+            </p>
+            <p>
+              <strong>Keywords:</strong> Automated Writing Evaluation, natural language processing, revision behaviors, Coh-Metrix, formative feedback, Writing Pal. (6 keywords)
+            </p>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: How can an exam taker instantly spot the "Aim/Objective" sentence in a scrambled abstract?</summary>
+            <p><strong>Answer:</strong> Look for declarative signaling verbs in the present or past tense, such as: <em>"This paper proposes...", "The objective of this study was to...", "This research investigates...",</em> or <em>"We aim to design..."</em>.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What signaling phrases identify the "Results/Findings" sentence in an abstract?</summary>
+            <p><strong>Answer:</strong> Look for empirical data points, metrics, and statistical verbs: <em>"Results demonstrated that...", "The system achieved an accuracy rate of 92%...", "Findings revealed...",</em> or <em>"Downtime decreased by 35%..."</em>.</p>
+          </details>
+
+          <details>
+            <summary>Q3: Where does the "Conclusion and Implications" sentence belong, and what does it communicate?</summary>
+            <p><strong>Answer:</strong> It belongs at the very end of the abstract (final 1–2 sentences). It communicates broader significance, real-world utility, and future recommendations (e.g., <em>"Consequently, adopting this model enhances operational efficiency across manufacturing enterprises"</em>).</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 5 Key Takeaways</h4>
+            <ul>
+              <li>Abstract reordering follows the standard progression: Background (optional) → Aim/Objective → Methodology/Tools → Findings/Data → Conclusion/Implications.</li>
+              <li>Abstracts are standalone single-paragraph texts between 150 and 250 words; never cite literature brackets [1] or callout figures inside an abstract.</li>
+              <li>Always include strictly 5 to 7 domain keywords on a separate line beneath the paragraph to secure 3.0 rubric marks.</li>
+              <li>Paraphrase completely; never copy verbatim strings from source examination articles.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /module-container -->
+
+      <!-- ═══════════════════════════════════════════════════════
+           BOTTOM NAVIGATION & BACK-TO-TOP
+           ═══════════════════════════════════════════════════════ -->
+      <div class="bottom-nav">
+        <button id="prev-btn" onclick="goPrev()">
+          <div>
+            <span class="btn-label">&larr; Previous</span>
+            <span class="btn-title" id="prev-title">Topic</span>
+          </div>
+        </button>
+        <button id="next-btn" onclick="goNext()">
+          <div>
+            <span class="btn-label">Next &rarr;</span>
+            <span class="btn-title" id="next-title">Topic</span>
+          </div>
+        </button>
+      </div>
+
+      <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         INTERACTIVE SCRIPTS
+         ═══════════════════════════════════════════════════════ -->
+    <script>
+      const topics = ["topic-1", "topic-2", "topic-3", "topic-4", "topic-5"];
+      let currentTopicIndex = 0;
+
+      function getTopicTitle(id) {
+        const el = document.getElementById(id);
+        if (!el) return "";
+        const h2 = el.querySelector("h2");
+        return h2 ? h2.textContent.replace(/^\d+\s*/, "").trim() : "";
+      }
+
+      function toggleSidebar() {
+        const sb = document.getElementById("sidebar");
+        const bd = document.getElementById("sidebar-backdrop");
+        if (sb) sb.classList.toggle("open");
+        if (bd) bd.classList.toggle("active");
+      }
+
+      function showTopic(id) {
+        const idx = topics.indexOf(id);
+        if (idx === -1) return;
+        currentTopicIndex = idx;
+
+        topics.forEach((tId) => {
+          const card = document.getElementById(tId);
+          if (card) card.style.display = tId === id ? "block" : "none";
+        });
+
+        // Update active class in sidebar sublist
+        document.querySelectorAll(".nav-sublist a").forEach((a) => {
+          a.classList.remove("active");
+          if (a.getAttribute("onclick") && a.getAttribute("onclick").includes(id)) {
+            a.classList.add("active");
+          }
+        });
+
+        const pb = document.getElementById("prev-btn");
+        const nb = document.getElementById("next-btn");
+        const pt = document.getElementById("prev-title");
+        const nt = document.getElementById("next-title");
+
+        if (currentTopicIndex > 0) {
+          pb.style.display = "flex";
+          if (pt) pt.textContent = getTopicTitle(topics[currentTopicIndex - 1]);
+        } else {
+          pb.style.display = "none";
+        }
+
+        if (currentTopicIndex < topics.length - 1) {
+          nb.style.display = "flex";
+          if (nt) nt.textContent = getTopicTitle(topics[currentTopicIndex + 1]);
+        } else {
+          nb.style.display = "none";
+        }
+
+        const t = document.getElementById(id);
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (window.innerWidth <= 768) {
+          const sb = document.getElementById("sidebar");
+          const bd = document.getElementById("sidebar-backdrop");
+          if (sb) sb.classList.remove("open");
+          if (bd) bd.classList.remove("active");
+        }
+      }
+
+      function goPrev() {
+        if (currentTopicIndex > 0) showTopic(topics[currentTopicIndex - 1]);
+      }
+      function goNext() {
+        if (currentTopicIndex < topics.length - 1) showTopic(topics[currentTopicIndex + 1]);
+      }
+
+      function toggleSection(el) {
+        const s = el.nextElementSibling,
+          c = el.querySelector(".chevron");
+        if (s.style.display === "none") {
+          s.style.display = "block";
+          if (c) c.style.transform = "rotate(0deg)";
+        } else {
+          s.style.display = "none";
+          if (c) c.style.transform = "rotate(-90deg)";
+        }
+      }
+
+      function filterContent() {
+        const q = document.getElementById("search-input").value.toLowerCase();
+        document.querySelectorAll(".nav-sublist li").forEach((i) => {
+          i.style.display = i.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+      }
+
+      // Initialize
+      if (topics.length > 0) showTopic(topics[0]);
+      window.addEventListener("scroll", () => {
+        const bb = document.getElementById("back-to-top");
+        if (bb) bb.style.display = window.scrollY > 300 ? "flex" : "none";
+      });
+    </script>
+  </body>
+</html>

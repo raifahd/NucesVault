@@ -751,16 +751,20 @@ details strong {
 }
 
 /* ── Bottom Nav ─────────────────────────────────────────── */
-.bottom-nav {
+.bottom-nav,
+.page-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid var(--bd);
-  padding: 24px 0 8px;
+  padding: 24px 0 32px;
   margin-top: 48px;
   gap: 16px;
+  width: 100%;
 }
-.bottom-nav button {
+.bottom-nav button,
+.page-nav button,
+.nav-btn {
   display: flex;
   flex-direction: column;
   background: var(--sb);
@@ -770,22 +774,28 @@ details strong {
   border-radius: 10px;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   max-width: 48%;
   min-width: 150px;
+  text-decoration: none;
 }
-.bottom-nav button .btn-label {
-  font-size: 0.62rem;
+.bottom-nav button .btn-label,
+.page-nav button .nav-label,
+.nav-btn .nav-label {
+  font-size: 0.65rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   font-weight: 600;
   color: var(--mt);
   margin-bottom: 3px;
   display: block;
+  transition: color 0.2s;
 }
-.bottom-nav button .btn-title {
+.bottom-nav button .btn-title,
+.page-nav button .nav-btn-title,
+.nav-btn .nav-btn-title {
   color: var(--tx);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -793,17 +803,22 @@ details strong {
   max-width: 100%;
   display: block;
 }
-.bottom-nav button:hover {
+.bottom-nav button:hover,
+.page-nav button:hover,
+.nav-btn:hover {
   border-color: var(--ac);
   background: var(--hv);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
-.bottom-nav button:hover .btn-label {
+.bottom-nav button:hover .btn-label,
+.page-nav button:hover .nav-label,
+.nav-btn:hover .nav-label {
   color: var(--ac);
 }
 #prev-btn {
   align-items: flex-start;
+  text-align: left;
 }
 #prev-btn div {
   text-align: left;
@@ -811,6 +826,8 @@ details strong {
 }
 #next-btn {
   align-items: flex-end;
+  text-align: right;
+  margin-left: auto;
 }
 #next-btn div {
   text-align: right;

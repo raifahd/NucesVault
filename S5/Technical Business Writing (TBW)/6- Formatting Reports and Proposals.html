@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TBW — Formatting Reports and Proposals</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../notes.css" />
+  </head>
+  <body>
+    <button id="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SIDEBAR
+         ═══════════════════════════════════════════════════════ -->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-header-text">
+          <div class="sidebar-course-label">Course Notes</div>
+          <div class="sidebar-title">Technical &amp; Business Writing</div>
+        </div>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search topics…"
+          onkeyup="filterContent()"
+        />
+      </div>
+
+      <ul class="nav-list" id="nav-list">
+        <li>
+          <a class="nav-module-link" href="./1- Technical Communication in the Workplace.html">
+            <span class="nav-num">01</span>Technical Communication in the Workplace
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./2- Correspondence.html">
+            <span class="nav-num">02</span>Correspondence
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./3- Presentations.html">
+            <span class="nav-num">03</span>Presentations &amp; Delivery
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./4- Exam Prep Midterm I.html">
+            <span class="nav-num">04</span>Exam Prep: Midterm I
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./5- Technical Research.html">
+            <span class="nav-num">05</span>Technical Research &amp; IEEE
+          </a>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <span>6. Formatting Reports &amp; Proposals</span>
+            <span class="chevron">▼</span>
+          </div>
+          <ul class="nav-sublist">
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-1')" class="active">
+                <span class="nav-num">01</span>Formal vs. Informal Reports
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-2')">
+                <span class="nav-num">02</span>Layout Mechanics: Memo vs. Letter
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-3')">
+                <span class="nav-num">03</span>Formal Report Architecture
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-4')">
+                <span class="nav-num">04</span>Proposal Types: Solicited, Unsolicited, Grant
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="showTopic('topic-5')">
+                <span class="nav-num">05</span>Proposal Structure: Tech, Mgmt &amp; Cost
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./7- Reports for Information and Analysis.html">
+            <span class="nav-num">07</span>Reports for Information &amp; Analysis
+          </a>
+        </li>
+        <li>
+          <a class="nav-module-link" href="./8- Midterm 2 Preparation & Solved Past Papers.html">
+            <span class="nav-num">08</span>Midterm II Exam Prep &amp; Solved Papers
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN CONTENT AREA
+         ═══════════════════════════════════════════════════════ -->
+    <div id="main-content">
+      <div class="module-container">
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 1: FORMAL VS. INFORMAL REPORTS
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-1">
+          <h2><span class="topic-num">1</span>Formal vs. Informal Reports: Structural &amp; Audience Matrix</h2>
+
+          <p>
+            In professional and technical environments, reports are not generic essays; they are goal-driven instruments engineered to answer questions, analyze operational bottlenecks, and drive executive decision-making. Before drafting a single sentence, a technical communicator must evaluate the <strong>rhetorical context</strong>: Who is reading this? How far will the document travel? What decision depends on it?
+          </p>
+
+          <div class="definition">
+            <div class="callout-label">Definition: Technical Report</div>
+            <strong>A technical report</strong> is an objective, structured document that presents gathered data, analytical evaluations, and actionable recommendations to solve an institutional or business problem.
+          </div>
+
+          <h3>1. Core Classification: Informal vs. Formal Reports</h3>
+          <p>
+            Reports broadly split into two structural classes based on audience distance, scope, and document lifespan:
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Informal Report (Memo or Letter)</th>
+                <th>Formal Report</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Audience</strong></td>
+                <td>Single reader or immediate team inside or closely partnered with the organization</td>
+                <td>Broad, diverse, senior-level, or external stakeholders (executives, clients, public)</td>
+              </tr>
+              <tr>
+                <td><strong>Length</strong></td>
+                <td>Short and concise: 1 to 4 pages (rarely exceeding 5 pages)</td>
+                <td>Long and exhaustive: 5 to 50+ pages with standalone sections</td>
+              </tr>
+              <tr>
+                <td><strong>Front &amp; Back Matter</strong></td>
+                <td>None: Starts immediately with Memo/Letter header, followed directly by ABC body</td>
+                <td>Full apparatus: Title page, Transmittal letter, Executive summary, Table of contents, Appendices, References</td>
+              </tr>
+              <tr>
+                <td><strong>Navigation Tools</strong></td>
+                <td>Internal headings, subheadings, bullet lists, and mini data tables</td>
+                <td>Formal Table of Contents, Lists of Tables/Figures, running headers, numbered sections</td>
+              </tr>
+              <tr>
+                <td><strong>Lifespan &amp; Archival</strong></td>
+                <td>Immediate operational decisions; ephemeral or routine internal circulation</td>
+                <td>Permanent institutional record, corporate archive, legal compliance, or contractual deliverable</td>
+              </tr>
+              <tr>
+                <td><strong>Tone &amp; Style</strong></td>
+                <td>Professional, direct, conversational yet objective; "You" attitude</td>
+                <td>Impersonal, authoritative, third-person objective, highly polished</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-box">
+            <div class="callout-label">Exam Hint: Identifying the Format</div>
+            <strong>How to choose on an exam:</strong> If the prompt asks you to write to an internal supervisor (e.g., Academic Manager, HoD, Dean) regarding an immediate problem (computer lab breakdown, multimedia projector evaluation, landscaping issues), choose an <strong>Informal Memo Report</strong>. If addressing an external client or third-party director, use an <strong>Informal Letter Report</strong>. Only adopt full formal apparatus if explicitly instructed to prepare a "Formal Report with Front Matter".
+          </div>
+
+          <h3>2. The Three Formats at a Glance</h3>
+          <ul>
+            <li><strong>Memo Report:</strong> Distributed internally among colleagues, managers, and subordinates. Uses standard <code>TO:</code>, <code>FROM:</code>, <code>DATE:</code>, <code>SUBJECT:</code> headers.</li>
+            <li><strong>Letter Report:</strong> Sent outside the author's organization (to clients, vendors, government agencies). Printed on corporate letterhead, uses formal postal address blocks, formal salutation with a colon (<code>Dear Dr. Naveed:</code>), and complimentary close (<code>Sincerely,</code>).</li>
+            <li><strong>Formal Bound Report:</strong> Reserved for complex research investigations, feasibility studies, capital expenditure proposals, or audits spanning multiple departments or external funders.</li>
+          </ul>
+
+          <div class="warning-box">
+            <div class="callout-label">Common Student Error: Format Bleed</div>
+            Never put a "Dear Mr. X" salutation or complimentary close inside a Memo Report! Memos rely strictly on their header block. Conversely, do not omit the inside address block or letterhead when writing a Letter Report.
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: A mid-sized software firm conducted a 4-week internal test on server virtualization. Which report format is most suitable, and why?</summary>
+            <p><strong>Answer:</strong> An <strong>Informal Memo Report</strong> is most suitable. The audience is internal (engineering management), the scope is focused (a specific 4-week technical test), the document is short (2–4 pages), and headings provide all necessary navigation without requiring formal front matter like a transmittal letter or table of contents.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What primary characteristic separates a Letter Report from a Memo Report?</summary>
+            <p><strong>Answer:</strong> The recipient's organizational boundary. A <strong>Memo Report</strong> travels strictly <em>inside</em> the organization (inter-departmental), while a <strong>Letter Report</strong> is addressed to an <em>external</em> stakeholder (clients, consulting partners, regulatory bodies) and follows formal business letter styling (letterhead, recipient inside address, formal salutation, and signature block).</p>
+          </details>
+
+          <details>
+            <summary>Q3: Why is a Table of Contents omitted in an informal 3-page memo report?</summary>
+            <p><strong>Answer:</strong> Because the report is short enough (under 5 pages) that clear descriptive headings and bullet points do all the navigational work. Adding a Table of Contents to a 3-page memo introduces unnecessary clutter and violates workplace conciseness.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 1 Key Takeaways</h4>
+            <ul>
+              <li>Informal reports span 1–4 pages, target immediate internal/external audiences, and require no front matter.</li>
+              <li>Use <strong>Memo format</strong> for internal recipients (using TO/FROM/DATE/SUBJECT) and <strong>Letter format</strong> for external parties (letterhead and address blocks).</li>
+              <li>Formal reports are long, multi-section documents archived permanently, featuring full front and back matter.</li>
+              <li>Document selection is governed by audience proximity, document length, and institutional lifespan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 2: LAYOUT MECHANICS (MEMO VS. LETTER)
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-2" style="display: none;">
+          <h2><span class="topic-num">2</span>Layout Mechanics: Memo vs. Letter &amp; Heading Hierarchy</h2>
+
+          <p>
+            Workplace readers scan documents rapidly. Executives typically spend less than 60 seconds deciding whether an informal report warrants detailed scrutiny. Strong typographic layout, explicit visual hierarchy, and precise header mechanics separate professional deliverables from amateur drafts.
+          </p>
+
+          <div class="definition">
+            <div class="callout-label">Definition: Document Scannability</div>
+            <strong>Scannability</strong> is the design quality of a technical document that allows busy decision-makers to locate core findings, metrics, and recommendations immediately through structured headings, callouts, and tabular data without reading every word linearly.
+          </div>
+
+          <h3>1. Header Specifications</h3>
+
+          <div class="example">
+            <div class="callout-label">Model Structure: Standard Memo Header</div>
+            <pre><code>TO:        Dr. Hammad Naveed, Director, FAST-NUCES Lahore
+FROM:      Muhammad Ali, Student Representative, Campus Committee
+DATE:      November 8, 2026
+SUBJECT:   Equipment Evaluation and Upgrade Plan for Campus Common Rooms</code></pre>
+          </div>
+
+          <div class="example">
+            <div class="callout-label">Model Structure: Standard Letter Report Header</div>
+            <pre><code>FAST NATIONAL UNIVERSITY OF COMPUTER &amp; EMERGING SCIENCES
+Department of Computer Science | Lahore Campus
+
+October 25, 2026
+
+Dr. Summaira Sarfraz, Director
+Academic Quality Assurance Directorate
+Higher Education Commission, Islamabad, Pakistan
+
+SUBJECT: Evaluation of University Digital Library Access and Workstation Infrastructure
+
+Dear Dr. Summaira:</code></pre>
+          </div>
+
+          <h3>2. The Science of the Subject Line</h3>
+          <p>
+            A weak subject line delays action. A strong subject line is <strong>specific, concise, and front-loaded with keywords</strong>:
+          </p>
+          <ul>
+            <li>❌ <em>Vague:</em> Report on computers</li>
+            <li>❌ <em>Uninformative:</em> Urgent lab issue</li>
+            <li>✅ <em>Professional:</em> Problem Analysis: Hardware Bottlenecks and Phased Upgrade Plan for CS Lab 3</li>
+            <li>✅ <em>Executive:</em> Equipment Evaluation: Classroom Multimedia Systems and Replacement Recommendations</li>
+          </ul>
+
+          <h3>3. Heading Architecture &amp; Typographic Hierarchy</h3>
+          <p>
+            Technical writing relies on strict visual levels to organize content logically:
+          </p>
+          <ul>
+            <li><strong>Level 1 Heading (H1 / All Caps or Bold 14pt):</strong> Major structural sections (e.g., <code>INTRODUCTORY SUMMARY</code>, <code>CURRENT STATE OF INFRASTRUCTURE</code>, <code>RECOMMENDED ACTION PLAN</code>).</li>
+            <li><strong>Level 2 Heading (H2 / Title Case Bold 12pt):</strong> Logical subsections under H1 (e.g., <code>1.1 Hardware Specifications &amp; Failure Rates</code>, <code>1.2 Software Licensing and Network Latency</code>).</li>
+            <li><strong>Level 3 Heading (H3 / Run-in Bold with colon):</strong> Specific granular observations (e.g., <code>High Peak-Hour Demand:</code> Over 68% of users reported...).</li>
+          </ul>
+
+          <div class="note-box">
+            <div class="callout-label">Exam Tip: The Six Mark-Earning Habits</div>
+            <ol>
+              <li><strong>Plan First:</strong> Spend 3 minutes outlining the problem, criteria, and recommendation before writing.</li>
+              <li><strong>Lead with It:</strong> State the purpose and bottom-line recommendation in the very first paragraph.</li>
+              <li><strong>Select Data:</strong> Use specific numbers that prove your point rather than dumping raw logs.</li>
+              <li><strong>Calculate:</strong> Show totals, percentages, shares, and cost estimates with exact units (e.g., "PKR 260,000", "77% downtime").</li>
+              <li><strong>Stay in Limits:</strong> Write concisely; avoid flowery filler or personal venting.</li>
+              <li><strong>Check Figures:</strong> Re-verify that all numbers in the body match your summary totals.</li>
+            </ol>
+          </div>
+
+          <h3>4. Visual Integration: Tables and Figures</h3>
+          <p>
+            Never insert a table or chart without introducing it in the text first. Follow the golden rule: <strong>Introduce → Display → Explain</strong>.
+          </p>
+          <div class="example">
+            <div class="callout-label">Rule of Integration</div>
+            <p>
+              <em>"As detailed in Table 1 below, Lab 3 workstations experienced 42 hours of total downtime over the 30-day testing window, representing a 28% productivity loss."</em>
+            </p>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: Rewrite this poor subject line into a professional, informative one: "Meeting notes and things about printers."</summary>
+            <p><strong>Answer:</strong> <code>SUBJECT: Activity Report: Network Printer Performance Audit and Recommended Maintenance Schedule (October 2026)</code>. The revised subject line specifies the document type (Activity Report), the exact equipment/scope, and the operational takeaway.</p>
+          </details>
+
+          <details>
+            <summary>Q2: In a letter report, what punctuation mark must follow the salutation in American technical style?</summary>
+            <p><strong>Answer:</strong> A <strong>colon (:)</strong>, as in <code>Dear Dr. Naveed:</code>. A comma is strictly reserved for informal, social letters; business and technical correspondence mandates a colon.</p>
+          </details>
+
+          <details>
+            <summary>Q3: What error does a writer make when presenting a data table with no textual reference in the preceding paragraph?</summary>
+            <p><strong>Answer:</strong> The error is creating an "orphan visual." In technical writing, every table or figure must have an in-text lead-in callout (e.g., "As illustrated in Table 2...") before it appears, followed immediately by an interpretive sentence explaining what the data indicates.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 2 Key Takeaways</h4>
+            <ul>
+              <li>Memos use standard four-field headers (TO, FROM, DATE, SUBJECT); letters use letterhead, inside address, and salutation with colon.</li>
+              <li>Subject lines must be specific, front-loaded with keywords, and define document purpose.</li>
+              <li>Use a 3-tier heading hierarchy (H1, H2, run-in H3) to support scanning by busy executives.</li>
+              <li>Integrate visuals using the three-step sequence: Introduce with in-text callout, Display cleanly, and Interpret the key metric.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 3: FORMAL REPORT ARCHITECTURE
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-3" style="display: none;">
+          <h2><span class="topic-num">3</span>Formal Report Architecture: Front Matter, Body &amp; Back Matter</h2>
+
+          <p>
+            When technical investigations address multimillion-rupee capital budgets, university-wide strategic policies, or external government audits, informal memos are insufficient. The work demands a <strong>Formal Report</strong>—a modular, self-contained document engineered for diverse audiences with varying technical backgrounds and reading times.
+          </p>
+
+          <div class="definition">
+            <div class="callout-label">Definition: Modular Report Design</div>
+            <strong>Modular report design</strong> allows different readers to extract needed information from dedicated sections without reading the entire document. A CEO reads the Executive Summary, an IT director inspects the Discussion, and a systems engineer checks the technical Appendices.
+          </div>
+
+          <h3>1. Anatomical Breakdown of a Formal Report</h3>
+          <p>
+            A comprehensive formal report contains three primary divisions:
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Division</th>
+                <th>Component</th>
+                <th>Primary Function &amp; Content</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><strong>Front Matter</strong><br>(Prefatory Pages)</td>
+                <td><strong>Cover &amp; Title Page</strong></td>
+                <td>Full descriptive report title, author's name/title, client/recipient name, institution, and release date.</td>
+              </tr>
+              <tr>
+                <td><strong>Letter of Transmittal</strong></td>
+                <td>Formal cover letter bound inside the report; hands over the document, states authorization, acknowledges key contributors, and closes politely.</td>
+              </tr>
+              <tr>
+                <td><strong>Table of Contents (TOC) &amp; List of Figures</strong></td>
+                <td>Exact list of all headings, subheadings, tables, and figures with corresponding page numbers.</td>
+              </tr>
+              <tr>
+                <td><strong>Executive Summary / Abstract</strong></td>
+                <td>Self-contained synthesis: states problem, methodology, findings, and core recommendations. Written for executive decision-makers who have 2 minutes.</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><strong>Body of Report</strong><br>(Discussion)</td>
+                <td><strong>Introduction</strong></td>
+                <td>Subject, authorization, historical background, problem statement, scope/limitations, and roadmap of the report.</td>
+              </tr>
+              <tr>
+                <td><strong>Discussion / Findings</strong></td>
+                <td>The analytical core: presents experimental data, survey findings, cost calculations, and comparative evaluations under clear headings.</td>
+              </tr>
+              <tr>
+                <td><strong>Conclusions</strong></td>
+                <td>Logical synthesis of what the findings mean. States facts, trends, and diagnostic outcomes without introducing new raw data.</td>
+              </tr>
+              <tr>
+                <td><strong>Recommendations</strong></td>
+                <td>Actionable, prescriptive steps following directly from conclusions. Answers <em>who, what, when, and how much it will cost</em>.</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>Back Matter</strong><br>(Supplementary)</td>
+                <td><strong>References / Bibliography</strong></td>
+                <td>Complete list of all primary and secondary sources formatted in IEEE citation style.</td>
+              </tr>
+              <tr>
+                <td><strong>Appendices (A, B, C...)</strong></td>
+                <td>Bulky, highly specialized data: raw survey questionnaires, transcripts, source code, datasheets, or schematics that would clutter the body.</td>
+              </tr>
+              <tr>
+                <td><strong>Glossary &amp; Index</strong></td>
+                <td>Alphabetical list of specialized technical terms/acronyms and keyword page indexes.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>2. The Three Parts Students Confuse</h3>
+          <p>
+            Examiners frequently test students on the distinct boundaries between the <strong>Letter of Transmittal</strong>, the <strong>Executive Summary</strong>, and the <strong>Introduction</strong>:
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Criteria</th>
+                <th>Letter of Transmittal</th>
+                <th>Executive Summary</th>
+                <th>Introduction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Length</strong></td>
+                <td>Exactly 1 page</td>
+                <td>1–2 pages (condensed to ~5–10% of total report length)</td>
+                <td>1–3 pages (proportionate to body)</td>
+              </tr>
+              <tr>
+                <td><strong>Audience</strong></td>
+                <td>The specific individual who commissioned or authorized the report</td>
+                <td>Busy executives, funders, and senior decision-makers</td>
+                <td>Every reader who intends to read the body of the report</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Purpose</strong></td>
+                <td>Hands over the document; expresses professional courtesy and appreciation</td>
+                <td>Stands alone to provide the bottom-line findings and recommendations</td>
+                <td>Sets the operational stage: background, problem, scope, and reading roadmap</td>
+              </tr>
+              <tr>
+                <td><strong>Contains Recommendations?</strong></td>
+                <td>Only high-level mention or reference ("As discussed within...")</td>
+                <td><strong>Yes — prominently featured up front</strong> with costs and impacts</td>
+                <td><strong>No!</strong> Never reveals final recommendations or outcomes</td>
+              </tr>
+              <tr>
+                <td><strong>Tone &amp; Style</strong></td>
+                <td>Personal, conversational business letter tone (uses <em>I</em>, <em>we</em>, <em>thank you</em>)</td>
+                <td>Impersonal, high-density, professional, non-technical plain English</td>
+                <td>Formal technical tone; outlines research boundaries and methodology</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-box">
+            <div class="callout-label">The 2-Minute Executive Test</div>
+            If a busy CEO has only two minutes before a board meeting, which section will they open? <strong>The Executive Summary.</strong> It must stand alone completely: no reader should need to turn the page to understand what was discovered and what action must be authorized today.
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: An engineer places a 15-page printout of raw Python logs inside the report body. What structural rule was violated, and where should this data go?</summary>
+            <p><strong>Answer:</strong> The engineer violated the rule against cluttering the report body with bulky raw data. Uninterpreted logs distract general readers and disrupt analytical flow. This raw data belongs in an <strong>Appendix</strong> (e.g., <em>Appendix B: Raw Server Logging Output</em>) in the Back Matter, while only summary metrics and trend graphs appear in the Discussion section.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What is the sequence of components in a Letter of Transmittal?</summary>
+            <p><strong>Answer:</strong> <strong>Submission</strong> (stating document delivery and title) → <strong>Purpose / Authorization</strong> (referencing who requested the study and when) → <strong>Highlight of Major Finding</strong> (one brief sentence) → <strong>Acknowledgments</strong> (thanking individuals or labs that provided assistance) → <strong>Closing Off</strong> (offering future discussion or follow-up assistance).</p>
+          </details>
+
+          <details>
+            <summary>Q3: Can an Introduction section in a formal report reveal the author's final recommendations?</summary>
+            <p><strong>Answer:</strong> <strong>No.</strong> The Introduction establishes the context, problem statement, authorization, and structural plan of the document. Revealing final recommendations in the Introduction disrupts the logical progression of evidence. Recommendations belong strictly in the Executive Summary (for executive previews) and in the final Recommendations section following the Conclusions.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 3 Key Takeaways</h4>
+            <ul>
+              <li>Formal reports follow a three-part architecture: Front Matter (prefatory), Body (analytical), and Back Matter (supplementary).</li>
+              <li>The <strong>Letter of Transmittal</strong> delivers the document with thanks; the <strong>Executive Summary</strong> provides bottom-line results for decision-makers; the <strong>Introduction</strong> sets background, scope, and plan without spoiling recommendations.</li>
+              <li>Bulky raw logs, survey forms, and code snippets belong strictly in the <strong>Appendices</strong>, never in the report body.</li>
+              <li>Conclusions state what the evidence means; Recommendations specify exactly what action should be taken.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 4: PROPOSALS: SOLICITED, UNSOLICITED, GRANT
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-4" style="display: none;">
+          <h2><span class="topic-num">4</span>Proposals: Solicited, Unsolicited &amp; Grant Proposals</h2>
+
+          <p>
+            Unlike informational reports that document past actions, a <strong>proposal is an offer to solve a problem, alter a process, or provide a product/service in exchange for funding, approval, or institutional resources</strong>. It is inherently persuasive: it must convince a skeptical reader that a genuine problem exists, that the proposed method is technically viable, and that the author's team possesses the competence to execute on budget.
+          </p>
+
+          <div class="definition">
+            <div class="callout-label">Definition: Technical Proposal</div>
+            <strong>A proposal</strong> is a persuasive business document engineered to convince an internal or external decision-maker to approve a project, allocate resources, or award a commercial contract based on technical merit, operational feasibility, and return on investment.
+          </div>
+
+          <h3>1. The Three Primary Proposal Classifications</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Classification</th>
+                <th>Trigger &amp; Context</th>
+                <th>Key Challenge for Writer</th>
+                <th>Real Exam Scenario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Solicited Proposal</strong></td>
+                <td>Requested directly by a client, customer, or supervisor via an RFP (Request for Proposal), tender notice, or verbal directive.</td>
+                <td><strong>Strict compliance:</strong> Competing against rivals; must satisfy every explicit specification, formatting constraint, and deadline precisely.</td>
+                <td>A Chief Financial Officer discovers internal audit security flaws and directs the IT Manager to submit a proposal for security training and system overhaul.</td>
+              </tr>
+              <tr>
+                <td><strong>Unsolicited Proposal</strong></td>
+                <td>Initiated independently by the author without prior invitation or formal request from the recipient.</td>
+                <td><strong>Problem conviction:</strong> You must first persuade the reader that an unnoticed crisis or inefficiency exists before they will care about your proposed solution.</td>
+                <td>An employee discovers that company industrial machinery breaches updated safety standards and writes a proposal to management urging new procurement routes.</td>
+              </tr>
+              <tr>
+                <td><strong>Grant Proposal</strong></td>
+                <td>Submitted to funding agencies, government bodies (e.g., HEC, National Science Foundation), or philanthropic foundations offering capital for research or community development.</td>
+                <td><strong>Alignment with guidelines:</strong> Must demonstrate societal impact, institutional capacity, rigorous scientific methodology, and strict budget adherence.</td>
+                <td>A municipal health department doctor applies for a competitive corporate grant from a medical technology firm to fund a community health literacy campaign.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note-box">
+            <div class="callout-label">Past Paper Flashback: FAST Fall 2023 Exam Case Analysis</div>
+            <p>The Fall 2023 Midterm asked students to classify three real scenarios:</p>
+            <ol>
+              <li><em>Scenario A (Health Dept Grant):</em> <strong>Grant Proposal.</strong> A doctor writes a specific proposal meeting the published criteria of an external medical tech foundation offering competitive funding for health literacy.</li>
+              <li><em>Scenario B (CFO Audit Request):</em> <strong>Solicited Proposal.</strong> The CFO explicitly identified an audit vulnerability and asked his manager to submit a corrective proposal.</li>
+              <li><em>Scenario C (Ali's Safety Discovery):</em> <strong>Unsolicited Proposal.</strong> Ali identified a safety compliance issue on his own initiative and submitted a proposal without prior management request.</li>
+            </ol>
+          </div>
+
+          <h3>2. Internal vs. External Proposals</h3>
+          <ul>
+            <li><strong>Internal Proposal:</strong> Addressed to management within your own organization (e.g., requesting budget for a student-led peer tutoring initiative, proposing automated COVID temperature check software, or requesting new lab computers). Formatted as an <em>Informal Memo</em>.</li>
+            <li><strong>External Proposal:</strong> Addressed to an outside organization, prospective client, or funding consortium. Formatted as a <em>Formal Report</em> or <em>Letter Proposal</em> with binding legal obligations.</li>
+          </ul>
+
+          <div class="warning-box">
+            <div class="callout-label">Common Student Error: The "Presumed Problem" Fallacy</div>
+            In an <strong>unsolicited proposal</strong>, never jump directly to your product or software idea! If your recipient does not realize they have a problem, they will immediately dismiss your solution as an unnecessary expense. Dedicate significant introductory effort to documenting the current cost of inaction (lost revenue, safety liabilities, student dropouts).
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: Why is an unsolicited proposal generally more difficult to win than a solicited proposal?</summary>
+            <p><strong>Answer:</strong> In a solicited proposal, the client has already acknowledged their need and earmarked a budget; your only job is proving you are the best vendor. In an unsolicited proposal, the recipient has not allocated funds and may be entirely unaware of the problem. You must first prove that a costly problem exists before persuading them to spend money on your solution.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What is an RFP, and what role does it play in solicited proposals?</summary>
+            <p><strong>Answer:</strong> An <strong>RFP (Request for Proposal)</strong> is a formal document issued by an organization detailing project requirements, technical specifications, timelines, and evaluation criteria, inviting qualified contractors to submit competitive bids. In responding to an RFP, the proposal must mirror every guideline in the RFP to avoid disqualification.</p>
+          </details>
+
+          <details>
+            <summary>Q3: In a grant proposal to an educational funding council, what section carries the greatest weight alongside technical methodology?</summary>
+            <p><strong>Answer:</strong> The <strong>Statement of Need &amp; Broader Impact</strong>, coupled with the <strong>Budget Justification</strong>. Grant sponsors need to verify that public/philanthropic funds produce measurable community or scientific returns and that every rupee requested corresponds to audited direct expenses.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 4 Key Takeaways</h4>
+            <ul>
+              <li>Proposals are persuasive documents requesting funding, approval, or contractual partnership.</li>
+              <li><strong>Solicited proposals</strong> respond to invitations/RFPs; <strong>unsolicited proposals</strong> require first establishing the existence of a problem; <strong>grant proposals</strong> seek external philanthropic/institutional funding.</li>
+              <li>Internal proposals use Memo format; external proposals use Letter or Formal Report structure.</li>
+              <li>Always quantify the "cost of inaction" to convince executive reviewers of project urgency.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ─────────────────────────────────────────────────────
+             TOPIC 5: PROPOSAL STRUCTURE: TECH, MGMT & COST
+             ───────────────────────────────────────────────────── -->
+        <div class="topic-card" id="topic-5" style="display: none;">
+          <h2><span class="topic-num">5</span>Proposal Structure: Technical Plan, Management &amp; Cost Breakdown</h2>
+
+          <p>
+            Whether an informal 2-page memo proposal to your university director or a 20-page formal commercial bid, all successful technical proposals answer three fundamental executive questions:
+          </p>
+          <ol>
+            <li><strong>What will you do, and how?</strong> (Technical Plan)</li>
+            <li><strong>Who will do it, and when will it finish?</strong> (Management &amp; Schedule Plan)</li>
+            <li><strong>How much will it cost, and what is the return?</strong> (Cost &amp; Budget Plan)</li>
+          </ol>
+
+          <div class="definition">
+            <div class="callout-label">Definition: ABC Format in Proposals</div>
+            <strong>ABC Format</strong> structures the proposal logically:
+            <strong>Abstract</strong> (Need, purpose, expected ROI),
+            <strong>Body</strong> (Technical specs, methodology, management roster, schedule, itemized budget), and
+            <strong>Conclusion</strong> (Call to action, immediate implementation steps, authorization signature block).
+          </div>
+
+          <h3>1. The Three Core Pillars of Proposal Content</h3>
+
+          <h4>Pillar 1: Technical Proposal (The Solution)</h4>
+          <ul>
+            <li><strong>Statement of the Problem:</strong> Clear, factual description of current limitations backed by survey or empirical metrics.</li>
+            <li><strong>Proposed Methodology:</strong> Architectural design, software tech stack, algorithms, hardware modules, or instructional syllabus.</li>
+            <li><strong>Feasibility &amp; Risk Assessment:</strong> Evidence showing why this solution will succeed where prior efforts failed.</li>
+          </ul>
+
+          <h4>Pillar 2: Management &amp; Administrative Plan (The Execution)</h4>
+          <ul>
+            <li><strong>Personnel Roster:</strong> Key team members, qualifications, past relevant projects, and assigned project responsibilities.</li>
+            <li><strong>Logistics &amp; Facilities:</strong> Required rooms, lab access, server capacity, or administrative approvals.</li>
+            <li><strong>Milestones &amp; Schedule:</strong> Phased timeline with delivery dates for each milestone (often visualized using a Gantt chart or milestone table).</li>
+          </ul>
+
+          <h4>Pillar 3: Cost Proposal &amp; Budget Justification (The Price)</h4>
+          <p>
+            Executives reject proposals with vague round figures (e.g., "around PKR 300,000"). A professional proposal provides an <strong>itemized budget table</strong>:
+          </p>
+
+          <div class="example">
+            <div class="callout-label">Model Itemized Budget Table: Peer Tutoring Software Proposal</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Item Description</th>
+                  <th>Qty / Hours</th>
+                  <th>Unit Rate (PKR)</th>
+                  <th>Subtotal (PKR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Hardware</td>
+                  <td>Tablet devices for lab check-in stations</td>
+                  <td>3 units</td>
+                  <td>35,000</td>
+                  <td>105,000</td>
+                </tr>
+                <tr>
+                  <td>Software</td>
+                  <td>Cloud database hosting &amp; SSL certificate (6 mos)</td>
+                  <td>1 package</td>
+                  <td>45,000</td>
+                  <td>45,000</td>
+                </tr>
+                <tr>
+                  <td>Personnel</td>
+                  <td>Senior Student Lead Developers (Stipend)</td>
+                  <td>2 persons &times; 2 mos</td>
+                  <td>25,000 / mo</td>
+                  <td>100,000</td>
+                </tr>
+                <tr>
+                  <td>Contingency</td>
+                  <td>10% reserve for hardware accessories &amp; cabling</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>25,000</td>
+                </tr>
+                <tr>
+                  <td colspan="4" style="text-align: right; font-weight: 600;">Total Investment Required:</td>
+                  <td style="color: var(--ac); font-weight: 700;">PKR 275,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Common Proposal Errors in Student Exams</h3>
+          <div class="warning-box">
+            <div class="callout-label">Examiner's Critique: Top 4 Traps</div>
+            <ul>
+              <li><strong>Missing Administrative Logistics:</strong> Stating <em>what</em> should be done without explaining <em>who</em> manages scheduling, room bookings, and student verification.</li>
+              <li><strong>Zero Cost Transparency:</strong> Either forgetting the budget entirely or writing an arbitrary lump sum without itemization.</li>
+              <li><strong>Passive, Uncertain Tone:</strong> Using words like "we might try" or "maybe it will work" instead of confident, evidence-based language ("Implementation will reduce fail rates by an estimated 18% based on peer-reviewed benchmarks").</li>
+              <li><strong>Forgetting the Call to Action:</strong> Ending abruptly without stating the immediate next step (e.g., "Upon your approval, our committee will initiate tutor recruitment on November 15").</li>
+            </ul>
+          </div>
+
+          <h3>Practice Questions</h3>
+          <details>
+            <summary>Q1: In an informal proposal for a campus peer-tutoring system, why must administrative requirements be detailed alongside technical features?</summary>
+            <p><strong>Answer:</strong> Because technical features (e.g., an online booking app) cannot function without operational support: room reservations, peer tutor selection criteria, supervisor oversight, compensation mechanisms, and timetable coordination. Administrators fund projects only when logistical feasibility is proven.</p>
+          </details>
+
+          <details>
+            <summary>Q2: What is the purpose of a contingency line item in a proposal budget?</summary>
+            <p><strong>Answer:</strong> A <strong>contingency reserve</strong> (typically 5%–10% of total direct costs) accounts for unforeseen operational expenses, minor market price fluctuations, or minor cabling/hardware adjustments, demonstrating realistic financial risk management.</p>
+          </details>
+
+          <details>
+            <summary>Q3: How should a proposal conclude to maximize the probability of management sign-off?</summary>
+            <p><strong>Answer:</strong> With a clear, actionable <strong>Call to Action</strong> that defines the immediate next step, provides a definitive deadline, requests authorization to proceed, and offers a signature or meeting block for executive endorsement.</p>
+          </details>
+
+          <div class="summary-box">
+            <h4>Topic 5 Key Takeaways</h4>
+            <ul>
+              <li>Every winning proposal rests on three pillars: Technical Solution, Management Plan, and Itemized Cost Breakdown.</li>
+              <li>Structure proposals using the ABC Format: Abstract (need and value), Body (specs, schedule, budget), and Conclusion (call to action).</li>
+              <li>Never present lump-sum costs; always provide transparent, unit-priced budget tables with a contingency allowance.</li>
+              <li>Close with an explicit authorization request specifying milestone dates.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div><!-- /module-container -->
+
+      <!-- ═══════════════════════════════════════════════════════
+           BOTTOM NAVIGATION & BACK-TO-TOP
+           ═══════════════════════════════════════════════════════ -->
+      <div class="bottom-nav">
+        <button id="prev-btn" onclick="goPrev()">
+          <div>
+            <span class="btn-label">&larr; Previous</span>
+            <span class="btn-title" id="prev-title">Topic</span>
+          </div>
+        </button>
+        <button id="next-btn" onclick="goNext()">
+          <div>
+            <span class="btn-label">Next &rarr;</span>
+            <span class="btn-title" id="next-title">Topic</span>
+          </div>
+        </button>
+      </div>
+
+      <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">↑</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         INTERACTIVE SCRIPTS
+         ═══════════════════════════════════════════════════════ -->
+    <script>
+      const topics = ["topic-1", "topic-2", "topic-3", "topic-4", "topic-5"];
+      let currentTopicIndex = 0;
+
+      function getTopicTitle(id) {
+        const el = document.getElementById(id);
+        if (!el) return "";
+        const h2 = el.querySelector("h2");
+        return h2 ? h2.textContent.replace(/^\d+\s*/, "").trim() : "";
+      }
+
+      function toggleSidebar() {
+        const sb = document.getElementById("sidebar");
+        const bd = document.getElementById("sidebar-backdrop");
+        if (sb) sb.classList.toggle("open");
+        if (bd) bd.classList.toggle("active");
+      }
+
+      function showTopic(id) {
+        const idx = topics.indexOf(id);
+        if (idx === -1) return;
+        currentTopicIndex = idx;
+
+        topics.forEach((tId) => {
+          const card = document.getElementById(tId);
+          if (card) card.style.display = tId === id ? "block" : "none";
+        });
+
+        // Update active class in sidebar sublist
+        document.querySelectorAll(".nav-sublist a").forEach((a) => {
+          a.classList.remove("active");
+          if (a.getAttribute("onclick") && a.getAttribute("onclick").includes(id)) {
+            a.classList.add("active");
+          }
+        });
+
+        const pb = document.getElementById("prev-btn");
+        const nb = document.getElementById("next-btn");
+        const pt = document.getElementById("prev-title");
+        const nt = document.getElementById("next-title");
+
+        if (currentTopicIndex > 0) {
+          pb.style.display = "flex";
+          if (pt) pt.textContent = getTopicTitle(topics[currentTopicIndex - 1]);
+        } else {
+          pb.style.display = "none";
+        }
+
+        if (currentTopicIndex < topics.length - 1) {
+          nb.style.display = "flex";
+          if (nt) nt.textContent = getTopicTitle(topics[currentTopicIndex + 1]);
+        } else {
+          nb.style.display = "none";
+        }
+
+        const t = document.getElementById(id);
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        if (window.innerWidth <= 768) {
+          const sb = document.getElementById("sidebar");
+          const bd = document.getElementById("sidebar-backdrop");
+          if (sb) sb.classList.remove("open");
+          if (bd) bd.classList.remove("active");
+        }
+      }
+
+      function goPrev() {
+        if (currentTopicIndex > 0) showTopic(topics[currentTopicIndex - 1]);
+      }
+      function goNext() {
+        if (currentTopicIndex < topics.length - 1) showTopic(topics[currentTopicIndex + 1]);
+      }
+
+      function toggleSection(el) {
+        const s = el.nextElementSibling,
+          c = el.querySelector(".chevron");
+        if (s.style.display === "none") {
+          s.style.display = "block";
+          if (c) c.style.transform = "rotate(0deg)";
+        } else {
+          s.style.display = "none";
+          if (c) c.style.transform = "rotate(-90deg)";
+        }
+      }
+
+      function filterContent() {
+        const q = document.getElementById("search-input").value.toLowerCase();
+        document.querySelectorAll(".nav-sublist li").forEach((i) => {
+          i.style.display = i.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+      }
+
+      // Initialize
+      if (topics.length > 0) showTopic(topics[0]);
+      window.addEventListener("scroll", () => {
+        const bb = document.getElementById("back-to-top");
+        if (bb) bb.style.display = window.scrollY > 300 ? "flex" : "none";
+      });
+    </script>
+  </body>
+</html>
