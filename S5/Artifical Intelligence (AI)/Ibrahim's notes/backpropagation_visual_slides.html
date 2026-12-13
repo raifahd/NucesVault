@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Network Backpropagation & Gradient Descent - 18 Step Visual Masterclass</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulse-glow-blue {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(59, 130, 246, 1)); }
+    }
+    @keyframes pulse-glow-red {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(239, 68, 68, 1)); }
+    }
+    @keyframes pulse-glow-purple {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(168, 85, 247, 1)); }
+    }
+    @keyframes pulse-glow-emerald {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(16, 185, 129, 1)); }
+    }
+    @keyframes flow-forward {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flow-backward {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 24; }
+    }
+    .flow-fwd {
+      stroke-dasharray: 6, 6;
+      animation: flow-forward 0.8s linear infinite;
+    }
+    .flow-bwd {
+      stroke-dasharray: 6, 6;
+      animation: flow-backward 0.8s linear infinite;
+    }
+    .glow-blue { animation: pulse-glow-blue 1.5s ease-in-out infinite; }
+    .glow-red { animation: pulse-glow-red 1.5s ease-in-out infinite; }
+    .glow-purple { animation: pulse-glow-purple 1.5s ease-in-out infinite; }
+    .glow-emerald { animation: pulse-glow-emerald 1.5s ease-in-out infinite; }
+    
+    .slide-enter {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dimmed {
+      opacity: 0.18;
+      transition: opacity 0.3s ease;
+    }
+    .active-line {
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#0b1120] text-[#f8fafc] antialiased min-h-screen p-3 md:p-5 flex flex-col font-sans select-none">
+
+  <!-- Header & Navigation Bar -->
+  <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30">FAST-NUCES • CS401 AI</span>
+        <span id="headerPhaseBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Phase 1: Forward Pass</span>
+      </div>
+      <h1 class="text-lg md:text-xl font-bold tracking-tight text-white mt-1">
+        Backpropagation & Gradient Descent: 18 Micro-Steps
+      </h1>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-2">
+      <button id="prevBtn" onclick="changeStep(-1)" class="px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-sm font-semibold transition flex items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        <span>Previous</span>
+      </button>
+
+      <div class="bg-slate-900 border border-slate-700 px-3 py-1 rounded-lg text-xs font-mono flex items-center gap-2">
+        <span id="stepCounter" class="text-blue-400 font-bold">Step 1</span>
+        <span class="text-slate-500">/ 18</span>
+      </div>
+
+      <button id="nextBtn" onclick="changeStep(1)" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition flex items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-blue-600/30">
+        <span>Next Step</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="max-w-7xl w-full mx-auto my-2">
+    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+      <div id="progressBar" class="bg-blue-500 h-full transition-all duration-300" style="width: 5.5%;"></div>
+    </div>
+  </div>
+
+  <!-- Quick Horizontal Steps Scrollbar -->
+  <div class="max-w-7xl w-full mx-auto pb-2 overflow-x-auto">
+    <div id="stepsPillsContainer" class="flex gap-1.5 min-w-max text-xs">
+      <!-- Injected via JavaScript -->
+    </div>
+  </div>
+
+  <!-- Main Slide Workspace -->
+  <main class="max-w-7xl w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 my-1">
+    
+    <!-- Left Column: Interactive Network Diagram (SVG) -->
+    <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between shadow-2xl relative">
+      
+      <!-- Top Diagram Bar -->
+      <div class="flex items-center justify-between pb-2 border-b border-slate-800 text-xs">
+        <span class="font-mono flex items-center gap-2">
+          <span id="statusIndicatorDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-ping"></span>
+          <span id="statusText" class="text-white font-semibold">Step 1: Network Topology</span>
+        </span>
+        <div class="flex items-center gap-3 font-mono text-slate-400">
+          <span>Target: <strong class="text-emerald-400">d = 1.0</strong></span>
+          <span>Rate: <strong class="text-purple-400">η = 0.9</strong></span>
+        </div>
+      </div>
+
+      <!-- SVG Canvas -->
+      <div class="relative w-full aspect-[16/10] my-auto">
+        <svg id="netSvg" viewBox="0 0 720 400" class="w-full h-full select-none">
+          <defs>
+            <marker id="arrow-fwd" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+            </marker>
+            <marker id="arrow-bwd" viewBox="0 0 10 10" refX="24" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 10 1 L 0 5 L 10 9 z" fill="#ef4444" />
+            </marker>
+            <marker id="arrow-neutral" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Layer Column Background Guides -->
+          <text x="90" y="28" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">INPUT LAYER</text>
+          <text x="360" y="28" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">HIDDEN LAYER</text>
+          <text x="610" y="28" fill="#64748b" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">OUTPUT LAYER</text>
+
+          <!-- Synaptic Weight Connections (Lines) -->
+          <!-- Inputs to Node 4 -->
+          <line id="line-14" x1="90" y1="90" x2="360" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+          <line id="line-24" x1="90" y1="200" x2="360" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+          <line id="line-34" x1="90" y1="310" x2="360" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+
+          <!-- Inputs to Node 5 -->
+          <line id="line-15" x1="90" y1="90" x2="360" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+          <line id="line-25" x1="90" y1="200" x2="360" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+          <line id="line-35" x1="90" y1="310" x2="360" y2="270" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+
+          <!-- Hidden to Output Node 6 -->
+          <line id="line-46" x1="360" y1="130" x2="610" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+          <line id="line-56" x1="360" y1="270" x2="610" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow-neutral)"/>
+
+          <!-- Final Network Output -->
+          <line id="line-out" x1="610" y1="200" x2="690" y2="200" stroke="#475569" stroke-width="3" marker-end="url(#arrow-neutral)"/>
+
+          <!-- Weight Text Badges on Connections -->
+          <g id="weights-layer" font-size="11" font-family="monospace">
+            <!-- w14 -->
+            <g id="grp-w14">
+              <rect id="rect-w14" x="200" y="93" width="54" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w14" x="227" y="106" fill="#cbd5e1" text-anchor="middle">w14=0.2</text>
+            </g>
+
+            <!-- w24 -->
+            <g id="grp-w24">
+              <rect id="rect-w24" x="180" y="152" width="54" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w24" x="207" y="165" fill="#cbd5e1" text-anchor="middle">w24=0.4</text>
+            </g>
+
+            <!-- w34 -->
+            <g id="grp-w34">
+              <rect id="rect-w34" x="180" y="215" width="60" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w34" x="210" y="228" fill="#cbd5e1" text-anchor="middle">w34=-0.5</text>
+            </g>
+
+            <!-- w15 -->
+            <g id="grp-w15">
+              <rect id="rect-w15" x="230" y="175" width="60" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w15" x="260" y="188" fill="#cbd5e1" text-anchor="middle">w15=-0.3</text>
+            </g>
+
+            <!-- w25 -->
+            <g id="grp-w25">
+              <rect id="rect-w25" x="230" y="238" width="54" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w25" x="257" y="251" fill="#cbd5e1" text-anchor="middle">w25=0.1</text>
+            </g>
+
+            <!-- w35 -->
+            <g id="grp-w35">
+              <rect id="rect-w35" x="200" y="293" width="54" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w35" x="227" y="306" fill="#cbd5e1" text-anchor="middle">w35=0.2</text>
+            </g>
+
+            <!-- w46 -->
+            <g id="grp-w46">
+              <rect id="rect-w46" x="465" y="145" width="60" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w46" x="495" y="158" fill="#cbd5e1" text-anchor="middle">w46=-0.3</text>
+            </g>
+
+            <!-- w56 -->
+            <g id="grp-w56">
+              <rect id="rect-w56" x="465" y="238" width="60" height="18" rx="4" fill="#0b1120" stroke="#334155"/>
+              <text id="lbl-w56" x="495" y="251" fill="#cbd5e1" text-anchor="middle">w56=-0.2</text>
+            </g>
+          </g>
+
+          <!-- BIAS BADGES -->
+          <g id="bias-layer" font-size="10" font-family="monospace">
+            <!-- b4 -->
+            <g id="grp-b4">
+              <rect id="rect-b4" x="335" y="65" width="52" height="18" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+              <text id="lbl-b4" x="361" y="78" fill="#38bdf8" text-anchor="middle">b4=-0.4</text>
+              <line x1="361" y1="83" x2="361" y2="105" stroke="#38bdf8" stroke-dasharray="2,2"/>
+            </g>
+
+            <!-- b5 -->
+            <g id="grp-b5">
+              <rect id="rect-b5" x="335" y="320" width="52" height="18" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+              <text id="lbl-b5" x="361" y="333" fill="#38bdf8" text-anchor="middle">b5=0.2</text>
+              <line x1="361" y1="320" x2="361" y2="295" stroke="#38bdf8" stroke-dasharray="2,2"/>
+            </g>
+
+            <!-- b6 -->
+            <g id="grp-b6">
+              <rect id="rect-b6" x="585" y="135" width="52" height="18" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+              <text id="lbl-b6" x="611" y="148" fill="#38bdf8" text-anchor="middle">b6=0.1</text>
+              <line x1="611" y1="153" x2="611" y2="175" stroke="#38bdf8" stroke-dasharray="2,2"/>
+            </g>
+          </g>
+
+          <!-- NEURONS (NODES) -->
+          <!-- Input Node 1 -->
+          <g id="node-1">
+            <circle id="circle-1" cx="90" cy="90" r="24" fill="#1e293b" stroke="#60a5fa" stroke-width="2.5"/>
+            <text x="90" y="87" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">x₁</text>
+            <text x="90" y="103" fill="#93c5fd" font-size="10" font-mono text-anchor="middle">= 1</text>
+          </g>
+
+          <!-- Input Node 2 -->
+          <g id="node-2">
+            <circle id="circle-2" cx="90" cy="200" r="24" fill="#1e293b" stroke="#60a5fa" stroke-width="2.5"/>
+            <text x="90" y="197" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">x₂</text>
+            <text x="90" y="213" fill="#93c5fd" font-size="10" font-mono text-anchor="middle">= 0</text>
+          </g>
+
+          <!-- Input Node 3 -->
+          <g id="node-3">
+            <circle id="circle-3" cx="90" cy="310" r="24" fill="#1e293b" stroke="#60a5fa" stroke-width="2.5"/>
+            <text x="90" y="307" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">x₃</text>
+            <text x="90" y="323" fill="#93c5fd" font-size="10" font-mono text-anchor="middle">= 1</text>
+          </g>
+
+          <!-- Hidden Node 4 -->
+          <g id="node-4">
+            <circle id="circle-4" cx="360" cy="130" r="27" fill="#1e293b" stroke="#818cf8" stroke-width="2.5"/>
+            <text x="360" y="125" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">Node 4</text>
+            <text id="out-4" x="360" y="143" fill="#c7d2fe" font-size="10" font-mono text-anchor="middle">O₄=?</text>
+          </g>
+
+          <!-- Hidden Node 5 -->
+          <g id="node-5">
+            <circle id="circle-5" cx="360" cy="270" r="27" fill="#1e293b" stroke="#818cf8" stroke-width="2.5"/>
+            <text x="360" y="265" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">Node 5</text>
+            <text id="out-5" x="360" y="283" fill="#c7d2fe" font-size="10" font-mono text-anchor="middle">O₅=?</text>
+          </g>
+
+          <!-- Output Node 6 -->
+          <g id="node-6">
+            <circle id="circle-6" cx="610" cy="200" r="29" fill="#1e293b" stroke="#34d399" stroke-width="3"/>
+            <text x="610" y="195" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">Node 6</text>
+            <text id="out-6" x="610" y="214" fill="#a7f3d0" font-size="11" font-mono text-anchor="middle">O₆=?</text>
+          </g>
+
+          <!-- Output Target Banner -->
+          <g id="target-box">
+            <rect x="640" y="160" width="70" height="26" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+            <text x="675" y="177" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Target: 1.0</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Quick Status Footer under SVG -->
+      <div class="pt-3 border-t border-slate-800 grid grid-cols-3 text-center text-xs">
+        <div>
+          <span class="text-slate-400 block text-[11px]">Pass 1 Loss</span>
+          <span id="stat-loss0" class="font-mono font-bold text-amber-400">E₀ = 0.14</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[11px]">Output Prediction</span>
+          <span id="stat-o6" class="font-mono font-bold text-slate-300">O₆: 0.47 ➔ 0.52</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[11px]">Pass 2 Loss</span>
+          <span id="stat-loss1" class="font-mono font-bold text-emerald-400">E₁ = 0.11 (-21%)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Step Explanation & Arithmetic Details -->
+    <div class="lg:col-span-5 flex flex-col gap-3">
+      
+      <!-- Slide Content Card -->
+      <div id="slideContent" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-2xl flex-1 flex flex-col justify-between slide-enter">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Conceptual Teaching Anchor -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-xs flex items-center justify-between">
+        <span class="text-slate-400">Keyboard shortcuts: Use <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px]">◀</kbd> and <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px]">▶</kbd> to step</span>
+        <span class="text-blue-400 font-medium">18 Steps Total</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const stepsData = [
+      // STEP 1
+      {
+        phase: "Phase 0: Setup",
+        badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+        title: "Step 1: Network Architecture & Input Vector",
+        statusText: "Architecture: 3 Inputs, 2 Hidden, 1 Output",
+        statusColor: "bg-blue-400",
+        activeLines: [],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-1", "node-2", "node-3"],
+        nodeOutputs: { o4: "O₄=?", o5: "O₅=?", o6: "O₆=?" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">Step 1 of 18 • Architecture</span>
+            <h2 class="text-lg font-bold text-white mt-2">The Multi-Layer Perceptron (MLP)</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We begin with a feedforward network designed to solve non-linear mapping. The network consists of:
+            </p>
+            <div class="mt-3 space-y-2 text-xs font-mono bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+              <div class="flex justify-between"><span class="text-blue-400 font-bold">Input Layer:</span> <span>3 Nodes (x₁=1, x₂=0, x₃=1)</span></div>
+              <div class="flex justify-between"><span class="text-indigo-400 font-bold">Hidden Layer:</span> <span>2 Neurons (Node 4, Node 5)</span></div>
+              <div class="flex justify-between"><span class="text-emerald-400 font-bold">Output Layer:</span> <span>1 Neuron (Node 6)</span></div>
+              <div class="flex justify-between"><span class="text-amber-400 font-bold">Target Output:</span> <span>d = 1.0</span></div>
+            </div>
+            <div class="mt-3 p-2.5 bg-blue-500/10 rounded border border-blue-500/20 text-xs text-blue-300">
+              💡 <strong>Key Principle:</strong> Input nodes are pass-through buffers. They do not have weights, biases, or activation functions.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to inspect the initial weights and biases.
+          </div>
+        `
+      },
+      // STEP 2
+      {
+        phase: "Phase 0: Setup",
+        badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+        title: "Step 2: Initial Weights, Biases & Learning Rate",
+        statusText: "Parameters: 8 Synaptic Weights + 3 Biases",
+        statusColor: "bg-blue-400",
+        activeLines: ["line-14", "line-24", "line-34", "line-15", "line-25", "line-35", "line-46", "line-56"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: [],
+        highlightParams: ["grp-w14", "grp-w24", "grp-w34", "grp-w15", "grp-w25", "grp-w35", "grp-w46", "grp-w56", "grp-b4", "grp-b5", "grp-b6"],
+        nodeOutputs: { o4: "O₄=?", o5: "O₅=?", o6: "O₆=?" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">Step 2 of 18 • Parameters</span>
+            <h2 class="text-lg font-bold text-white mt-2">Initial Weights & Hyperparameters</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Weights represent synaptic connection strengths, while biases shift the activation threshold.
+            </p>
+            <div class="mt-3 space-y-1.5 text-xs font-mono bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+              <div class="flex justify-between"><span class="text-indigo-400 font-bold">To Node 4:</span> <span>w₁₄=0.2, w₂₄=0.4, w₃₄=-0.5, b₄=-0.4</span></div>
+              <div class="flex justify-between"><span class="text-indigo-400 font-bold">To Node 5:</span> <span>w₁₅=-0.3, w₂₅=0.1, w₃₅=0.2, b₅=0.2</span></div>
+              <div class="flex justify-between"><span class="text-emerald-400 font-bold">To Node 6:</span> <span>w₄₆=-0.3, w₅₆=-0.2, b₆=0.1</span></div>
+              <div class="flex justify-between pt-1 border-t border-slate-800"><span class="text-purple-400 font-bold">Learning Rate (η):</span> <span>0.9 (Step size multiplier)</span></div>
+            </div>
+            <div class="mt-3 p-2.5 bg-slate-800/80 rounded border border-slate-700 text-xs text-slate-300">
+              We now begin <strong>Pass 1: Forward Propagation</strong> to compute the network's prediction.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to compute Hidden Node 4's linear sum ($z₄$).
+          </div>
+        `
+      },
+      // STEP 3
+      {
+        phase: "Phase 1: Forward Pass",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 3: Hidden Node 4 — Linear Combination (z₄)",
+        statusText: "Computing Linear Weighted Sum z₄",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-14", "line-24", "line-34"],
+        fwdFlow: ["line-14", "line-24", "line-34"],
+        bwdFlow: [],
+        glowNodes: ["node-4"],
+        highlightParams: ["grp-w14", "grp-w24", "grp-w34", "grp-b4"],
+        nodeOutputs: { o4: "z₄=-0.7", o5: "O₅=?", o6: "O₆=?" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 3 of 18 • Forward Pass</span>
+            <h2 class="text-lg font-bold text-white mt-2">Computing Net Input $z₄$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Node 4 gathers incoming signals from $x₁, x₂, x₃$, scales them by their respective weights, and adds bias $b₄$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-indigo-500/40 text-xs font-mono space-y-1">
+              <div class="text-indigo-400 font-bold mb-1">Formula: z₄ = x₁w₁₄ + x₂w₂₄ + x₃w₃₄ + b₄</div>
+              <div class="text-slate-300">x₁ × w₁₄ = 1 × 0.2 = <span class="text-sky-300">0.2</span></div>
+              <div class="text-slate-300">x₂ × w₂₄ = 0 × 0.4 = <span class="text-sky-300">0.0</span></div>
+              <div class="text-slate-300">x₃ × w₃₄ = 1 × (-0.5) = <span class="text-sky-300">-0.5</span></div>
+              <div class="text-slate-300">Bias b₄ = <span class="text-sky-300">-0.4</span></div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                z₄ = 0.2 + 0.0 - 0.5 - 0.4 = -0.7
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-slate-800/80 rounded text-xs text-slate-300">
+              Notice that $x₂=0$ completely zeroes out the second connection during the forward pass.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we pass $z₄ = -0.7$ through the Sigmoid activation function.
+          </div>
+        `
+      },
+      // STEP 4
+      {
+        phase: "Phase 1: Forward Pass",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 4: Hidden Node 4 — Sigmoid Squashing (O₄)",
+        statusText: "Squashing z₄ into Activation O₄ = 0.33",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-14", "line-24", "line-34"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-4"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=?", o6: "O₆=?" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 4 of 18 • Forward Pass</span>
+            <h2 class="text-lg font-bold text-white mt-2">Sigmoid Activation $O₄$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We apply the non-linear logistic sigmoid function $\\sigma(z) = \\frac{1}{1 + e^{-z}}$ to squash the real value $-0.7$ into the range $(0, 1)$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-indigo-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-indigo-400 font-bold">O₄ = 1 / (1 + e^(-z₄))</div>
+              <div class="text-slate-300">O₄ = 1 / (1 + e^(-(-0.7))) = 1 / (1 + e^0.7)</div>
+              <div class="text-slate-300">e^0.7 ≈ 2.01375</div>
+              <div class="text-slate-300">Denominator = 1 + 2.01375 = 3.01375</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                O₄ = 1 / 3.01375 = 0.3318 ≈ 0.33
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-emerald-500/10 rounded border border-emerald-500/20 text-xs text-emerald-300">
+              ✅ Node 4 is now fully activated with output <strong>0.33</strong>.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to compute Hidden Node 5's linear sum ($z₅$).
+          </div>
+        `
+      },
+      // STEP 5
+      {
+        phase: "Phase 1: Forward Pass",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 5: Hidden Node 5 — Linear Combination (z₅)",
+        statusText: "Computing Linear Weighted Sum z₅",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-15", "line-25", "line-35"],
+        fwdFlow: ["line-15", "line-25", "line-35"],
+        bwdFlow: [],
+        glowNodes: ["node-5"],
+        highlightParams: ["grp-w15", "grp-w25", "grp-w35", "grp-b5"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "z₅=0.1", o6: "O₆=?" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 5 of 18 • Forward Pass</span>
+            <h2 class="text-lg font-bold text-white mt-2">Computing Net Input $z₅$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Now Node 5 calculates its own linear combination from the 3 input lines and its bias $b₅$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-indigo-500/40 text-xs font-mono space-y-1">
+              <div class="text-indigo-400 font-bold mb-1">Formula: z₅ = x₁w₁₅ + x₂w₂₅ + x₃w₃₅ + b₅</div>
+              <div class="text-slate-300">x₁ × w₁₅ = 1 × (-0.3) = <span class="text-sky-300">-0.3</span></div>
+              <div class="text-slate-300">x₂ × w₂₅ = 0 × 0.1 = <span class="text-sky-300">0.0</span></div>
+              <div class="text-slate-300">x₃ × w₃₅ = 1 × 0.2 = <span class="text-sky-300">0.2</span></div>
+              <div class="text-slate-300">Bias b₅ = <span class="text-sky-300">0.2</span></div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                z₅ = -0.3 + 0.0 + 0.2 + 0.2 = +0.1
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-slate-800/80 rounded text-xs text-slate-300">
+              Notice that the net sum is positive (+0.1), so its sigmoid output will be slightly above 0.5.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we pass $z₅ = +0.1$ through the Sigmoid activation function.
+          </div>
+        `
+      },
+      // STEP 6
+      {
+        phase: "Phase 1: Forward Pass",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 6: Hidden Node 5 — Sigmoid Squashing (O₅)",
+        statusText: "Squashing z₅ into Activation O₅ = 0.52",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-15", "line-25", "line-35"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-5"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "O₆=?" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 6 of 18 • Forward Pass</span>
+            <h2 class="text-lg font-bold text-white mt-2">Sigmoid Activation $O₅$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We apply the sigmoid function to squelch $z₅ = 0.1$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-indigo-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-indigo-400 font-bold">O₅ = 1 / (1 + e^(-z₅))</div>
+              <div class="text-slate-300">O₅ = 1 / (1 + e^(-0.1))</div>
+              <div class="text-slate-300">e^(-0.1) ≈ 0.90484</div>
+              <div class="text-slate-300">Denominator = 1 + 0.90484 = 1.90484</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                O₅ = 1 / 1.90484 = 0.52498 ≈ 0.52
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-emerald-500/10 rounded border border-emerald-500/20 text-xs text-emerald-300">
+              ✅ Both hidden activations are ready: <strong>O₄ = 0.33</strong> and <strong>O₅ = 0.52</strong>.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to feed these activations into Output Node 6.
+          </div>
+        `
+      },
+      // STEP 7
+      {
+        phase: "Phase 1: Forward Pass",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 7: Output Node 6 — Linear Combination (z₆)",
+        statusText: "Computing Linear Weighted Sum z₆ at Output",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-46", "line-56"],
+        fwdFlow: ["line-46", "line-56"],
+        bwdFlow: [],
+        glowNodes: ["node-6"],
+        highlightParams: ["grp-w46", "grp-w56", "grp-b6"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "z₆=-0.1" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 7 of 18 • Forward Pass</span>
+            <h2 class="text-lg font-bold text-white mt-2">Computing Output Net Input $z₆$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Output Node 6 treats $O₄$ and $O₅$ as its inputs, scales them by $w₄₆$ and $w₅₆$, and adds bias $b₆$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-emerald-500/40 text-xs font-mono space-y-1">
+              <div class="text-emerald-400 font-bold mb-1">Formula: z₆ = O₄w₄₆ + O₅w₅₆ + b₆</div>
+              <div class="text-slate-300">O₄ × w₄₆ = 0.33 × (-0.3) = <span class="text-sky-300">-0.099</span></div>
+              <div class="text-slate-300">O₅ × w₅₆ = 0.52 × (-0.2) = <span class="text-sky-300">-0.104</span></div>
+              <div class="text-slate-300">Bias b₆ = <span class="text-sky-300">+0.100</span></div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                z₆ = -0.099 - 0.104 + 0.1 = -0.103 ≈ -0.1
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-slate-800/80 rounded text-xs text-slate-300">
+              Your teacher rounded $-0.103$ to <strong>$-0.1$</strong> for convenience on the chalkboard.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we pass $z₆ = -0.1$ through the Sigmoid activation to get the final output $O₆$.
+          </div>
+        `
+      },
+      // STEP 8
+      {
+        phase: "Phase 1: Forward Pass",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 8: Output Node 6 — Final Prediction (O₆)",
+        statusText: "Actual Prediction Produced: O₆ = 0.47",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-46", "line-56", "line-out"],
+        fwdFlow: ["line-out"],
+        bwdFlow: [],
+        glowNodes: ["node-6"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "O₆=0.47" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 8 of 18 • Forward Pass</span>
+            <h2 class="text-lg font-bold text-white mt-2">The Network's Actual Output $O₆$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We squash $z₆ = -0.1$ using the sigmoid function:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-emerald-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-emerald-400 font-bold">O₆ = 1 / (1 + e^(-z₆))</div>
+              <div class="text-slate-300">O₆ = 1 / (1 + e^(-(-0.1))) = 1 / (1 + e^0.1)</div>
+              <div class="text-slate-300">e^0.1 ≈ 1.10517</div>
+              <div class="text-slate-300">Denominator = 1 + 1.10517 = 2.10517</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                O₆ = 1 / 2.10517 = 0.4750 ≈ 0.47
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-amber-500/10 rounded border border-amber-500/30 text-xs text-amber-300">
+              ⚠️ The desired output is <strong>d = 1.0</strong>, but the network predicted <strong>O₆ = 0.47</strong>!
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to calculate the initial loss ($E₀$).
+          </div>
+        `
+      },
+      // STEP 9
+      {
+        phase: "Phase 1: Forward Pass Complete",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "Step 9: Evaluating Loss (Initial Error E₀)",
+        statusText: "Pass 1 Error Measured: E₀ = 0.14",
+        statusColor: "bg-amber-400",
+        activeLines: ["line-out"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-6"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "O₆=0.47" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">Step 9 of 18 • Error Evaluation</span>
+            <h2 class="text-lg font-bold text-white mt-2">Quantifying Network Wrongness</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We quantify the discrepancy using the Half-Mean-Squared-Error loss function:
+            </p>
+            <div class="mt-3 p-3 bg-amber-500/10 rounded-lg border border-amber-500/30 text-xs font-mono space-y-1.5">
+              <div class="text-amber-400 font-bold">E₀ = ½(d - O₆)²</div>
+              <div class="text-slate-300">d = 1.0, O₆ = 0.47</div>
+              <div class="text-slate-300">(d - O₆) = (1.0 - 0.47) = 0.53</div>
+              <div class="text-slate-300">(0.53)² = 0.2809</div>
+              <div class="pt-1.5 border-t border-amber-500/30 text-sm font-bold text-amber-300">
+                E₀ = ½ × 0.2809 = 0.14045 ≈ 0.14
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-slate-800/80 rounded text-xs text-slate-300">
+              Our error altitude on the loss landscape is <strong>0.14</strong>. We now initiate <strong>Phase 2: Backpropagation</strong> to move downhill!
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to compute the error signal at Output Node 6.
+          </div>
+        `
+      },
+      // STEP 10
+      {
+        phase: "Phase 2: Backpropagation",
+        badgeColor: "bg-red-500/20 text-red-400 border-red-500/30",
+        title: "Step 10: Output Error Gradient (E₆)",
+        statusText: "Backpropagation Begins: Calculating E₆",
+        statusColor: "bg-red-400",
+        activeLines: ["line-out"],
+        fwdFlow: [],
+        bwdFlow: ["line-out"],
+        glowNodes: ["node-6"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "E₆=0.13" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">Step 10 of 18 • Backprop</span>
+            <h2 class="text-lg font-bold text-white mt-2">Computing Output Error Signal $E₆$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We take the derivative of the error with respect to the output neuron's net input $z₆$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-red-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-red-400 font-bold">Teacher's Delta Rule: E₆ = O₆(1 - O₆)(d - O₆)</div>
+              <div class="text-slate-300">O₆ = 0.47</div>
+              <div class="text-slate-300">(1 - O₆) = (1 - 0.47) = 0.53</div>
+              <div class="text-slate-300">(d - O₆) = (1.0 - 0.47) = 0.53</div>
+              <div class="text-slate-300">E₆ = 0.47 × 0.53 × 0.53</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-red-400">
+                E₆ = 0.132023 ≈ 0.13
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-blue-500/10 rounded border border-blue-500/20 text-xs text-blue-300">
+              💡 <strong>Ma'am's Method Check:</strong> $\\frac{\\partial E}{\\partial z₆} = -(d - O₆)O₆(1-O₆) = -0.13$. Since $E₆ = -\\frac{\\partial E}{\\partial z₆}$, the signs match 100%!
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we propagate this error backward to Hidden Node 4.
+          </div>
+        `
+      },
+      // STEP 11
+      {
+        phase: "Phase 2: Backpropagation",
+        badgeColor: "bg-red-500/20 text-red-400 border-red-500/30",
+        title: "Step 11: Error Propagated to Hidden Node 4 (E₄)",
+        statusText: "Backpropagating across w₄₆ to Node 4",
+        statusColor: "bg-red-400",
+        activeLines: ["line-46"],
+        fwdFlow: [],
+        bwdFlow: ["line-46"],
+        glowNodes: ["node-4"],
+        highlightParams: ["grp-w46"],
+        nodeOutputs: { o4: "E₄=-0.0086", o5: "O₅=0.52", o6: "E₆=0.13" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">Step 11 of 18 • Backprop</span>
+            <h2 class="text-lg font-bold text-white mt-2">Computing Hidden Error $E₄$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Hidden Node 4 has no direct target! Its error is calculated by multiplying its derivative $O₄(1-O₄)$ by the downstream error $E₆$ weighted by $w₄₆$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-indigo-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-indigo-400 font-bold">E₄ = O₄(1 - O₄) × [E₆ × w₄₆]</div>
+              <div class="text-slate-300">O₄(1 - O₄) = 0.33 × (1 - 0.33) = 0.2211</div>
+              <div class="text-slate-300">Downstream effect = 0.13 × (-0.3) = -0.039</div>
+              <div class="text-slate-300">E₄ = 0.2211 × (-0.039)</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-red-400">
+                E₄ = -0.0086229 ≈ -0.0086
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-slate-800/80 rounded text-xs text-slate-300">
+              Notice $E₄$ is negative because the weight $w₄₆ = -0.3$ is negative!
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we propagate the error backward across $w₅₆$ to Hidden Node 5.
+          </div>
+        `
+      },
+      // STEP 12
+      {
+        phase: "Phase 2: Backpropagation",
+        badgeColor: "bg-red-500/20 text-red-400 border-red-500/30",
+        title: "Step 12: Error Propagated to Hidden Node 5 (E₅)",
+        statusText: "Backpropagating across w₅₆ to Node 5",
+        statusColor: "bg-red-400",
+        activeLines: ["line-56"],
+        fwdFlow: [],
+        bwdFlow: ["line-56"],
+        glowNodes: ["node-5"],
+        highlightParams: ["grp-w56"],
+        nodeOutputs: { o4: "E₄=-0.0086", o5: "E₅=-0.0065", o6: "E₆=0.13" },
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">Step 12 of 18 • Backprop</span>
+            <h2 class="text-lg font-bold text-white mt-2">Computing Hidden Error $E₅$</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Similarly, Hidden Node 5 receives its error contribution through connection $w₅₆$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-indigo-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-indigo-400 font-bold">E₅ = O₅(1 - O₅) × [E₆ × w₅₆]</div>
+              <div class="text-slate-300">O₅(1 - O₅) = 0.52 × (1 - 0.52) = 0.2496</div>
+              <div class="text-slate-300">Downstream effect = 0.13 × (-0.2) = -0.026</div>
+              <div class="text-slate-300">E₅ = 0.2496 × (-0.026)</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-red-400">
+                E₅ = -0.0064896 ≈ -0.0065
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-emerald-500/10 rounded border border-emerald-500/20 text-xs text-emerald-300">
+              🎉 <strong>Backpropagation complete!</strong> All error signals are determined: $E₆ = 0.13$, $E₄ = -0.0086$, $E₅ = -0.0065$.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to update Output Layer weights and bias ($w₄₆, w₅₆, b₆$).
+          </div>
+        `
+      },
+      // STEP 13
+      {
+        phase: "Phase 3: Parameter Updates",
+        badgeColor: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+        title: "Step 13: Updating Output Layer (w₄₆, w₅₆, b₆)",
+        statusText: "Updating Output Weights: w₄₆, w₅₆ and Bias b₆",
+        statusColor: "bg-purple-400",
+        activeLines: ["line-46", "line-56"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-6"],
+        highlightParams: ["grp-w46", "grp-w56", "grp-b6"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "O₆=0.47" },
+        updatedOutputWeights: true,
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30">Step 13 of 18 • Delta Updates</span>
+            <h2 class="text-lg font-bold text-white mt-2">Updating Output Parameters</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              Formula: <code class="text-purple-300">w_new = w_old + η·E₆·O_in</code> and <code class="text-purple-300">b_new = b_old + η·E₆</code> with <code class="text-purple-300">η = 0.9</code>:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-purple-500/40 text-xs font-mono space-y-2">
+              <div>
+                <span class="text-purple-300 font-bold block">Weight w₄₆ (from O₄ = 0.33):</span>
+                <span class="text-slate-400">w₄₆ = -0.3 + 0.9 × (0.13) × (0.33)</span><br>
+                <span class="text-slate-400">w₄₆ = -0.3 + 0.03861 = </span><strong class="text-emerald-400">-0.26</strong>
+              </div>
+              <div class="pt-1.5 border-t border-slate-800">
+                <span class="text-purple-300 font-bold block">Weight w₅₆ (from O₅ = 0.52):</span>
+                <span class="text-slate-400">w₅₆ = -0.2 + 0.9 × (0.13) × (0.52)</span><br>
+                <span class="text-slate-400">w₅₆ = -0.2 + 0.06084 = </span><strong class="text-emerald-400">-0.14</strong>
+              </div>
+              <div class="pt-1.5 border-t border-slate-800">
+                <span class="text-purple-300 font-bold block">Bias b₆:</span>
+                <span class="text-slate-400">b₆ = 0.1 + 0.9 × (0.13) = 0.1 + 0.117 = </span><strong class="text-emerald-400">0.22</strong>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we update the weights feeding into Hidden Node 4.
+          </div>
+        `
+      },
+      // STEP 14
+      {
+        phase: "Phase 3: Parameter Updates",
+        badgeColor: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+        title: "Step 14: Updating Node 4 Weights & Bias",
+        statusText: "Updating Node 4: w₁₄, w₂₄, w₃₄ and b₄",
+        statusColor: "bg-purple-400",
+        activeLines: ["line-14", "line-24", "line-34"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-4"],
+        highlightParams: ["grp-w14", "grp-w24", "grp-w34", "grp-b4"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "O₆=0.47" },
+        updatedOutputWeights: true,
+        updatedNode4Weights: true,
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30">Step 14 of 18 • Delta Updates</span>
+            <h2 class="text-lg font-bold text-white mt-2">Updating Node 4 Parameters</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We update connections leading into Node 4 using error signal $E₄ = -0.0086$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-purple-500/40 text-xs font-mono space-y-1.5">
+              <div>
+                <span class="text-purple-300 font-bold">w₁₄ (x₁ = 1):</span>
+                <span class="text-slate-400">0.2 + 0.9(-0.0086)(1) = 0.2 - 0.00774 ≈ </span><strong class="text-emerald-400">0.19</strong>
+              </div>
+              <div>
+                <span class="text-purple-300 font-bold">w₂₄ (x₂ = 0):</span>
+                <span class="text-slate-400">0.4 + 0.9(-0.0086)(0) = </span><strong class="text-slate-300">0.40</strong> <span class="text-[10px] text-slate-500">(unaffected!)</span>
+              </div>
+              <div>
+                <span class="text-purple-300 font-bold">w₃₄ (x₃ = 1):</span>
+                <span class="text-slate-400">-0.5 + 0.9(-0.0086)(1) = -0.5 - 0.00774 ≈ </span><strong class="text-emerald-400">-0.51</strong>
+              </div>
+              <div>
+                <span class="text-purple-300 font-bold">Bias b₄:</span>
+                <span class="text-slate-400">-0.4 + 0.9(-0.0086) = -0.4 - 0.00774 ≈ </span><strong class="text-emerald-400">-0.41</strong>
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-slate-800/80 rounded text-xs text-slate-300">
+              💡 <strong>Key Fact:</strong> Since input $x₂ = 0$, weight $w₂₄$ receives 0 gradient and does not change.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Next, we update the weights feeding into Hidden Node 5.
+          </div>
+        `
+      },
+      // STEP 15
+      {
+        phase: "Phase 3: Parameter Updates",
+        badgeColor: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+        title: "Step 15: Updating Node 5 Weights & Bias",
+        statusText: "Updating Node 5: w₁₅, w₂₅, w₃₅ and b₅",
+        statusColor: "bg-purple-400",
+        activeLines: ["line-15", "line-25", "line-35"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-5"],
+        highlightParams: ["grp-w15", "grp-w25", "grp-w35", "grp-b5"],
+        nodeOutputs: { o4: "O₄=0.33", o5: "O₅=0.52", o6: "O₆=0.47" },
+        updatedOutputWeights: true,
+        updatedNode4Weights: true,
+        updatedNode5Weights: true,
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30">Step 15 of 18 • Delta Updates</span>
+            <h2 class="text-lg font-bold text-white mt-2">Updating Node 5 Parameters</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We update connections leading into Node 5 using error signal $E₅ = -0.0065$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-purple-500/40 text-xs font-mono space-y-1.5">
+              <div>
+                <span class="text-purple-300 font-bold">w₁₅ (x₁ = 1):</span>
+                <span class="text-slate-400">-0.3 + 0.9(-0.0065)(1) = -0.3 - 0.00585 ≈ </span><strong class="text-emerald-400">-0.31</strong>
+              </div>
+              <div>
+                <span class="text-purple-300 font-bold">w₂₅ (x₂ = 0):</span>
+                <span class="text-slate-400">0.1 + 0.9(-0.0065)(0) = </span><strong class="text-slate-300">0.10</strong> <span class="text-[10px] text-slate-500">(unaffected!)</span>
+              </div>
+              <div>
+                <span class="text-purple-300 font-bold">w₃₅ (x₃ = 1):</span>
+                <span class="text-slate-400">0.2 + 0.9(-0.0065)(1) = 0.2 - 0.00585 ≈ </span><strong class="text-emerald-400">0.19</strong>
+              </div>
+              <div>
+                <span class="text-purple-300 font-bold">Bias b₅:</span>
+                <span class="text-slate-400">0.2 + 0.9(-0.0065) = 0.2 - 0.00585 ≈ </span><strong class="text-emerald-400">0.19</strong>
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-emerald-500/10 rounded border border-emerald-500/20 text-xs text-emerald-300">
+              🚀 <strong>All 11 parameters have been successfully updated!</strong> Now we test if error truly decreased.
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to run the Second Forward Pass for Hidden Nodes.
+          </div>
+        `
+      },
+      // STEP 16
+      {
+        phase: "Phase 4: Verification",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 16: Pass 2 — Recomputing Hidden Activations",
+        statusText: "Pass 2: New Hidden Activations O₄=0.32, O₅=0.52",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-14", "line-24", "line-34", "line-15", "line-25", "line-35"],
+        fwdFlow: ["line-14", "line-24", "line-34", "line-15", "line-25", "line-35"],
+        bwdFlow: [],
+        glowNodes: ["node-4", "node-5"],
+        nodeOutputs: { o4: "O₄=0.32", o5: "O₅=0.52", o6: "O₆=?" },
+        updatedAllWeights: true,
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 16 of 18 • Pass 2 Verification</span>
+            <h2 class="text-lg font-bold text-white mt-2">Forward Pass 2: Hidden Layer</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We push the same input $(1, 0, 1)$ through our brand-new weights:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-emerald-500/40 text-xs font-mono space-y-2">
+              <div>
+                <span class="text-emerald-400 font-bold block">New Hidden Node 4:</span>
+                <span class="text-slate-400">z₄ = (1)(0.19) + (0)(0.4) + (1)(-0.51) + (-0.41) = </span><strong>-0.73</strong><br>
+                <span class="text-slate-400">O₄ = 1 / (1 + e^0.73) = 1 / 3.07508 ≈ </span><strong class="text-emerald-400">0.32</strong>
+              </div>
+              <div class="pt-1.5 border-t border-slate-800">
+                <span class="text-emerald-400 font-bold block">New Hidden Node 5:</span>
+                <span class="text-slate-400">z₅ = (1)(-0.31) + (0)(0.1) + (1)(0.19) + 0.19 = </span><strong>0.07</strong><br>
+                <span class="text-slate-400">O₅ = 1 / (1 + e^-0.07) = 1 / 1.93239 ≈ </span><strong class="text-emerald-400">0.52</strong>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> to recompute the Output Node prediction.
+          </div>
+        `
+      },
+      // STEP 17
+      {
+        phase: "Phase 4: Verification",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 17: Pass 2 — Recomputing Output (O₆)",
+        statusText: "Pass 2 Output: O₆ moved from 0.47 to 0.52!",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-46", "line-56", "line-out"],
+        fwdFlow: ["line-46", "line-56", "line-out"],
+        bwdFlow: [],
+        glowNodes: ["node-6"],
+        nodeOutputs: { o4: "O₄=0.32", o5: "O₅=0.52", o6: "O₆=0.52" },
+        updatedAllWeights: true,
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 17 of 18 • Pass 2 Verification</span>
+            <h2 class="text-lg font-bold text-white mt-2">New Prediction at Output Node 6</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We now calculate the new prediction $O₆$ using the new output weights $w₄₆ = -0.26, w₅₆ = -0.14, b₆ = 0.22$:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-emerald-500/40 text-xs font-mono space-y-1.5">
+              <div class="text-emerald-400 font-bold">z₆ = O₄w₄₆ + O₅w₅₆ + b₆</div>
+              <div class="text-slate-300">z₆ = (0.32)(-0.26) + (0.52)(-0.14) + 0.22</div>
+              <div class="text-slate-300">z₆ = -0.0832 - 0.0728 + 0.22 = <strong class="text-white">0.064</strong></div>
+              <div class="text-slate-300">O₆ = 1 / (1 + e^-0.064) = 1 / 1.9380</div>
+              <div class="pt-1.5 border-t border-slate-800 text-sm font-bold text-emerald-400">
+                New O₆ = 0.516 ≈ 0.52
+              </div>
+            </div>
+            <div class="mt-3 p-2 bg-emerald-500/10 rounded border border-emerald-500/20 text-xs text-emerald-300">
+              🎯 <strong>Target is 1.0:</strong> Output moved from <strong>0.47 ➔ 0.52</strong>!
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            Click <strong>Next Step</strong> for the final error comparison and convergence proof.
+          </div>
+        `
+      },
+      // STEP 18
+      {
+        phase: "Phase 4: Complete Proof",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "Step 18: Proof of Improvement (E₀ ➔ E₁)",
+        statusText: "Error Reduced from 0.14 to 0.11 (-21.4% Drop!)",
+        statusColor: "bg-emerald-400",
+        activeLines: ["line-out"],
+        fwdFlow: [],
+        bwdFlow: [],
+        glowNodes: ["node-6"],
+        nodeOutputs: { o4: "O₄=0.32", o5: "O₅=0.52", o6: "O₆=0.52" },
+        updatedAllWeights: true,
+        html: `
+          <div>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Step 18 of 18 • Milestone Reached</span>
+            <h2 class="text-lg font-bold text-white mt-2">Verification & Convergence Proof</h2>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              We compare the error before and after the single gradient descent update step:
+            </p>
+            <div class="mt-3 p-3 bg-slate-950/90 rounded-lg border border-emerald-500/50 text-xs font-mono space-y-2">
+              <div class="flex justify-between items-center pb-1.5 border-b border-slate-800 font-bold">
+                <span class="text-slate-400">Metric</span>
+                <span class="text-amber-400">Pass 1 (Before)</span>
+                <span class="text-emerald-400">Pass 2 (After)</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-300">Output Prediction (O₆)</span>
+                <span class="text-amber-300 font-bold">0.47</span>
+                <span class="text-emerald-300 font-bold">0.52 (closer to 1.0)</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-300">Loss E = ½(d - O)²</span>
+                <span class="text-amber-300 font-bold">E₀ = 0.14</span>
+                <span class="text-emerald-300 font-bold">E₁ = 0.11</span>
+              </div>
+              <div class="pt-2 border-t border-slate-800 text-center text-sm font-bold text-emerald-400">
+                🎉 Error Reduction: ΔE = -0.03 (-21.4%)
+              </div>
+            </div>
+            <div class="mt-3 p-2.5 bg-emerald-500/10 rounded-lg border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed">
+              <strong>First Principles Proven:</strong> By taking the partial derivatives via the chain rule and stepping opposite to the gradient, the network successfully descended the error bowl!
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800 text-xs text-slate-400">
+            You have mastered all 18 micro-steps! Use Previous or click any pill to revisit.
+          </div>
+        `
+      }
+    ];
+
+    let currentStep = 0;
+
+    // Build the 18 pills
+    function initPills() {
+      const container = document.getElementById('stepsPillsContainer');
+      container.innerHTML = '';
+      stepsData.forEach((step, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `pill-${idx}`;
+        btn.textContent = `${idx + 1}`;
+        btn.title = step.title;
+        btn.className = "px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition border border-slate-800 bg-slate-900 text-slate-400 hover:text-white";
+        btn.onclick = () => goToStep(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderStep(index) {
+      const step = stepsData[index];
+
+      // Update counters & buttons
+      document.getElementById('stepCounter').textContent = `Step ${index + 1}`;
+      document.getElementById('prevBtn').disabled = (index === 0);
+      document.getElementById('nextBtn').disabled = (index === stepsData.length - 1);
+
+      // Update progress bar
+      const pct = ((index + 1) / stepsData.length) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // Update header phase badge
+      const phaseBadge = document.getElementById('headerPhaseBadge');
+      phaseBadge.textContent = step.phase;
+      phaseBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold border ${step.badgeColor}`;
+
+      // Update pills highlighting
+      stepsData.forEach((_, idx) => {
+        const p = document.getElementById(`pill-${idx}`);
+        if (p) {
+          if (idx === index) {
+            p.className = "px-3 py-1 rounded-md font-mono text-xs font-bold transition bg-blue-600 text-white shadow-md shadow-blue-500/30 border border-blue-400 scale-105";
+          } else if (idx < index) {
+            p.className = "px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition bg-slate-800 text-emerald-400 border border-slate-700";
+          } else {
+            p.className = "px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition bg-slate-900 text-slate-400 hover:text-white border border-slate-800";
+          }
+        }
+      });
+
+      // Update diagram top status text
+      document.getElementById('statusText').textContent = step.statusText;
+      document.getElementById('statusIndicatorDot').className = `w-2.5 h-2.5 rounded-full ${step.statusColor} inline-block animate-ping`;
+
+      // Update slide explanation card
+      const contentEl = document.getElementById('slideContent');
+      contentEl.innerHTML = step.html;
+      contentEl.classList.remove('slide-enter');
+      void contentEl.offsetWidth; // force reflow
+      contentEl.classList.add('slide-enter');
+
+      // Update node texts
+      document.getElementById('out-4').textContent = step.nodeOutputs.o4;
+      document.getElementById('out-5').textContent = step.nodeOutputs.o5;
+      document.getElementById('out-6').textContent = step.nodeOutputs.o6;
+
+      // Update weight values based on step flags
+      const isUpdatedAll = step.updatedAllWeights;
+      const isUpdatedOutput = step.updatedOutputWeights || isUpdatedAll;
+      const isUpdatedNode4 = step.updatedNode4Weights || isUpdatedAll;
+      const isUpdatedNode5 = step.updatedNode5Weights || isUpdatedAll;
+
+      document.getElementById('lbl-w46').textContent = isUpdatedOutput ? "w46=-0.26" : "w46=-0.3";
+      document.getElementById('lbl-w56').textContent = isUpdatedOutput ? "w56=-0.14" : "w56=-0.2";
+      document.getElementById('lbl-b6').textContent  = isUpdatedOutput ? "b6=0.22" : "b6=0.1";
+
+      document.getElementById('lbl-w14').textContent = isUpdatedNode4 ? "w14=0.19" : "w14=0.2";
+      document.getElementById('lbl-w24').textContent = "w24=0.4";
+      document.getElementById('lbl-w34').textContent = isUpdatedNode4 ? "w34=-0.51" : "w34=-0.5";
+      document.getElementById('lbl-b4').textContent  = isUpdatedNode4 ? "b4=-0.41" : "b4=-0.4";
+
+      document.getElementById('lbl-w15').textContent = isUpdatedNode5 ? "w15=-0.31" : "w15=-0.3";
+      document.getElementById('lbl-w25').textContent = "w25=0.1";
+      document.getElementById('lbl-w35').textContent = isUpdatedNode5 ? "w35=0.19" : "w35=0.2";
+      document.getElementById('lbl-b5').textContent  = isUpdatedNode5 ? "b5=0.19" : "b5=0.2";
+
+      // Reset all lines styling
+      const allLines = ["line-14", "line-24", "line-34", "line-15", "line-25", "line-35", "line-46", "line-56", "line-out"];
+      allLines.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.setAttribute('stroke', '#475569');
+          el.setAttribute('stroke-width', '2');
+          el.setAttribute('marker-end', 'url(#arrow-neutral)');
+          el.classList.remove('flow-fwd', 'flow-bwd', 'dimmed', 'active-line');
+          
+          if (step.activeLines && step.activeLines.length > 0) {
+            if (step.activeLines.includes(id)) {
+              el.classList.add('active-line');
+            } else {
+              el.classList.add('dimmed');
+            }
+          }
+        }
+      });
+
+      // Forward active flow
+      if (step.fwdFlow) {
+        step.fwdFlow.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.setAttribute('stroke', '#38bdf8');
+            el.setAttribute('stroke-width', '3.5');
+            el.setAttribute('marker-end', 'url(#arrow-fwd)');
+            el.classList.add('flow-fwd');
+            el.classList.remove('dimmed');
+          }
+        });
+      }
+
+      // Backward active flow
+      if (step.bwdFlow) {
+        step.bwdFlow.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.setAttribute('stroke', '#ef4444');
+            el.setAttribute('stroke-width', '3.5');
+            el.setAttribute('marker-end', 'url(#arrow-bwd)');
+            el.classList.add('flow-bwd');
+            el.classList.remove('dimmed');
+          }
+        });
+      }
+
+      // Reset glows on circles
+      ["circle-1", "circle-2", "circle-3", "circle-4", "circle-5", "circle-6"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('glow-blue', 'glow-red', 'glow-purple', 'glow-emerald');
+        }
+      });
+
+      // Apply glows
+      if (step.glowNodes) {
+        step.glowNodes.forEach(nid => {
+          const cId = nid.replace('node-', 'circle-');
+          const el = document.getElementById(cId);
+          if (el) {
+            if (step.phase.includes("Phase 2")) el.classList.add('glow-red');
+            else if (step.phase.includes("Phase 3")) el.classList.add('glow-purple');
+            else if (step.phase.includes("Phase 4") || nid === "node-6") el.classList.add('glow-emerald');
+            else el.classList.add('glow-blue');
+          }
+        });
+      }
+
+      // Highlight parameter badges
+      const allParams = ["grp-w14", "grp-w24", "grp-w34", "grp-w15", "grp-w25", "grp-w35", "grp-w46", "grp-w56", "grp-b4", "grp-b5", "grp-b6"];
+      allParams.forEach(pid => {
+        const el = document.getElementById(pid);
+        if (el) {
+          const rect = el.querySelector('rect');
+          if (rect) {
+            if (step.highlightParams && step.highlightParams.includes(pid)) {
+              rect.setAttribute('stroke', '#a855f7');
+              rect.setAttribute('stroke-width', '2');
+            } else {
+              rect.setAttribute('stroke', '#334155');
+              rect.setAttribute('stroke-width', '1');
+            }
+          }
+        }
+      });
+    }
+
+    function changeStep(direction) {
+      const newStep = currentStep + direction;
+      if (newStep >= 0 && newStep < stepsData.length) {
+        currentStep = newStep;
+        renderStep(currentStep);
+      }
+    }
+
+    function goToStep(index) {
+      if (index >= 0 && index < stepsData.length) {
+        currentStep = index;
+        renderStep(currentStep);
+      }
+    }
+
+    // Keyboard support
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        changeStep(1);
+      } else if (e.key === 'ArrowLeft') {
+        changeStep(-1);
+      }
+    });
+
+    initPills();
+    renderStep(0);
+  </script>
+</body>
+</html>

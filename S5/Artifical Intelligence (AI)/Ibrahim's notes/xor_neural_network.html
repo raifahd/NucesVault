@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XOR Forward Neural Network — Interactive Geometric Visualizer</title>
+  
+  <!-- Typography: Fraunces, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: STRICT EARTHEN SCHOLARLY PALETTE (No blue / No purple)
+       ========================================================================== */
+    :root {
+      --bg-paper: #F1E9DA;
+      --paper-card: #F9F5EC;
+      --paper-panel: #EAE1D0;
+      --paper-hover: #E3D8C3;
+      --ink: #1D1A16;
+      --ink-soft: #423C33;
+      --muted-text: #6A6050;
+      --muted-border: #C8BDAB;
+      --muted-lines: #D9CEBD;
+
+      /* Pedagogical Tokens */
+      --class-0: #D9561E;       /* Ember Orange (Circles, y=0) */
+      --class-0-light: #F7D7C7;
+      --class-1: #3F6B3A;       /* Moss Green (Triangles, y=1) */
+      --class-1-light: #D2E3CF;
+      --accent-ochre: #C9972B;  /* Ochre for Line 1 and highlights */
+      --line-h2: #7A4F23;       /* Warm Earth Brown for Line 2 */
+      --heat-mid: #EDE3CF;      /* Neutral midpoint */
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(201, 151, 43, 0.04) 0%, transparent 60%),
+        radial-gradient(circle at 90% 90%, rgba(63, 107, 58, 0.04) 0%, transparent 60%);
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: var(--paper-card);
+      border-bottom: 2px solid var(--ink);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--accent-ochre);
+      color: var(--ink);
+      padding: 2px 7px;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-paper);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.1s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn:hover {
+      background: var(--paper-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .btn.primary {
+      background: var(--accent-ochre);
+      color: var(--ink);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+    }
+
+    .status-badge.solved {
+      background: #D2E3CF;
+      color: #21401D;
+    }
+
+    .status-badge.unsolved {
+      background: #F7D7C7;
+      color: #6A2208;
+    }
+
+    /* Main Grid Layout: 3 Columns */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 390px 1fr 370px;
+      gap: 1.15rem;
+      padding: 1.15rem 1.5rem;
+      max-width: 1720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    @media (max-width: 1300px) {
+      main {
+        grid-template-columns: 360px 1fr;
+      }
+      .right-column {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .right-column {
+        grid-column: span 1;
+      }
+    }
+
+    /* Shared Card Styles */
+    .card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--muted-lines);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--muted-border);
+      padding-bottom: 0.45rem;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted-text);
+    }
+
+    /* ==========================================================================
+       LEFT COLUMN: 2D DECISION GRAPH & GEOMETRY
+       ========================================================================== */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .graph-view-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 0.5rem;
+      background: var(--paper-panel);
+      padding: 5px 6px;
+      border: 1px solid var(--muted-border);
+    }
+
+    .view-mode-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-mode-btn:hover {
+      background: var(--paper-hover);
+    }
+
+    .view-mode-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      box-shadow: 1px 1px 0 rgba(0,0,0,0.25);
+    }
+
+    .graph-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--ink);
+      overflow: hidden;
+    }
+
+    #decision-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .graph-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      background: var(--paper-panel);
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--muted-border);
+    }
+
+    .line-status-box {
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .line-status-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.35;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-top: 3px;
+      flex-shrink: 0;
+      border: 1px solid var(--ink);
+    }
+
+    .line-status-item.ok {
+      color: #21401D;
+    }
+
+    .line-status-item.ok .status-indicator {
+      background: #3F6B3A;
+    }
+
+    .line-status-item.pending {
+      color: #932E08;
+    }
+
+    .line-status-item.pending .status-indicator {
+      background: #D9561E;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .legend-circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--class-0);
+      border: 1px solid var(--ink);
+    }
+
+    .legend-triangle {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 10px solid var(--class-1);
+    }
+
+    .legend-line-h1 {
+      width: 14px;
+      height: 3px;
+      background: var(--accent-ochre);
+    }
+
+    .legend-line-h2 {
+      width: 14px;
+      height: 3px;
+      background: var(--line-h2);
+    }
+
+    .legend-boundary {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed var(--ink);
+    }
+
+    .point-picker-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .point-btn {
+      flex: 1;
+      min-width: 65px;
+      padding: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.1s;
+    }
+
+    .point-btn:hover {
+      background: var(--paper-hover);
+    }
+
+    .point-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      box-shadow: 2px 2px 0 var(--accent-ochre);
+    }
+
+    /* ==========================================================================
+       CENTER COLUMN: NETWORK ARCHITECTURE & STEP-BY-STEP HAND MATH
+       ========================================================================== */
+    .center-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .network-svg-box {
+      width: 100%;
+      height: 330px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--ink);
+      position: relative;
+    }
+
+    #network-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Edge weight badge on line */
+    .edge-weight-badge {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .edge-weight-badge:hover rect {
+      stroke: var(--accent-ochre);
+      stroke-width: 2px;
+      fill: #FFF6DD;
+    }
+
+    /* Neuron Node styling */
+    .neuron-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .neuron-node:hover circle.outer-ring {
+      stroke: var(--accent-ochre);
+      stroke-width: 3.5px;
+    }
+
+    /* Step-by-Step Hand Calculation Walkthrough */
+    .calc-walkthrough {
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .calc-step {
+      background: var(--bg-paper);
+      border: 1px solid var(--muted-border);
+      padding: 0.55rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      transition: all 0.25s ease;
+    }
+
+    .calc-step.step-active {
+      background: #FFF9E6 !important;
+      border: 2px solid var(--accent-ochre) !important;
+      box-shadow: 0 0 12px rgba(201, 151, 43, 0.45) !important;
+      transform: translateX(3px);
+    }
+
+    .calc-step-header {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-text);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .calc-highlight {
+      background: rgba(201, 151, 43, 0.25);
+      padding: 1px 4px;
+      border-bottom: 1.5px solid var(--accent-ochre);
+      font-weight: 700;
+    }
+
+    .active-badge-tag {
+      background: var(--accent-ochre);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .calc-tabs {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--paper-panel);
+      padding: 2px;
+      border: 1px solid var(--muted-border);
+    }
+
+    .calc-tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
+    }
+
+    .calc-tab-btn:hover {
+      background: var(--paper-hover);
+    }
+
+    .calc-tab-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      box-shadow: 1px 1px 0 rgba(0,0,0,0.25);
+    }
+
+    /* Phase Track & Pedagogical Ticker Banner */
+    .phase-track-box {
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      padding: 0.60rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .phase-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.30rem;
+      flex-wrap: wrap;
+    }
+
+    .phase-pill {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      background: var(--bg-paper);
+      border: 1px solid var(--ink);
+      color: var(--muted-text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .phase-pill:hover {
+      background: var(--paper-hover);
+    }
+
+    .phase-pill.active {
+      background: var(--accent-ochre);
+      color: var(--ink);
+      font-weight: 700;
+      border-color: var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .phase-pill.active-blame {
+      background: var(--class-0);
+      color: #FAF6EE;
+      font-weight: 700;
+      border-color: var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .phase-pill.active-update {
+      background: var(--class-1);
+      color: #FAF6EE;
+      font-weight: 700;
+      border-color: var(--ink);
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .phase-ticker-text {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--ink);
+      line-height: 1.45;
+      background: var(--paper-card);
+      padding: 5px 9px;
+      border: 1px solid var(--muted-border);
+      border-left: 3.5px solid var(--accent-ochre);
+    }
+
+    /* Slider flash highlight on backpropagation weight update */
+    @keyframes flash-param {
+      0% { background: #FFD54F; transform: scale(1.02); }
+      50% { background: #FFF9E6; }
+      100% { background: var(--bg-paper); transform: scale(1); }
+    }
+
+    .param-row.param-flash {
+      animation: flash-param 1.2s ease-out;
+      border-radius: 2px;
+    }
+
+    /* SVG Bright Highlights & Glows */
+    .dimmed {
+      opacity: 0.22 !important;
+      transition: opacity 0.25s ease;
+    }
+
+    .active-bright-node {
+      filter: drop-shadow(0 0 8px rgba(201, 151, 43, 0.9));
+      transition: all 0.2s ease;
+    }
+
+    .active-blame-node {
+      filter: drop-shadow(0 0 8px rgba(217, 86, 30, 0.9));
+      transition: all 0.2s ease;
+    }
+
+    .grad-badge-box {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .grad-badge-box:hover {
+      transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       RIGHT COLUMN: TRUTH TABLE & WEIGHT SLIDERS
+       ========================================================================== */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Truth Table */
+    .truth-table-box {
+      border-collapse: collapse;
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-align: center;
+    }
+
+    .truth-table-box th {
+      background: var(--paper-panel);
+      border: 1px solid var(--ink);
+      padding: 6px 4px;
+      font-weight: 700;
+      font-size: 0.70rem;
+      color: var(--ink);
+    }
+
+    .truth-table-box td {
+      border: 1px solid var(--ink);
+      padding: 6px 4px;
+      background: var(--bg-paper);
+    }
+
+    .truth-table-box tr.active-row td {
+      background: #FFF5DC !important;
+      font-weight: 700;
+      border-top: 2px solid var(--accent-ochre);
+      border-bottom: 2px solid var(--accent-ochre);
+    }
+
+    .truth-table-box tr.correct td {
+      background: rgba(63, 107, 58, 0.08);
+    }
+
+    .truth-table-box tr.wrong td {
+      background: rgba(217, 86, 30, 0.12);
+    }
+
+    .tag-correct {
+      color: #21401D;
+      font-weight: 700;
+    }
+
+    .tag-wrong {
+      color: #932E08;
+      font-weight: 700;
+    }
+
+    /* Weight & Bias Parameter Sliders */
+    .param-group {
+      border: 1.5px solid var(--ink);
+      background: var(--bg-paper);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .param-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px dashed var(--muted-border);
+      padding-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .param-row {
+      display: grid;
+      grid-template-columns: 72px 20px 1fr 20px 52px;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+    }
+
+    .nudge-btn {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--paper-panel);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      color: var(--ink);
+      line-height: 1;
+      transition: all 0.1s ease;
+    }
+
+    .nudge-btn:hover {
+      background: var(--accent-ochre);
+      color: var(--ink);
+    }
+
+    .param-label {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .param-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--muted-border);
+      border: 1px solid var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .param-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: var(--ink);
+      cursor: pointer;
+      border: 1px solid var(--bg-paper);
+    }
+
+    .param-slider:focus::-webkit-slider-thumb {
+      background: var(--accent-ochre);
+    }
+
+    .param-input {
+      width: 58px;
+      padding: 2px 4px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      border: 1px solid var(--ink);
+      background: var(--paper-card);
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* Teacher's Note */
+    .teacher-note {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      border-left: 3px solid var(--accent-ochre);
+      padding-left: 0.65rem;
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="brand-title">
+      <span>XOR Neural Network</span>
+      <span class="brand-badge">2-2-1 Architecture · Backpropagation</span>
+    </div>
+
+    <div class="header-actions">
+      <div id="status-badge" class="status-badge unsolved">
+        <span id="status-icon">⚠️</span>
+        <span id="status-text">Accuracy: 2/4 (50%)</span>
+      </div>
+
+      <!-- Stepping and Training Controls -->
+      <button id="btn-step-phase" class="btn primary" title="Advance strictly 1 phase: inputs, neurons, and active synapses light up bright!">
+        ⚡ Step Phase
+      </button>
+      <button id="btn-step-cycle" class="btn" title="Animate complete cycle: Forward → Loss → Backprop → Update">
+        ▶ Animate Cycle
+      </button>
+      <button id="btn-train-auto" class="btn" title="Continuously train XOR through all samples">
+        ▶ Auto Train
+      </button>
+
+      <!-- Learning Rate and Target controls -->
+      <div style="display:flex; align-items:center; gap:4px; font-family:var(--font-mono); font-size:0.73rem;">
+        <label for="lr-input"><strong>η (LR):</strong></label>
+        <input type="number" id="lr-input" min="0.05" max="3.0" step="0.1" value="0.8" style="width:52px; background:var(--bg-paper); border:1.5px solid var(--ink); font-family:var(--font-mono); padding:3px 5px; font-weight:700;">
+      </div>
+
+      <div style="display:flex; align-items:center; gap:4px; font-family:var(--font-mono); font-size:0.73rem;">
+        <label for="speed-select"><strong>Speed:</strong></label>
+        <select id="speed-select" style="background:var(--bg-paper); border:1.5px solid var(--ink); font-family:var(--font-mono); padding:3px 5px; font-size:0.73rem;">
+          <option value="fast">Fast</option>
+          <option value="normal" selected>Normal</option>
+          <option value="slow">Slow</option>
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:4px; font-family:var(--font-mono); font-size:0.73rem;">
+        <label for="target-mode-select"><strong>Target:</strong></label>
+        <select id="target-mode-select" style="background:var(--bg-paper); border:1.5px solid var(--ink); font-family:var(--font-mono); padding:3px 5px; font-size:0.73rem;">
+          <option value="point" selected>Active Point (SGD)</option>
+          <option value="batch">Full Batch (4 Pts)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:4px; font-family:var(--font-mono); font-size:0.73rem;">
+        <label for="act-select"><strong>Act:</strong></label>
+        <select id="act-select" style="background:var(--bg-paper); border:1.5px solid var(--ink); font-family:var(--font-mono); padding:3px 5px; font-size:0.73rem;">
+          <option value="sigmoid" selected>Sigmoid σ(z)</option>
+          <option value="step">Step (Threshold)</option>
+          <option value="relu">ReLU max(0, z)</option>
+          <option value="tanh">Tanh</option>
+        </select>
+      </div>
+
+      <button id="btn-reset-default" class="btn" title="Reset to initial unsolved exploration state">
+        Reset Default
+      </button>
+      <button id="btn-zeros" class="btn" title="Reset all weights and biases to 0">
+        Zero All
+      </button>
+      <button id="btn-random" class="btn" title="Perturb weights with small random values">
+        🎲 Randomize
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN 3-COLUMN WORKSPACE ================= -->
+  <main>
+
+    <!-- 1. LEFT COLUMN: 2D DECISION GRAPH ("The Line Which Adjusts Itself") -->
+    <section class="left-column">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>2D XOR Decision Graph</span>
+          </h2>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button id="btn-toggle-heatmap" class="btn" style="padding:2px 7px; font-size:0.68rem;" title="Toggle background probability shading on/off">Shading: ON</button>
+            <button id="btn-toggle-corridor-guide" class="btn" style="padding:2px 7px; font-size:0.68rem;" title="Show dashed target zones where lines H₁ and H₂ must sit to separate points">Target Guide: OFF</button>
+          </div>
+        </div>
+
+        <!-- Layer / View Mode Selector Toolbar -->
+        <div class="graph-view-toolbar">
+          <span style="font-size:0.68rem; font-weight:700; color:var(--ink); align-self:center; margin-right:2px;">View:</span>
+          <button class="view-mode-btn active" data-view="combined" title="Show full combined network output probability area">Combined ŷ Area</button>
+          <button class="view-mode-btn" data-view="h1" title="Show only Neuron H₁ covered half-plane">Neuron H₁ Area</button>
+          <button class="view-mode-btn" data-view="h2" title="Show only Neuron H₂ covered half-plane">Neuron H₂ Area</button>
+          <button class="view-mode-btn" data-view="both_lines" title="Show both H₁ and H₂ half-planes overlaid to reveal the corridor">Corridor Overlay</button>
+        </div>
+
+        <div class="graph-container">
+          <canvas id="decision-canvas" width="520" height="520"></canvas>
+        </div>
+
+        <!-- Graph Legend -->
+        <div class="graph-legend">
+          <div class="legend-row">
+            <span class="legend-swatch"><span class="legend-circle"></span></span>
+            <span>(0,0) & (1,1) → Class 0 (Ember)</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch"><span class="legend-triangle"></span></span>
+            <span>(0,1) & (1,0) → Class 1 (Moss)</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch"><span class="legend-line-h1"></span></span>
+            <span>Line H₁ (Ochre) + Firing Arrow</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch"><span class="legend-line-h2"></span></span>
+            <span>Line H₂ (Brown) + Firing Arrow</span>
+          </div>
+          <div class="legend-row" style="grid-column: span 2;">
+            <span class="legend-swatch"><span class="legend-boundary"></span></span>
+            <span>Dashed Contour = Final Network Decision Boundary (ŷ = 0.5)</span>
+          </div>
+        </div>
+
+        <!-- Line Alignment Diagnosis Helper -->
+        <div class="line-status-box">
+          <div style="font-weight:700; text-transform:uppercase; font-size:0.68rem; letter-spacing:0.04em; color:var(--ink-soft); border-bottom:1px solid var(--muted-border); padding-bottom:2px;">
+            Target Line Alignment Diagnostics
+          </div>
+          <div class="line-status-item pending" id="diag-h1-row">
+            <span class="status-indicator"></span>
+            <div class="status-desc">
+              <strong>Line H₁:</strong> <span id="diag-h1-text">Checking separation...</span>
+            </div>
+          </div>
+          <div class="line-status-item pending" id="diag-h2-row">
+            <span class="status-indicator"></span>
+            <div class="status-desc">
+              <strong>Line H₂:</strong> <span id="diag-h2-text">Checking separation...</span>
+            </div>
+          </div>
+          <div class="line-status-item pending" id="diag-out-row">
+            <span class="status-indicator"></span>
+            <div class="status-desc">
+              <strong>Output Combiner (ŷ):</strong> <span id="diag-out-text">Checking output weights...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Point Picker -->
+        <div>
+          <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; margin-bottom:5px;">
+            Choose Point to Inspect Step-by-Step:
+          </div>
+          <div class="point-picker-group">
+            <button class="point-btn active" data-idx="0">(0, 0) [Class 0]</button>
+            <button class="point-btn" data-idx="1">(0, 1) [Class 1]</button>
+            <button class="point-btn" data-idx="2">(1, 0) [Class 1]</button>
+            <button class="point-btn" data-idx="3">(1, 1) [Class 0]</button>
+          </div>
+        </div>
+
+        <div class="teacher-note">
+          <strong>Geometric Goal:</strong> XOR requires enclosing the two green triangles $(0,1)$ and $(1,0)$ in a corridor between Line H₁ and Line H₂. Rotate and shift Line H₁ so $(0,0)$ is isolated, Line H₂ so $(1,1)$ is isolated, and tune the Output weights so the network only fires inside the corridor!
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CENTER COLUMN: WIRING DIAGRAM WITH WEIGHTS ON LINES & HAND MATH -->
+    <section class="center-column">
+      
+      <!-- Network Diagram -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>Synaptic Architecture & Signal Flow</span>
+          </h2>
+          <span class="card-subtitle" id="network-flow-subtitle">Forward Pass & Backpropagation Gradients</span>
+        </div>
+
+        <!-- Phase Track & Pedagogical Ticker Banner -->
+        <div class="phase-track-box">
+          <div class="phase-pills" id="phase-pills">
+            <div class="phase-pill active" data-phase="1">1. In → H₁</div>
+            <div class="phase-pill" data-phase="2">2. In → H₂</div>
+            <div class="phase-pill" data-phase="3">3. Hidden → ŷ</div>
+            <div class="phase-pill" data-phase="4">4. Loss & δₒ</div>
+            <div class="phase-pill" data-phase="5">5. Backprop ŷ→H₁</div>
+            <div class="phase-pill" data-phase="6">6. Backprop ŷ→H₂</div>
+            <div class="phase-pill" data-phase="7">7. Backprop H₁→In</div>
+            <div class="phase-pill" data-phase="8">8. Backprop H₂→In</div>
+            <div class="phase-pill" data-phase="9">9. Update ΔW</div>
+          </div>
+          <div class="phase-ticker-text" id="phase-ticker-text">
+            <strong>Ready:</strong> Click <strong>⚡ Step Phase</strong> to advance through forward pass & backprop step-by-step, or <strong>▶ Animate Cycle</strong> to watch the full learning loop.
+          </div>
+        </div>
+
+        <div class="network-svg-box">
+          <svg id="network-svg" viewBox="0 0 540 330" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="badge-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="1" dy="1" stdDeviation="1" flood-color="#1D1A16" flood-opacity="0.2"/>
+              </filter>
+              <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#C9972B" flood-opacity="0.95"/>
+                <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#FFE082" flood-opacity="1"/>
+              </filter>
+              <filter id="blame-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#D9561E" flood-opacity="0.95"/>
+                <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#FFAB91" flood-opacity="1"/>
+              </filter>
+              <filter id="update-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#3F6B3A" flood-opacity="0.95"/>
+                <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#A5D6A7" flood-opacity="1"/>
+              </filter>
+            </defs>
+            <g id="svg-halos-group"></g>
+            <g id="svg-edges-group"></g>
+            <g id="svg-pulses-group"></g>
+            <g id="svg-weights-group"></g>
+            <g id="svg-grad-badges-group"></g>
+            <g id="svg-nodes-group"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Hand-Calculation Walkthrough -->
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2 class="card-title">
+              <span>Hand-Calculated Walkthrough</span>
+            </h2>
+            <div class="calc-tabs">
+              <button class="calc-tab-btn active" data-tab="both" title="Show complete combined forward and backward breakdown">⚡ Complete</button>
+              <button class="calc-tab-btn" data-tab="forward" title="Show only forward propagation">➡️ Forward Pass</button>
+              <button class="calc-tab-btn" data-tab="backward" title="Show only backpropagation formulas and gradients">⬅️ Backpropagation</button>
+            </div>
+          </div>
+          <span class="card-subtitle" id="calc-point-label">Point: (0, 0)</span>
+        </div>
+
+        <div class="calc-walkthrough" id="calc-walkthrough">
+          <!-- Populated live by JavaScript with exact equations and active step highlight -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 3. RIGHT COLUMN: TRUTH TABLE & DIRECT WEIGHT/BIAS SLIDERS -->
+    <section class="right-column">
+      
+      <!-- Truth Table Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>XOR Truth Table</span>
+          </h2>
+          <span class="card-subtitle" id="mse-label">MSE: 0.250</span>
+        </div>
+
+        <table class="truth-table-box">
+          <thead>
+            <tr>
+              <th>x₁</th>
+              <th>x₂</th>
+              <th>Target y</th>
+              <th>H₁</th>
+              <th>H₂</th>
+              <th>Pred ŷ</th>
+              <th>Error</th>
+              <th>State</th>
+            </tr>
+          </thead>
+          <tbody id="truth-table-body">
+            <!-- Populated live by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Sliders for Weights and Biases -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>Manual Weights & Biases</span>
+          </h2>
+          <span class="card-subtitle">Adjust Any Value by Hand</span>
+        </div>
+
+        <!-- Hidden Neuron 1 (Line 1) -->
+        <div class="param-group" style="border-left: 4px solid var(--accent-ochre);">
+          <div class="param-group-header">
+            <span>Hidden Neuron 1 (H₁) — Controls Line 1</span>
+            <span style="color:var(--accent-ochre); font-weight:700;">Ochre Line</span>
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-w11">w₁₁ (x₁→H₁):</label>
+            <button class="nudge-btn" data-param="w11" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-w11" min="-10" max="10" step="0.1" value="1.0">
+            <button class="nudge-btn" data-param="w11" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-w11" min="-10" max="10" step="0.1" value="1.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-w12">w₁₂ (x₂→H₁):</label>
+            <button class="nudge-btn" data-param="w12" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-w12" min="-10" max="10" step="0.1" value="1.0">
+            <button class="nudge-btn" data-param="w12" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-w12" min="-10" max="10" step="0.1" value="1.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-b1">b₁ (Bias H₁):</label>
+            <button class="nudge-btn" data-param="b1" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-b1" min="-10" max="10" step="0.1" value="0.0">
+            <button class="nudge-btn" data-param="b1" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-b1" min="-10" max="10" step="0.1" value="0.0">
+          </div>
+        </div>
+
+        <!-- Hidden Neuron 2 (Line 2) -->
+        <div class="param-group" style="border-left: 4px solid var(--line-h2);">
+          <div class="param-group-header">
+            <span>Hidden Neuron 2 (H₂) — Controls Line 2</span>
+            <span style="color:var(--line-h2); font-weight:700;">Brown Line</span>
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-w21">w₂₁ (x₁→H₂):</label>
+            <button class="nudge-btn" data-param="w21" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-w21" min="-10" max="10" step="0.1" value="-1.0">
+            <button class="nudge-btn" data-param="w21" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-w21" min="-10" max="10" step="0.1" value="-1.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-w22">w₂₂ (x₂→H₂):</label>
+            <button class="nudge-btn" data-param="w22" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-w22" min="-10" max="10" step="0.1" value="-1.0">
+            <button class="nudge-btn" data-param="w22" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-w22" min="-10" max="10" step="0.1" value="-1.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-b2">b₂ (Bias H₂):</label>
+            <button class="nudge-btn" data-param="b2" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-b2" min="-10" max="10" step="0.1" value="0.0">
+            <button class="nudge-btn" data-param="b2" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-b2" min="-10" max="10" step="0.1" value="0.0">
+          </div>
+        </div>
+
+        <!-- Output Neuron Y -->
+        <div class="param-group" style="border-left: 4px solid var(--ink);">
+          <div class="param-group-header">
+            <span>Output Neuron (ŷ) — Mixes H₁ and H₂</span>
+            <span style="color:var(--ink); font-weight:700;">Decision Zone</span>
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-wo1">wₒ₁ (H₁→ŷ):</label>
+            <button class="nudge-btn" data-param="wo1" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-wo1" min="-10" max="10" step="0.1" value="1.0">
+            <button class="nudge-btn" data-param="wo1" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-wo1" min="-10" max="10" step="0.1" value="1.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-wo2">wₒ₂ (H₂→ŷ):</label>
+            <button class="nudge-btn" data-param="wo2" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-wo2" min="-10" max="10" step="0.1" value="1.0">
+            <button class="nudge-btn" data-param="wo2" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-wo2" min="-10" max="10" step="0.1" value="1.0">
+          </div>
+
+          <div class="param-row">
+            <label class="param-label" for="slider-bo">bₒ (Bias ŷ):</label>
+            <button class="nudge-btn" data-param="bo" data-delta="-0.2" title="Nudge -0.2">-</button>
+            <input type="range" class="param-slider" id="slider-bo" min="-10" max="10" step="0.1" value="0.0">
+            <button class="nudge-btn" data-param="bo" data-delta="0.2" title="Nudge +0.2">+</button>
+            <input type="number" class="param-input" id="num-bo" min="-10" max="10" step="0.1" value="0.0">
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    'use strict';
+
+    /* ==========================================================================
+       1. DATA STRUCTURE & STATE
+       ========================================================================== */
+
+    // The 4 canonical XOR points
+    const XOR_DATA = [
+      { x1: 0, x2: 0, y: 0, label: '(0, 0)' },
+      { x1: 0, x2: 1, y: 1, label: '(0, 1)' },
+      { x1: 1, x2: 0, y: 1, label: '(1, 0)' },
+      { x1: 1, x2: 1, y: 0, label: '(1, 1)' }
+    ];
+
+    // Activation Functions
+    const Activations = {
+      sigmoid: {
+        name: 'Sigmoid σ(z)',
+        fn: z => 1 / (1 + Math.exp(-Math.max(-40, Math.min(40, z))))
+      },
+      step: {
+        name: 'Step',
+        fn: z => (z >= 0 ? 1 : 0)
+      },
+      relu: {
+        name: 'ReLU',
+        fn: z => Math.max(0, z)
+      },
+      tanh: {
+        name: 'Tanh',
+        fn: z => Math.tanh(z)
+      }
+    };
+
+    // Default clean-slate unsolved state (Accuracy: 2/4 = 50%)
+    const DEFAULT_STATE = {
+      // Hidden Neuron 1 (Line 1)
+      w11: 1.0,
+      w12: 1.0,
+      b1: 0.0,
+
+      // Hidden Neuron 2 (Line 2)
+      w21: -1.0,
+      w22: -1.0,
+      b2: 0.0,
+
+      // Output Neuron (Mixer)
+      wo1: 1.0,
+      wo2: 1.0,
+      bo: 0.0,
+
+      // Active probe point index (0..3) or custom point
+      probeIdx: 0,
+      customProbe: null,
+
+      activation: 'sigmoid',
+      showHeatmap: true,
+      viewMode: 'combined', // 'combined', 'h1', 'h2', 'both_lines'
+      showCorridorGuide: false,
+
+      // Step & Backpropagation Animation State
+      stepPhase: 0,        // 0: Ready, 1: In->H1, 2: In->H2, 3: H->Out, 4: Loss/DeltaO, 5: BP Out->H1, 6: BP Out->H2, 7: BP H1->In, 8: BP H2->In, 9: Update
+      isPlaying: false,
+      animSpeed: 'normal', // 'slow' (750ms), 'normal' (420ms), 'fast' (180ms)
+      learningRate: 0.8,
+      targetMode: 'point', // 'point' (SGD on active point), 'batch' (All 4 XOR points)
+      calcTab: 'both',     // 'both', 'forward', 'backward'
+      pulseProgress: 0.0,
+      lastGradients: null,
+      lastUpdatedParams: {}
+    };
+
+    const STATE = { ...DEFAULT_STATE };
+
+    /* ==========================================================================
+       2. FORWARD PROPAGATION MATH (Decoupled & Pure)
+       ========================================================================== */
+
+    function forward(x1, x2) {
+      const act = Activations[STATE.activation].fn;
+
+      // Hidden Neuron 1
+      const z1 = STATE.w11 * x1 + STATE.w12 * x2 + STATE.b1;
+      const h1 = act(z1);
+
+      // Hidden Neuron 2
+      const z2 = STATE.w21 * x1 + STATE.w22 * x2 + STATE.b2;
+      const h2 = act(z2);
+
+      // Output Neuron (Always Sigmoid for binary probability 0..1)
+      const zo = STATE.wo1 * h1 + STATE.wo2 * h2 + STATE.bo;
+      const yHat = Activations.sigmoid.fn(zo);
+
+      return { x1, x2, z1, h1, z2, h2, zo, yHat };
+    }
+
+    // Diverging color ramp for output probability: Ember (#D9561E) -> Neutral (#EDE3CF) -> Moss (#3F6B3A)
+    function getHeatmapColor(p) {
+      const ember = [217, 86, 30];
+      const neutral = [237, 227, 207];
+      const moss = [63, 107, 58];
+
+      let r, g, b;
+      if (p < 0.5) {
+        const t = Math.max(0, Math.min(1, p / 0.5));
+        r = Math.round(ember[0] + (neutral[0] - ember[0]) * t);
+        g = Math.round(ember[1] + (neutral[1] - ember[1]) * t);
+        b = Math.round(ember[2] + (neutral[2] - ember[2]) * t);
+      } else {
+        const t = Math.max(0, Math.min(1, (p - 0.5) / 0.5));
+        r = Math.round(neutral[0] + (moss[0] - neutral[0]) * t);
+        g = Math.round(neutral[1] + (moss[1] - neutral[1]) * t);
+        b = Math.round(neutral[2] + (moss[2] - neutral[2]) * t);
+      }
+      return `rgb(${r},${g},${b})`;
+    }
+
+    /* ==========================================================================
+       3. 2D COORDINATE GRAPH (The line which adjusts itself)
+       ========================================================================== */
+
+    const canvas = document.getElementById('decision-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Coordinate mapping: expanded math space [-0.40, 1.40] for generous margins
+    const X_MIN = -0.40;
+    const X_MAX = 1.40;
+    const Y_MIN = -0.40;
+    const Y_MAX = 1.40;
+
+    function mathToPixelX(x, width) {
+      return ((x - X_MIN) / (X_MAX - X_MIN)) * width;
+    }
+    function mathToPixelY(y, height) {
+      return (1 - (y - Y_MIN) / (Y_MAX - Y_MIN)) * height;
+    }
+    function pixelToMathX(px, width) {
+      return X_MIN + (px / width) * (X_MAX - X_MIN);
+    }
+    function pixelToMathY(py, height) {
+      return Y_MIN + (1 - py / height) * (Y_MAX - Y_MIN);
+    }
+
+    /**
+     * Draw the decision boundary lines: w1 * x1 + w2 * x2 + b = 0
+     * Displays a bold stroke, normal vector arrow (showing firing side z > 0),
+     * and a live equation pill.
+     */
+    function drawHyperplaneLineWithArrow(w1, w2, b, strokeColor, label, tagPrefix) {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Find intersection points of w1*x + w2*y + b = 0 with bounds [X_MIN, X_MAX] x [Y_MIN, Y_MAX]
+      const pts = [];
+
+      // Check vertical boundaries: x = X_MIN, x = X_MAX
+      if (Math.abs(w2) > 1e-6) {
+        const yAtMinX = (-w1 * X_MIN - b) / w2;
+        if (yAtMinX >= Y_MIN && yAtMinX <= Y_MAX) pts.push({ x: X_MIN, y: yAtMinX });
+
+        const yAtMaxX = (-w1 * X_MAX - b) / w2;
+        if (yAtMaxX >= Y_MIN && yAtMaxX <= Y_MAX) pts.push({ x: X_MAX, y: yAtMaxX });
+      }
+
+      // Check horizontal boundaries: y = Y_MIN, y = Y_MAX
+      if (Math.abs(w1) > 1e-6) {
+        const xAtMinY = (-w2 * Y_MIN - b) / w1;
+        if (xAtMinY >= X_MIN && xAtMinY <= X_MAX) pts.push({ x: xAtMinY, y: Y_MIN });
+
+        const xAtMaxY = (-w2 * Y_MAX - b) / w1;
+        if (xAtMaxY >= X_MIN && xAtMaxY <= X_MAX) pts.push({ x: xAtMaxY, y: Y_MAX });
+      }
+
+      // Deduplicate close points
+      const uniquePts = [];
+      for (const p of pts) {
+        if (!uniquePts.some(u => Math.hypot(u.x - p.x, u.y - p.y) < 1e-4)) {
+          uniquePts.push(p);
+        }
+      }
+
+      if (uniquePts.length >= 2) {
+        const p1 = uniquePts[0];
+        const p2 = uniquePts[1];
+        const px1 = mathToPixelX(p1.x, w);
+        const py1 = mathToPixelY(p1.y, h);
+        const px2 = mathToPixelX(p2.x, w);
+        const py2 = mathToPixelY(p2.y, h);
+
+        // 1. Draw bold line
+        ctx.save();
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(px1, py1);
+        ctx.lineTo(px2, py2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Normal Vector Arrow (points toward w1*x + w2*y + b > 0)
+        const midX = (px1 + px2) / 2;
+        const midY = (py1 + py2) / 2;
+        const norm = Math.hypot(w1, w2);
+
+        if (norm > 1e-4) {
+          const dxMath = w1 / norm;
+          const dyMath = w2 / norm;
+          const dxPix = dxMath * (w / (X_MAX - X_MIN));
+          const dyPix = -dyMath * (h / (Y_MAX - Y_MIN));
+          const pixNorm = Math.hypot(dxPix, dyPix);
+          const arrowLen = 38;
+          const ax = (dxPix / pixNorm) * arrowLen;
+          const ay = (dyPix / pixNorm) * arrowLen;
+
+          ctx.save();
+          ctx.strokeStyle = strokeColor;
+          ctx.fillStyle = strokeColor;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(midX, midY);
+          ctx.lineTo(midX + ax, midY + ay);
+          ctx.stroke();
+
+          // Arrowhead
+          const headLen = 8;
+          const angle = Math.atan2(ay, ax);
+          ctx.beginPath();
+          ctx.moveTo(midX + ax, midY + ay);
+          ctx.lineTo(midX + ax - headLen * Math.cos(angle - Math.PI / 6), midY + ay - headLen * Math.sin(angle - Math.PI / 6));
+          ctx.lineTo(midX + ax - headLen * Math.cos(angle + Math.PI / 6), midY + ay - headLen * Math.sin(angle + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+
+          // Arrow direction text badge
+          ctx.font = '700 9px var(--font-mono)';
+          ctx.textAlign = ax >= 0 ? 'left' : 'right';
+          ctx.textBaseline = ay >= 0 ? 'top' : 'bottom';
+          ctx.fillText(`${tagPrefix} Firing Side →`, midX + ax + (ax >= 0 ? 5 : -5), midY + ay + (ay >= 0 ? 5 : -5));
+          ctx.restore();
+        }
+
+        // 3. Equation Badge on Line
+        const signW2 = w2 >= 0 ? '+' : '';
+        const signB = b >= 0 ? '+' : '';
+        const eqStr = `${label}: ${w1.toFixed(1)}x₁ ${signW2}${w2.toFixed(1)}x₂ ${signB}${b.toFixed(1)} = 0`;
+
+        ctx.save();
+        ctx.font = '700 9.5px var(--font-mono)';
+        const textW = ctx.measureText(eqStr).width;
+        const bW = textW + 14;
+        const bH = 20;
+
+        ctx.fillStyle = '#FAF6EE';
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(midX - bW / 2, midY - bH / 2, bW, bH);
+        ctx.strokeRect(midX - bW / 2, midY - bH / 2, bW, bH);
+
+        ctx.fillStyle = '#1D1A16';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(eqStr, midX, midY);
+        ctx.restore();
+      } else {
+        // Line is off canvas
+        ctx.save();
+        ctx.fillStyle = strokeColor;
+        ctx.font = '600 10px var(--font-mono)';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        const offY = label.includes('H₁') ? 10 : 26;
+        ctx.fillText(`⚠️ ${label} is currently off-screen (Adjust bias or weights)`, 10, offY);
+        ctx.restore();
+      }
+    }
+
+    /**
+     * Render the whole 2D Decision Field:
+     * - Shaded decision regions for ŷ, H₁, H₂, or Corridor Overlay
+     * - Target Corridor Guide (optional overlay)
+     * - Coordinate Grid Lines at 0, 0.5, 1.0
+     * - Line H₁ and Line H₂ (adjusting live with normal arrows)
+     * - Final Decision Boundary contour line (ŷ = 0.5)
+     * - The 4 XOR Data Points with prominent halos and live status cards
+     * - Line Alignment Diagnostics
+     */
+    function renderDecisionGraph() {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 1. Draw Area Shading according to selected viewMode
+      const res = 52;
+      const cellW = w / res;
+      const cellH = h / res;
+
+      if (!STATE.showHeatmap) {
+        ctx.fillStyle = '#FAF6EE';
+        ctx.fillRect(0, 0, w, h);
+      } else {
+        for (let i = 0; i < res; i++) {
+          for (let j = 0; j < res; j++) {
+            const mx = pixelToMathX((i + 0.5) * cellW, w);
+            const my = pixelToMathY((j + 0.5) * cellH, h);
+            const fwd = forward(mx, my);
+
+            if (STATE.viewMode === 'combined') {
+              // Combined network output area
+              if (fwd.yHat >= 0.5) {
+                // Class 1 (Moss Green Covered Region)
+                const alpha = Math.min(0.68, 0.16 + (fwd.yHat - 0.5) * 1.05);
+                ctx.fillStyle = `rgba(63, 107, 58, ${alpha})`;
+              } else {
+                // Class 0 (Warm Ember/Paper Region)
+                const alpha = Math.min(0.55, 0.08 + (0.5 - fwd.yHat) * 0.95);
+                ctx.fillStyle = `rgba(217, 86, 30, ${alpha})`;
+              }
+            } else if (STATE.viewMode === 'h1') {
+              // Neuron H1 covered half-plane (Ochre)
+              if (fwd.h1 >= 0.5) {
+                const alpha = Math.min(0.70, 0.18 + (fwd.h1 - 0.5) * 1.05);
+                ctx.fillStyle = `rgba(201, 151, 43, ${alpha})`;
+              } else {
+                ctx.fillStyle = 'rgba(237, 227, 207, 0.40)';
+              }
+            } else if (STATE.viewMode === 'h2') {
+              // Neuron H2 covered half-plane (Terra Cotta Brown)
+              if (fwd.h2 >= 0.5) {
+                const alpha = Math.min(0.70, 0.18 + (fwd.h2 - 0.5) * 1.05);
+                ctx.fillStyle = `rgba(138, 75, 26, ${alpha})`;
+              } else {
+                ctx.fillStyle = 'rgba(237, 227, 207, 0.40)';
+              }
+            } else if (STATE.viewMode === 'both_lines') {
+              // Both half-planes overlaid: reveals the diagonal corridor intersection!
+              const h1Active = fwd.h1 >= 0.5;
+              const h2Active = fwd.h2 >= 0.5;
+
+              if (h1Active && h2Active) {
+                // Both firing = Intersecting Corridor (Rich Olive)
+                ctx.fillStyle = 'rgba(74, 102, 48, 0.62)';
+              } else if (h1Active) {
+                ctx.fillStyle = 'rgba(201, 151, 43, 0.28)';
+              } else if (h2Active) {
+                ctx.fillStyle = 'rgba(138, 75, 26, 0.28)';
+              } else {
+                ctx.fillStyle = '#FAF6EE';
+              }
+            }
+
+            ctx.fillRect(i * cellW, j * cellH, cellW + 0.5, cellH + 0.5);
+          }
+        }
+      }
+
+      // 2. Draw Target Corridor Guide Overlay (if toggled on)
+      if (STATE.showCorridorGuide) {
+        ctx.save();
+        // Zone 1: between (0,0) and the diagonal {(0,1), (1,0)}
+        const g1X0 = mathToPixelX(0.0, w); const g1Y0 = mathToPixelY(0.48, h);
+        const g1X1 = mathToPixelX(0.48, w); const g1Y1 = mathToPixelY(0.0, h);
+        ctx.strokeStyle = '#C9972B';
+        ctx.lineWidth = 14;
+        ctx.globalAlpha = 0.25;
+        ctx.beginPath();
+        ctx.moveTo(g1X0, g1Y0); ctx.lineTo(g1X1, g1Y1);
+        ctx.stroke();
+
+        // Zone 2: between {(0,1), (1,0)} and (1,1)
+        const g2X0 = mathToPixelX(0.52, w); const g2Y0 = mathToPixelY(1.0, h);
+        const g2X1 = mathToPixelX(1.0, w); const g2Y1 = mathToPixelY(0.52, h);
+        ctx.strokeStyle = '#8A4B1A';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(g2X0, g2Y0); ctx.lineTo(g2X1, g2Y1);
+        ctx.stroke();
+
+        ctx.globalAlpha = 1.0;
+        ctx.font = '700 9px var(--font-mono)';
+        ctx.fillStyle = '#C9972B';
+        ctx.fillText('Target Zone H₁', g1X1 - 30, g1Y1 - 12);
+        ctx.fillStyle = '#8A4B1A';
+        ctx.fillText('Target Zone H₂', g2X1 - 30, g2Y1 - 12);
+        ctx.restore();
+      }
+
+      // 3. Coordinate Grid Lines & Axes
+      ctx.save();
+      ctx.strokeStyle = 'rgba(138, 127, 110, 0.35)';
+      ctx.lineWidth = 1.0;
+
+      // Grid lines at 0.5
+      const gx50 = mathToPixelX(0.5, w);
+      const gy50 = mathToPixelY(0.5, h);
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath();
+      ctx.moveTo(gx50, 0); ctx.lineTo(gx50, h);
+      ctx.moveTo(0, gy50); ctx.lineTo(w, gy50);
+      ctx.stroke();
+      ctx.restore();
+
+      // Unit square [0,1]x[0,1] boundary box
+      const sqX0 = mathToPixelX(0, w);
+      const sqY0 = mathToPixelY(0, h);
+      const sqX1 = mathToPixelX(1, w);
+      const sqY1 = mathToPixelY(1, h);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(29, 26, 22, 0.35)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(sqX0, sqY1, sqX1 - sqX0, sqY0 - sqY1);
+      ctx.restore();
+
+      // Axes lines (x=0, y=0)
+      ctx.save();
+      ctx.strokeStyle = '#1D1A16';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(sqX0, 0); ctx.lineTo(sqX0, h);
+      ctx.moveTo(0, sqY0); ctx.lineTo(w, sqY0);
+      ctx.stroke();
+
+      // Axis numeric tick labels
+      ctx.font = '600 10px var(--font-mono)';
+      ctx.fillStyle = '#4A433A';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText('0', sqX0, sqY0 + 5);
+      ctx.fillText('0.5', gx50, sqY0 + 5);
+      ctx.fillText('1', sqX1, sqY0 + 5);
+
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('0.5', sqX0 - 5, gy50);
+      ctx.fillText('1', sqX0 - 5, sqY1);
+
+      // Axis Titles
+      ctx.font = '700 11px var(--font-mono)';
+      ctx.fillText('x₂', sqX0 - 8, 14);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('x₁', w - 8, sqY0 - 5);
+      ctx.restore();
+
+      // 4. Draw Hyperplane Lines That Adjust Themselves!
+      // Line H1 (Ochre #C9972B)
+      drawHyperplaneLineWithArrow(STATE.w11, STATE.w12, STATE.b1, '#C9972B', 'Line H₁', 'H₁');
+
+      // Line H2 (Dark Warm Earth #8A4B1A)
+      drawHyperplaneLineWithArrow(STATE.w21, STATE.w22, STATE.b2, '#8A4B1A', 'Line H₂', 'H₂');
+
+      // 5. Draw Final Decision Boundary Contour (ŷ = 0.5) when in combined mode
+      if (STATE.viewMode === 'combined' && STATE.showHeatmap) {
+        ctx.save();
+        ctx.strokeStyle = '#1D1A16';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([5, 4]);
+
+        const scanRes = 48;
+        const sW = w / scanRes;
+        const sH = h / scanRes;
+
+        for (let i = 0; i < scanRes - 1; i++) {
+          for (let j = 0; j < scanRes - 1; j++) {
+            const mx1 = pixelToMathX(i * sW, w);
+            const my1 = pixelToMathY(j * sH, h);
+            const mx2 = pixelToMathX((i + 1) * sW, w);
+            const my2 = pixelToMathY((j + 1) * sH, h);
+
+            const v00 = forward(mx1, my1).yHat - 0.5;
+            const v10 = forward(mx2, my1).yHat - 0.5;
+            const v01 = forward(mx1, my2).yHat - 0.5;
+
+            // Horizontal zero crossing
+            if ((v00 > 0 && v10 <= 0) || (v00 <= 0 && v10 > 0)) {
+              const t = Math.abs(v00) / (Math.abs(v00) + Math.abs(v10));
+              const crossX = (i + t) * sW;
+              const crossY = j * sH;
+              ctx.beginPath();
+              ctx.arc(crossX, crossY, 1.2, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            // Vertical zero crossing
+            if ((v00 > 0 && v01 <= 0) || (v00 <= 0 && v01 > 0)) {
+              const t = Math.abs(v00) / (Math.abs(v00) + Math.abs(v01));
+              const crossX = i * sW;
+              const crossY = (j + t) * sH;
+              ctx.beginPath();
+              ctx.arc(crossX, crossY, 1.2, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      // 6. Draw the 4 XOR Points with prominent, high-contrast callout badges
+      XOR_DATA.forEach((pt, idx) => {
+        const px = mathToPixelX(pt.x1, w);
+        const py = mathToPixelY(pt.x2, h);
+        const resFwd = forward(pt.x1, pt.x2);
+        const predClass = resFwd.yHat >= 0.5 ? 1 : 0;
+        const isCorrect = (predClass === pt.y);
+        const isActive = (STATE.customProbe === null && STATE.probeIdx === idx);
+
+        // White/parchment outer halo so points and shapes pop over lines and colors
+        ctx.save();
+        ctx.fillStyle = '#FAF6EE';
+        ctx.beginPath();
+        ctx.arc(px, py, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1D1A16';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+
+        // Misclassification error dashed ring (Pulsing / Alerting)
+        if (!isCorrect) {
+          ctx.save();
+          ctx.strokeStyle = '#D9561E';
+          ctx.lineWidth = 3.2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.arc(px, py, 21, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          // Correct classification ring
+          ctx.save();
+          ctx.strokeStyle = '#3F6B3A';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(px, py, 19, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Active Probe Target Glow & Crosshairs
+        if (isActive) {
+          ctx.save();
+          ctx.strokeStyle = '#C9972B';
+          ctx.lineWidth = 3.0;
+          ctx.beginPath();
+          ctx.arc(px, py, 24, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Crosshairs
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(px - 28, py); ctx.lineTo(px + 28, py);
+          ctx.moveTo(px, py - 28); ctx.lineTo(px, py + 28);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Shape rendering (Large & crisp with inner white core)
+        if (pt.y === 0) {
+          // Class 0: Ember Circle (r = 11.5)
+          ctx.save();
+          ctx.fillStyle = '#D9561E';
+          ctx.strokeStyle = '#1D1A16';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(px, py, 11.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Inner white core
+          ctx.fillStyle = '#FAF6EE';
+          ctx.beginPath();
+          ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          // Class 1: Moss Triangle (side ~26)
+          ctx.save();
+          ctx.fillStyle = '#3F6B3A';
+          ctx.strokeStyle = '#1D1A16';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          const r = 13.5;
+          ctx.moveTo(px, py - r);
+          ctx.lineTo(px + r * 0.95, py + r * 0.7);
+          ctx.lineTo(px - r * 0.95, py + r * 0.7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Inner white core
+          ctx.fillStyle = '#FAF6EE';
+          ctx.beginPath();
+          const rInner = 4.5;
+          ctx.moveTo(px, py - rInner);
+          ctx.lineTo(px + rInner * 0.95, py + rInner * 0.7);
+          ctx.lineTo(px - rInner * 0.95, py + rInner * 0.7);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Prominent Floating Card Badge next to each point!
+        let badgeX = px;
+        let badgeY = py;
+        if (pt.x1 === 0 && pt.x2 === 0) {
+          badgeX = px + 22;
+          badgeY = py + 12;
+        } else if (pt.x1 === 0 && pt.x2 === 1) {
+          badgeX = px + 22;
+          badgeY = py - 46;
+        } else if (pt.x1 === 1 && pt.x2 === 0) {
+          badgeX = px - 138;
+          badgeY = py + 12;
+        } else if (pt.x1 === 1 && pt.x2 === 1) {
+          badgeX = px - 138;
+          badgeY = py - 46;
+        }
+
+        const bW = 126;
+        const bH = 36;
+
+        ctx.save();
+        // Drop shadow
+        ctx.fillStyle = 'rgba(29, 26, 22, 0.18)';
+        ctx.fillRect(badgeX + 2, badgeY + 2, bW, bH);
+
+        // Card body
+        ctx.fillStyle = isActive ? '#FFF7DF' : '#FAF6EE';
+        ctx.strokeStyle = isActive ? '#C9972B' : '#1D1A16';
+        ctx.lineWidth = isActive ? 2.2 : 1.3;
+        ctx.strokeRect(badgeX, badgeY, bW, bH);
+        ctx.fillRect(badgeX, badgeY, bW, bH);
+
+        // Line 1: Coordinates and Target Class
+        ctx.fillStyle = '#1D1A16';
+        ctx.font = '700 10px var(--font-mono)';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`(${pt.x1}, ${pt.x2}) · Class ${pt.y}`, badgeX + 6, badgeY + 4);
+
+        // Line 2: Output prediction and checkmark / cross
+        ctx.font = '600 9.5px var(--font-mono)';
+        ctx.fillStyle = isCorrect ? '#21401D' : '#932E08';
+        const statusSym = isCorrect ? '✓ CORRECT' : '✗ WRONG';
+        ctx.fillText(`ŷ = ${resFwd.yHat.toFixed(2)}  ${statusSym}`, badgeX + 6, badgeY + 19);
+        ctx.restore();
+      });
+
+      // 7. If Custom Click Probe is Active
+      if (STATE.customProbe) {
+        const cpx = mathToPixelX(STATE.customProbe.x1, w);
+        const cpy = mathToPixelY(STATE.customProbe.x2, h);
+
+        ctx.save();
+        ctx.strokeStyle = '#1D1A16';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(cpx, cpy, 10, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cpx - 14, cpy); ctx.lineTo(cpx + 14, cpy);
+        ctx.moveTo(cpx, cpy - 14); ctx.lineTo(cpx, cpy + 14);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8. Update Line Alignment Diagnostics Helper
+      updateLineDiagnostics();
+    }
+
+    /**
+     * Diagnostic helper checking whether Line H1 and Line H2 cleanly separate the XOR classes
+     */
+    function updateLineDiagnostics() {
+      // Check Line H1 separation
+      const s0_h1 = (STATE.w11 * 0 + STATE.w12 * 0 + STATE.b1) >= 0;
+      const s01_h1 = (STATE.w11 * 0 + STATE.w12 * 1 + STATE.b1) >= 0;
+      const s10_h1 = (STATE.w11 * 1 + STATE.w12 * 0 + STATE.b1) >= 0;
+      const h1Separates00 = (s01_h1 === s10_h1) && (s0_h1 !== s01_h1);
+
+      const diagH1Row = document.getElementById('diag-h1-row');
+      const diagH1Text = document.getElementById('diag-h1-text');
+      if (diagH1Row && diagH1Text) {
+        if (h1Separates00) {
+          diagH1Row.className = 'line-status-item ok';
+          diagH1Text.textContent = 'Line H₁ is in position! (Isolates (0,0) from the green triangles)';
+        } else {
+          diagH1Row.className = 'line-status-item pending';
+          diagH1Text.textContent = 'Needs adjustment: Rotate/slide Line H₁ between (0,0) and the green triangles.';
+        }
+      }
+
+      // Check Line H2 separation
+      const s11_h2 = (STATE.w21 * 1 + STATE.w22 * 1 + STATE.b2) >= 0;
+      const s01_h2 = (STATE.w21 * 0 + STATE.w22 * 1 + STATE.b2) >= 0;
+      const s10_h2 = (STATE.w21 * 1 + STATE.w22 * 0 + STATE.b2) >= 0;
+      const h2Separates11 = (s01_h2 === s10_h2) && (s11_h2 !== s01_h2);
+
+      const diagH2Row = document.getElementById('diag-h2-row');
+      const diagH2Text = document.getElementById('diag-h2-text');
+      if (diagH2Row && diagH2Text) {
+        if (h2Separates11) {
+          diagH2Row.className = 'line-status-item ok';
+          diagH2Text.textContent = 'Line H₂ is in position! (Isolates (1,1) from the green triangles)';
+        } else {
+          diagH2Row.className = 'line-status-item pending';
+          diagH2Text.textContent = 'Needs adjustment: Rotate/slide Line H₂ between the green triangles and (1,1).';
+        }
+      }
+
+      // Check Output Combiner
+      let correct = 0;
+      XOR_DATA.forEach(pt => {
+        const pred = forward(pt.x1, pt.x2).yHat >= 0.5 ? 1 : 0;
+        if (pred === pt.y) correct++;
+      });
+
+      const diagOutRow = document.getElementById('diag-out-row');
+      const diagOutText = document.getElementById('diag-out-text');
+      if (diagOutRow && diagOutText) {
+        if (correct === 4) {
+          diagOutRow.className = 'line-status-item ok';
+          diagOutText.textContent = '🎉 PERFECT! XOR is 100% Solved! Both lines and output mixer are in harmony.';
+        } else if (h1Separates00 && h2Separates11) {
+          diagOutRow.className = 'line-status-item pending';
+          diagOutText.textContent = 'Both lines form the corridor! Now tune Output weights (wₒ₁, wₒ₂, bₒ) to fire inside the corridor.';
+        } else {
+          diagOutRow.className = 'line-status-item pending';
+          diagOutText.textContent = 'Move Line H₁ and Line H₂ into position first to isolate the XOR corridor.';
+        }
+      }
+    }
+
+    // Click anywhere on graph to probe that coordinate
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clickPx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const clickPy = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+      const mx = pixelToMathX(clickPx, canvas.width);
+      const my = pixelToMathY(clickPy, canvas.height);
+
+      // Check if clicked near an existing XOR point
+      let nearestIdx = -1;
+      let minDist = 0.15;
+      XOR_DATA.forEach((pt, idx) => {
+        const dist = Math.hypot(pt.x1 - mx, pt.y1 - my);
+        if (dist < minDist) {
+          minDist = dist;
+          nearestIdx = idx;
+        }
+      });
+
+      if (nearestIdx !== -1) {
+        STATE.probeIdx = nearestIdx;
+        STATE.customProbe = null;
+        updatePointButtonSelection(nearestIdx);
+      } else {
+        STATE.customProbe = { x1: mx, x2: my };
+        document.querySelectorAll('.point-btn').forEach(b => b.classList.remove('active'));
+      }
+
+      updateAll();
+    });
+
+
+    /* ==========================================================================
+       4. SYNAPTIC ARCHITECTURE DIAGRAM (SVG with bright animated step highlighting)
+       ========================================================================== */
+
+    const svgHalosGroup = document.getElementById('svg-halos-group');
+    const svgEdgesGroup = document.getElementById('svg-edges-group');
+    const svgPulsesGroup = document.getElementById('svg-pulses-group');
+    const svgWeightsGroup = document.getElementById('svg-weights-group');
+    const svgGradBadgesGroup = document.getElementById('svg-grad-badges-group');
+    const svgNodesGroup = document.getElementById('svg-nodes-group');
+
+    // Pulse animation tracking
+    let pulseAnimFrame = null;
+    let pulseStartTime = null;
+
+    /**
+     * Compute analytical backpropagation gradients on a given sample
+     */
+    function computeBackpropGradients(sample) {
+      const act = Activations[STATE.activation].fn;
+      const x1 = sample.x1;
+      const x2 = sample.x2;
+      const target = sample.y;
+
+      // 1. Forward Pass
+      const z1 = STATE.w11 * x1 + STATE.w12 * x2 + STATE.b1;
+      const h1 = act(z1);
+
+      const z2 = STATE.w21 * x1 + STATE.w22 * x2 + STATE.b2;
+      const h2 = act(z2);
+
+      const zo = STATE.wo1 * h1 + STATE.wo2 * h2 + STATE.bo;
+      const yHat = Activations.sigmoid.fn(zo);
+
+      // 2. Loss & Error Signal (MSE Loss: L = 0.5 * (yHat - y)^2)
+      const err = target !== null ? (yHat - target) : 0;
+      const loss = target !== null ? 0.5 * Math.pow(err, 2) : 0;
+      const dSigmoid = yHat * (1 - yHat); // d(yHat)/d(zo)
+      const deltaO = target !== null ? (err * dSigmoid) : 0; // dL/d(zo)
+
+      // 3. Output Layer Gradients
+      const d_wo1 = deltaO * h1;
+      const d_wo2 = deltaO * h2;
+      const d_bo = deltaO;
+
+      // 4. Hidden Layer Activation Derivatives
+      let dAct1 = h1 * (1 - h1);
+      let dAct2 = h2 * (1 - h2);
+      if (STATE.activation === 'relu') {
+        dAct1 = z1 > 0 ? 1 : 0;
+        dAct2 = z2 > 0 ? 1 : 0;
+      } else if (STATE.activation === 'tanh') {
+        dAct1 = 1 - h1 * h1;
+        dAct2 = 1 - h2 * h2;
+      } else if (STATE.activation === 'step') {
+        dAct1 = 0.25;
+        dAct2 = 0.25;
+      }
+
+      // 5. Hidden Layer Error Signals (Blame propagated through output weights)
+      const delta1 = deltaO * STATE.wo1 * dAct1;
+      const delta2 = deltaO * STATE.wo2 * dAct2;
+
+      // 6. Hidden Layer Gradients
+      const d_w11 = delta1 * x1;
+      const d_w12 = delta1 * x2;
+      const d_b1 = delta1;
+
+      const d_w21 = delta2 * x1;
+      const d_w22 = delta2 * x2;
+      const d_b2 = delta2;
+
+      const grads = {
+        w11: d_w11, w12: d_w12, b1: d_b1,
+        w21: d_w21, w22: d_w22, b2: d_b2,
+        wo1: d_wo1, wo2: d_wo2, bo: d_bo
+      };
+
+      return {
+        sample, x1, x2, target,
+        z1, h1, z2, h2, zo, yHat,
+        err, loss, dSigmoid, deltaO,
+        dAct1, dAct2, delta1, delta2,
+        grads
+      };
+    }
+
+    /**
+     * Compute batch gradients averaged across all 4 XOR samples
+     */
+    function computeBatchGradients() {
+      const avgGrads = { w11: 0, w12: 0, b1: 0, w21: 0, w22: 0, b2: 0, wo1: 0, wo2: 0, bo: 0 };
+      let totalLoss = 0;
+      const calcs = [];
+
+      XOR_DATA.forEach(pt => {
+        const res = computeBackpropGradients(pt);
+        calcs.push(res);
+        totalLoss += res.loss;
+        paramKeys.forEach(k => {
+          avgGrads[k] += res.grads[k] / 4;
+        });
+      });
+
+      return {
+        avgGrads,
+        totalLoss: totalLoss / 4,
+        calcs
+      };
+    }
+
+    /**
+     * Render the interactive Synaptic Architecture with bright step selections, halos, and gradients
+     */
+    function renderNetworkDiagram() {
+      svgHalosGroup.innerHTML = '';
+      svgEdgesGroup.innerHTML = '';
+      svgWeightsGroup.innerHTML = '';
+      svgGradBadgesGroup.innerHTML = '';
+      svgNodesGroup.innerHTML = '';
+
+      // Node Positions in 540x330 viewBox
+      const coords = {
+        x1: { id: 'x1', x: 70, y: 95, label: 'x₁', isInput: true },
+        x2: { id: 'x2', x: 70, y: 235, label: 'x₂', isInput: true },
+        h1: { id: 'h1', x: 270, y: 95, label: 'H₁', isHidden: true },
+        h2: { id: 'h2', x: 270, y: 235, label: 'H₂', isHidden: true },
+        yo: { id: 'yo', x: 470, y: 165, label: 'ŷ', isOutput: true }
+      };
+
+      const sample = getActiveSample();
+      const bp = computeBackpropGradients(sample);
+      STATE.lastGradients = bp;
+
+      // Define Edge Connections: { id, from, to, w, name, gradKey, sliderId }
+      const edges = [
+        // Inputs to H1
+        { id: 'w11', from: coords.x1, to: coords.h1, w: STATE.w11, name: 'w₁₁', gradKey: 'w11', sliderId: 'slider-w11' },
+        { id: 'w12', from: coords.x2, to: coords.h1, w: STATE.w12, name: 'w₁₂', gradKey: 'w12', sliderId: 'slider-w12' },
+        // Inputs to H2
+        { id: 'w21', from: coords.x1, to: coords.h2, w: STATE.w21, name: 'w₂₁', gradKey: 'w21', sliderId: 'slider-w21' },
+        { id: 'w22', from: coords.x2, to: coords.h2, w: STATE.w22, name: 'w₂₂', gradKey: 'w22', sliderId: 'slider-w22' },
+        // Hidden to Output
+        { id: 'wo1', from: coords.h1, to: coords.yo, w: STATE.wo1, name: 'wₒ₁', gradKey: 'wo1', sliderId: 'slider-wo1' },
+        { id: 'wo2', from: coords.h2, to: coords.yo, w: STATE.wo2, name: 'wₒ₂', gradKey: 'wo2', sliderId: 'slider-wo2' }
+      ];
+
+      // Determine active nodes and edges for the current stepPhase:
+      // Phase 0: Ready (all normal)
+      // Phase 1: Forward In -> H₁ only (x1, x2 -> H1)
+      // Phase 2: Forward In -> H₂ only (x1, x2 -> H2)
+      // Phase 3: Forward Hidden -> ŷ (H1, H2 -> ŷ)
+      // Phase 4: Output Loss & Blame Signal (δₒ at ŷ)
+      // Phase 5: Backprop ŷ -> H₁ (via wₒ₁, computing δ₁ and ∂L/∂wₒ₁)
+      // Phase 6: Backprop ŷ -> H₂ (via wₒ₂, computing δ₂, ∂L/∂wₒ₂, ∂L/∂bₒ)
+      // Phase 7: Backprop H₁ -> Inputs (via w₁₁, w₁₂, b₁)
+      // Phase 8: Backprop H₂ -> Inputs (via w₂₁, w₂₂, b₂)
+      // Phase 9: Gradient Descent Update (all parameters flash)
+      let activeNodeIds = [];
+      let activeEdgeIds = [];
+      let phaseMode = 'idle'; // 'idle', 'fwd', 'blame', 'update'
+
+      if (STATE.stepPhase === 1) {
+        activeNodeIds = ['x1', 'x2', 'h1'];
+        activeEdgeIds = ['w11', 'w12'];
+        phaseMode = 'fwd';
+      } else if (STATE.stepPhase === 2) {
+        activeNodeIds = ['x1', 'x2', 'h2'];
+        activeEdgeIds = ['w21', 'w22'];
+        phaseMode = 'fwd';
+      } else if (STATE.stepPhase === 3) {
+        activeNodeIds = ['h1', 'h2', 'yo'];
+        activeEdgeIds = ['wo1', 'wo2'];
+        phaseMode = 'fwd';
+      } else if (STATE.stepPhase === 4) {
+        activeNodeIds = ['yo'];
+        activeEdgeIds = [];
+        phaseMode = 'blame';
+      } else if (STATE.stepPhase === 5) {
+        activeNodeIds = ['yo', 'h1'];
+        activeEdgeIds = ['wo1'];
+        phaseMode = 'blame';
+      } else if (STATE.stepPhase === 6) {
+        activeNodeIds = ['yo', 'h2'];
+        activeEdgeIds = ['wo2'];
+        phaseMode = 'blame';
+      } else if (STATE.stepPhase === 7) {
+        activeNodeIds = ['h1', 'x1', 'x2'];
+        activeEdgeIds = ['w11', 'w12'];
+        phaseMode = 'blame';
+      } else if (STATE.stepPhase === 8) {
+        activeNodeIds = ['h2', 'x1', 'x2'];
+        activeEdgeIds = ['w21', 'w22'];
+        phaseMode = 'blame';
+      } else if (STATE.stepPhase === 9) {
+        activeNodeIds = ['x1', 'x2', 'h1', 'h2', 'yo'];
+        activeEdgeIds = ['w11', 'w12', 'w21', 'w22', 'wo1', 'wo2'];
+        phaseMode = 'update';
+      }
+
+      const isPhaseActive = STATE.stepPhase > 0;
+
+      // 1. Draw Synaptic Edges
+      edges.forEach((edge, eIdx) => {
+        const isEdgeActive = activeEdgeIds.includes(edge.id);
+        const isEdgeDimmed = isPhaseActive && !isEdgeActive;
+        const thickness = isEdgeActive ? 5.5 : Math.max(1.2, Math.min(4.5, Math.abs(edge.w) * 0.7));
+        const isDashed = edge.w < 0;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', edge.from.x);
+        line.setAttribute('y1', edge.from.y);
+        line.setAttribute('x2', edge.to.x);
+        line.setAttribute('y2', edge.to.y);
+
+        if (isEdgeActive) {
+          if (phaseMode === 'blame') {
+            line.setAttribute('stroke', '#D9561E');
+            line.setAttribute('filter', 'url(#blame-glow)');
+          } else if (phaseMode === 'update') {
+            line.setAttribute('stroke', '#3F6B3A');
+            line.setAttribute('filter', 'url(#update-glow)');
+          } else {
+            line.setAttribute('stroke', '#C9972B');
+            line.setAttribute('filter', 'url(#gold-glow)');
+          }
+          line.setAttribute('stroke-width', thickness);
+          line.setAttribute('opacity', '1.0');
+        } else {
+          line.setAttribute('stroke', '#1D1A16');
+          line.setAttribute('stroke-width', thickness);
+          if (isDashed) line.setAttribute('stroke-dasharray', '5,3');
+          line.setAttribute('opacity', isEdgeDimmed ? '0.14' : Math.max(0.3, Math.min(0.85, Math.abs(edge.w) * 0.2 + 0.3)));
+        }
+
+        svgEdgesGroup.appendChild(line);
+
+        // 2. Weights Written Directly Upon Each Line
+        const midX = (edge.from.x * 0.42 + edge.to.x * 0.58);
+        const midY = (edge.from.y * 0.42 + edge.to.y * 0.58);
+
+        const badgeG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        badgeG.setAttribute('class', 'edge-weight-badge');
+        badgeG.setAttribute('transform', `translate(${midX}, ${midY})`);
+        if (isEdgeDimmed) badgeG.setAttribute('opacity', '0.18');
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', -27);
+        rect.setAttribute('y', -10);
+        rect.setAttribute('width', 54);
+        rect.setAttribute('height', 20);
+        rect.setAttribute('rx', 3);
+
+        if (isEdgeActive && phaseMode === 'update') {
+          rect.setAttribute('fill', '#D2E3CF');
+          rect.setAttribute('stroke', '#21401D');
+          rect.setAttribute('stroke-width', 2.0);
+        } else if (isEdgeActive) {
+          rect.setAttribute('fill', phaseMode === 'blame' ? '#FFF0EA' : '#FFF9E6');
+          rect.setAttribute('stroke', phaseMode === 'blame' ? '#D9561E' : '#C9972B');
+          rect.setAttribute('stroke-width', 2.0);
+        } else {
+          rect.setAttribute('fill', '#FAF6EE');
+          rect.setAttribute('stroke', '#1D1A16');
+          rect.setAttribute('stroke-width', 1.2);
+        }
+        badgeG.appendChild(rect);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('dominant-baseline', 'central');
+        text.setAttribute('font-family', 'var(--font-mono)');
+        text.setAttribute('font-size', '10px');
+        text.setAttribute('font-weight', isEdgeActive ? '800' : '700');
+        text.setAttribute('fill', isEdgeActive && phaseMode === 'blame' ? '#932E08' : '#1D1A16');
+        const sign = edge.w >= 0 ? '+' : '';
+        text.textContent = `${sign}${edge.w.toFixed(1)}`;
+        badgeG.appendChild(text);
+
+        // Click weight badge to jump to its slider
+        badgeG.addEventListener('click', () => {
+          const targetSlider = document.getElementById(edge.sliderId);
+          if (targetSlider) {
+            targetSlider.focus();
+            targetSlider.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+
+        svgWeightsGroup.appendChild(badgeG);
+
+        // 3. During Backpropagation: Render Live Gradient Pills (∂L/∂w) on Active Lines
+        if (isEdgeActive && phaseMode === 'blame') {
+          const gradVal = bp.grads[edge.gradKey];
+          const gradG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          gradG.setAttribute('class', 'grad-badge-box');
+          gradG.setAttribute('transform', `translate(${midX}, ${midY + 16})`);
+
+          const gRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          gRect.setAttribute('x', -35);
+          gRect.setAttribute('y', -7);
+          gRect.setAttribute('width', 70);
+          gRect.setAttribute('height', 15);
+          gRect.setAttribute('rx', 2);
+          gRect.setAttribute('fill', '#FAF6EE');
+          gRect.setAttribute('stroke', '#D9561E');
+          gRect.setAttribute('stroke-width', 1.2);
+          gradG.appendChild(gRect);
+
+          const gText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          gText.setAttribute('text-anchor', 'middle');
+          gText.setAttribute('dominant-baseline', 'central');
+          gText.setAttribute('font-family', 'var(--font-mono)');
+          gText.setAttribute('font-size', '8.5px');
+          gText.setAttribute('font-weight', '700');
+          gText.setAttribute('fill', '#932E08');
+          const gSign = gradVal >= 0 ? '+' : '';
+          gText.textContent = `∂L/∂w:${gSign}${gradVal.toFixed(2)}`;
+          gradG.appendChild(gText);
+
+          svgGradBadgesGroup.appendChild(gradG);
+        }
+      });
+
+      // 4. Draw Neurons and Inputs
+      const nodesData = [
+        { ...coords.x1, val: sample.x1, bias: null },
+        { ...coords.x2, val: sample.x2, bias: null },
+        { ...coords.h1, val: bp.h1, z: bp.z1, bias: STATE.b1, biasKey: 'b₁', delta: bp.delta1 },
+        { ...coords.h2, val: bp.h2, z: bp.z2, bias: STATE.b2, biasKey: 'b₂', delta: bp.delta2 },
+        { ...coords.yo, val: bp.yHat, z: bp.zo, bias: STATE.bo, biasKey: 'bₒ', delta: bp.deltaO }
+      ];
+
+      nodesData.forEach(n => {
+        const isNodeActive = activeNodeIds.includes(n.id);
+        const isNodeDimmed = isPhaseActive && !isNodeActive;
+
+        // Radiant Glowing Halo Behind Active Nodes
+        if (isNodeActive) {
+          const haloCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          haloCircle.setAttribute('cx', n.x);
+          haloCircle.setAttribute('cy', n.y);
+          haloCircle.setAttribute('r', 38);
+          if (phaseMode === 'blame') {
+            haloCircle.setAttribute('fill', 'rgba(217, 86, 30, 0.35)');
+            haloCircle.setAttribute('stroke', '#D9561E');
+            haloCircle.setAttribute('stroke-width', 2.8);
+            haloCircle.setAttribute('filter', 'url(#blame-glow)');
+          } else if (phaseMode === 'update') {
+            haloCircle.setAttribute('fill', 'rgba(63, 107, 58, 0.35)');
+            haloCircle.setAttribute('stroke', '#3F6B3A');
+            haloCircle.setAttribute('stroke-width', 2.8);
+            haloCircle.setAttribute('filter', 'url(#update-glow)');
+          } else {
+            haloCircle.setAttribute('fill', 'rgba(201, 151, 43, 0.38)');
+            haloCircle.setAttribute('stroke', '#C9972B');
+            haloCircle.setAttribute('stroke-width', 3.0);
+            haloCircle.setAttribute('filter', 'url(#gold-glow)');
+          }
+          svgHalosGroup.appendChild(haloCircle);
+        }
+
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'neuron-node');
+        g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
+        if (isNodeDimmed) g.setAttribute('opacity', '0.18');
+
+        // Outer Ring Circle
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('class', 'outer-ring');
+        circle.setAttribute('r', 25);
+        if (isNodeActive) {
+          circle.setAttribute('stroke', phaseMode === 'blame' ? '#D9561E' : (phaseMode === 'update' ? '#3F6B3A' : '#C9972B'));
+          circle.setAttribute('stroke-width', 4.5);
+          circle.setAttribute('fill', '#FFFDF5');
+        } else {
+          circle.setAttribute('stroke', '#1D1A16');
+          circle.setAttribute('stroke-width', 2.5);
+          circle.setAttribute('fill', '#F7F1E5');
+        }
+        g.appendChild(circle);
+
+        // Inner Fill Circle (Activation Glow)
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        inner.setAttribute('r', 20);
+        if (n.isOutput) {
+          inner.setAttribute('fill', getHeatmapColor(n.val));
+        } else if (n.isInput) {
+          inner.setAttribute('fill', n.val > 0.5 ? '#E6DBCA' : '#FAF6EE');
+        } else {
+          const normA = Math.max(0, Math.min(1, n.val));
+          inner.setAttribute('fill', `rgba(201, 151, 43, ${0.12 + normA * 0.78})`);
+        }
+        g.appendChild(inner);
+
+        // Center Activation Value
+        const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        valText.setAttribute('text-anchor', 'middle');
+        valText.setAttribute('dominant-baseline', 'central');
+        valText.setAttribute('font-family', 'var(--font-mono)');
+        valText.setAttribute('font-size', '11px');
+        valText.setAttribute('font-weight', '700');
+        valText.setAttribute('fill', '#1D1A16');
+        valText.textContent = n.val.toFixed(2);
+        g.appendChild(valText);
+
+        // Label Above Node (e.g. "H1", "x1", "ŷ")
+        const labelTag = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        labelTag.setAttribute('x', 0);
+        labelTag.setAttribute('y', -34);
+        labelTag.setAttribute('text-anchor', 'middle');
+        labelTag.setAttribute('font-family', 'var(--font-sans)');
+        labelTag.setAttribute('font-size', '12px');
+        labelTag.setAttribute('font-weight', isNodeActive ? '800' : '700');
+        labelTag.setAttribute('fill', isNodeActive ? (phaseMode === 'blame' ? '#D9561E' : (phaseMode === 'update' ? '#3F6B3A' : '#C9972B')) : '#1D1A16');
+        labelTag.textContent = n.label;
+        g.appendChild(labelTag);
+
+        // Pre-activation Sum z / Blame δ Below Node
+        if (n.z !== undefined) {
+          const zText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          zText.setAttribute('x', 0);
+          zText.setAttribute('y', 36);
+          zText.setAttribute('text-anchor', 'middle');
+          zText.setAttribute('font-family', 'var(--font-mono)');
+          zText.setAttribute('font-size', '9.5px');
+
+          const showDelta = (STATE.stepPhase === 4 && n.id === 'yo') ||
+                            (STATE.stepPhase === 5 && (n.id === 'yo' || n.id === 'h1')) ||
+                            (STATE.stepPhase === 6 && (n.id === 'yo' || n.id === 'h2')) ||
+                            (STATE.stepPhase === 7 && n.id === 'h1') ||
+                            (STATE.stepPhase === 8 && n.id === 'h2');
+
+          if (isNodeActive && showDelta && n.delta !== undefined) {
+            zText.setAttribute('fill', '#D9561E');
+            zText.setAttribute('font-weight', '700');
+            const dSign = n.delta >= 0 ? '+' : '';
+            zText.textContent = `δ=${dSign}${n.delta.toFixed(2)}`;
+          } else {
+            zText.setAttribute('fill', '#6A6050');
+            zText.textContent = `z=${n.z.toFixed(2)}`;
+          }
+          g.appendChild(zText);
+        }
+
+        // Attached Bias Badge
+        if (n.bias !== null && n.bias !== undefined) {
+          const biasG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          biasG.setAttribute('transform', 'translate(22, -22)');
+
+          const bRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          bRect.setAttribute('x', -24);
+          bRect.setAttribute('y', -8);
+          bRect.setAttribute('width', 48);
+          bRect.setAttribute('height', 16);
+          bRect.setAttribute('rx', 3);
+          bRect.setAttribute('fill', isNodeActive ? '#FFF8E1' : '#EDE3CF');
+          bRect.setAttribute('stroke', isNodeActive ? (phaseMode === 'blame' ? '#D9561E' : (phaseMode === 'update' ? '#3F6B3A' : '#C9972B')) : '#1D1A16');
+          bRect.setAttribute('stroke-width', isNodeActive ? 1.8 : 1);
+          biasG.appendChild(bRect);
+
+          const bText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          bText.setAttribute('text-anchor', 'middle');
+          bText.setAttribute('dominant-baseline', 'central');
+          bText.setAttribute('font-family', 'var(--font-mono)');
+          bText.setAttribute('font-size', '9px');
+          bText.setAttribute('font-weight', '700');
+          bText.setAttribute('fill', isNodeActive && phaseMode === 'blame' ? '#932E08' : '#1D1A16');
+          const bSign = n.bias >= 0 ? '+' : '';
+          bText.textContent = `${n.biasKey}:${bSign}${n.bias.toFixed(1)}`;
+          biasG.appendChild(bText);
+
+          // If in Backprop phase, show live bias gradient pill ∂L/∂b
+          const isBiasActive = (STATE.stepPhase === 6 && n.id === 'yo') ||
+                               (STATE.stepPhase === 7 && n.id === 'h1') ||
+                               (STATE.stepPhase === 8 && n.id === 'h2');
+          if (isBiasActive) {
+            const bGradKey = n.biasKey === 'b₁' ? 'b1' : (n.biasKey === 'b₂' ? 'b2' : 'bo');
+            const bGradVal = bp.grads[bGradKey];
+            const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            bgRect.setAttribute('x', -32);
+            bgRect.setAttribute('y', -23);
+            bgRect.setAttribute('width', 64);
+            bgRect.setAttribute('height', 13);
+            bgRect.setAttribute('rx', 2);
+            bgRect.setAttribute('fill', '#FAF6EE');
+            bgRect.setAttribute('stroke', '#D9561E');
+            bgRect.setAttribute('stroke-width', 1.0);
+            biasG.appendChild(bgRect);
+
+            const bgText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            bgText.setAttribute('x', 0);
+            bgText.setAttribute('y', -16);
+            bgText.setAttribute('text-anchor', 'middle');
+            bgText.setAttribute('dominant-baseline', 'central');
+            bgText.setAttribute('font-family', 'var(--font-mono)');
+            bgText.setAttribute('font-size', '8px');
+            bgText.setAttribute('font-weight', '700');
+            bgText.setAttribute('fill', '#932E08');
+            const bgSign = bGradVal >= 0 ? '+' : '';
+            bgText.textContent = `∂L/∂b:${bgSign}${bGradVal.toFixed(2)}`;
+            biasG.appendChild(bgText);
+          }
+
+          g.appendChild(biasG);
+        }
+
+        svgNodesGroup.appendChild(g);
+      });
+
+      // Render traveling pulse particles along active edges
+      renderPulses(edges, activeEdgeIds, phaseMode);
+    }
+
+    /**
+     * Render smooth energy beads gliding forward or backward along active synapses
+     */
+    function renderPulses(edges, activeEdgeIds, phaseMode) {
+      svgPulsesGroup.innerHTML = '';
+      if (!activeEdgeIds || activeEdgeIds.length === 0) return;
+
+      const activeEdges = edges.filter(e => activeEdgeIds.includes(e.id));
+      const t = STATE.pulseProgress || 0.5;
+
+      activeEdges.forEach(edge => {
+        const p1 = edge.from;
+        const p2 = edge.to;
+
+        // Render 2 traveling beads per active line
+        [t, (t + 0.5) % 1].forEach(prog => {
+          let cx, cy;
+          if (phaseMode === 'blame') {
+            // Backward propagation (Target -> Source)
+            cx = p2.x + (p1.x - p2.x) * prog;
+            cy = p2.y + (p1.y - p2.y) * prog;
+          } else {
+            // Forward propagation (Source -> Target)
+            cx = p1.x + (p2.x - p1.x) * prog;
+            cy = p1.y + (p2.y - p1.y) * prog;
+          }
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', cx);
+          circle.setAttribute('cy', cy);
+          circle.setAttribute('r', 5.0);
+
+          if (phaseMode === 'blame') {
+            circle.setAttribute('fill', '#D9561E');
+            circle.setAttribute('stroke', '#FAF6EE');
+            circle.setAttribute('stroke-width', 1.6);
+            circle.setAttribute('filter', 'url(#blame-glow)');
+          } else if (phaseMode === 'update') {
+            circle.setAttribute('fill', '#3F6B3A');
+            circle.setAttribute('stroke', '#FAF6EE');
+            circle.setAttribute('stroke-width', 1.6);
+            circle.setAttribute('filter', 'url(#update-glow)');
+          } else {
+            circle.setAttribute('fill', '#FFD54F');
+            circle.setAttribute('stroke', '#1D1A16');
+            circle.setAttribute('stroke-width', 1.6);
+            circle.setAttribute('filter', 'url(#gold-glow)');
+          }
+
+          svgPulsesGroup.appendChild(circle);
+        });
+      });
+    }
+
+    /**
+     * Animate pulse particles along lines for a specified duration
+     */
+    function triggerPulseAnimation(durationMs, onComplete) {
+      if (pulseAnimFrame) cancelAnimationFrame(pulseAnimFrame);
+      const startTime = performance.now();
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        STATE.pulseProgress = Math.min(1.0, elapsed / durationMs);
+        renderNetworkDiagram();
+
+        if (elapsed < durationMs) {
+          pulseAnimFrame = requestAnimationFrame(frame);
+        } else {
+          STATE.pulseProgress = 0.5;
+          renderNetworkDiagram();
+          if (onComplete) onComplete();
+        }
+      }
+
+      pulseAnimFrame = requestAnimationFrame(frame);
+    }
+
+    /* ==========================================================================
+       5. HAND-CALCULATION WALKTHROUGH (Forward + Complete Backpropagation)
+       ========================================================================== */
+
+    function getActiveSample() {
+      if (STATE.customProbe) {
+        return {
+          x1: STATE.customProbe.x1,
+          x2: STATE.customProbe.x2,
+          y: null,
+          label: `(${STATE.customProbe.x1.toFixed(2)}, ${STATE.customProbe.x2.toFixed(2)})`
+        };
+      }
+      return XOR_DATA[STATE.probeIdx];
+    }
+
+    function renderHandCalculations() {
+      const container = document.getElementById('calc-walkthrough');
+      const pointLabel = document.getElementById('calc-point-label');
+      const sample = getActiveSample();
+      const bp = computeBackpropGradients(sample);
+
+      pointLabel.textContent = `Active Probe Point: ${sample.label}`;
+
+      const targetText = sample.y !== null ? `Target y = <strong>${sample.y}</strong>` : 'Custom Probe';
+      const isCorrect = sample.y !== null ? ((bp.yHat >= 0.5 ? 1 : 0) === sample.y) : null;
+      const tab = STATE.calcTab; // 'both', 'forward', 'backward'
+      const curPhase = STATE.stepPhase;
+
+      let html = '';
+
+      // --- SECTION A: FORWARD PROPAGATION ---
+      if (tab === 'both' || tab === 'forward') {
+        html += `
+          <!-- Step 1: Input Vector -->
+          <div class="calc-step ${(curPhase === 1 || curPhase === 2) ? 'step-active' : ''}" id="calc-step-1">
+            <div class="calc-step-header">
+              <span>Step 1: Input Feature Vector</span>
+              ${(curPhase === 1 || curPhase === 2) ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span>${targetText}</span>
+            </div>
+            <div>Injected coordinates: <code>x₁ = ${sample.x1.toFixed(2)}, x₂ = ${sample.x2.toFixed(2)}</code></div>
+          </div>
+
+          <!-- Step 2: Hidden Unit 1 (H₁) -->
+          <div class="calc-step ${curPhase === 1 ? 'step-active' : ''}" id="calc-step-2">
+            <div class="calc-step-header">
+              <span>Step 2: Hidden Unit 1 (H₁) — Line H₁ Boundary</span>
+              ${curPhase === 1 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span style="color:var(--accent-ochre);">Ochre Line</span>
+            </div>
+            <div>Synapses from inputs: <code>x₁, x₂ → H₁</code> (Weights: <code>w₁₁=${STATE.w11.toFixed(2)}, w₁₂=${STATE.w12.toFixed(2)}</code>, Bias: <code>b₁=${STATE.b1.toFixed(2)}</code>)</div>
+            <div>Pre-activation sum: <code>z₁ = (w₁₁·x₁) + (w₁₂·x₂) + b₁ = (${STATE.w11.toFixed(2)} × ${sample.x1.toFixed(2)}) + (${STATE.w12.toFixed(2)} × ${sample.x2.toFixed(2)}) + (${STATE.b1.toFixed(2)}) = <strong>${bp.z1.toFixed(3)}</strong></code></div>
+            <div>Activation: <code>H₁ = f(z₁) = <strong>${bp.h1.toFixed(4)}</strong></code></div>
+          </div>
+
+          <!-- Step 3: Hidden Unit 2 (H₂) -->
+          <div class="calc-step ${curPhase === 2 ? 'step-active' : ''}" id="calc-step-3">
+            <div class="calc-step-header">
+              <span>Step 3: Hidden Unit 2 (H₂) — Line H₂ Boundary</span>
+              ${curPhase === 2 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span style="color:var(--line-h2);">Brown Line</span>
+            </div>
+            <div>Synapses from inputs: <code>x₁, x₂ → H₂</code> (Weights: <code>w₂₁=${STATE.w21.toFixed(2)}, w₂₂=${STATE.w22.toFixed(2)}</code>, Bias: <code>b₂=${STATE.b2.toFixed(2)}</code>)</div>
+            <div>Pre-activation sum: <code>z₂ = (w₂₁·x₁) + (w₂₂·x₂) + b₂ = (${STATE.w21.toFixed(2)} × ${sample.x1.toFixed(2)}) + (${STATE.w22.toFixed(2)} × ${sample.x2.toFixed(2)}) + (${STATE.b2.toFixed(2)}) = <strong>${bp.z2.toFixed(3)}</strong></code></div>
+            <div>Activation: <code>H₂ = f(z₂) = <strong>${bp.h2.toFixed(4)}</strong></code></div>
+          </div>
+
+          <!-- Step 4: Output Unit (ŷ) -->
+          <div class="calc-step ${curPhase === 3 ? 'step-active' : ''}" id="calc-step-4">
+            <div class="calc-step-header">
+              <span>Step 4: Output Unit (ŷ) Prediction</span>
+              ${curPhase === 3 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span>Binary Classification</span>
+            </div>
+            <div>Synapses from hidden layer: <code>H₁, H₂ → ŷ</code> (Weights: <code>wₒ₁=${STATE.wo1.toFixed(2)}, wₒ₂=${STATE.wo2.toFixed(2)}</code>, Bias: <code>bₒ=${STATE.bo.toFixed(2)}</code>)</div>
+            <div>Pre-activation sum: <code>zₒ = (wₒ₁·H₁) + (wₒ₂·H₂) + bₒ = (${STATE.wo1.toFixed(2)} × ${bp.h1.toFixed(3)}) + (${STATE.wo2.toFixed(2)} × ${bp.h2.toFixed(3)}) + (${STATE.bo.toFixed(2)}) = <strong>${bp.zo.toFixed(3)}</strong></code></div>
+            <div>Predicted Probability: <code>ŷ = σ(zₒ) = </code><span class="calc-highlight">${bp.yHat.toFixed(4)} (${(bp.yHat * 100).toFixed(1)}%)</span></div>
+            ${sample.y !== null ? `
+              <div style="margin-top:3px;">
+                Prediction: <span class="${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? '✓ CORRECT CLASS' : '✗ MISCLASSIFIED'}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // --- SECTION B: FULL BACKPROPAGATION ---
+      if (tab === 'both' || tab === 'backward') {
+        html += `
+          <!-- Step 5: Loss Function & Output Blame Signal δₒ -->
+          <div class="calc-step ${curPhase === 4 ? 'step-active' : ''}" id="calc-step-5" style="border-left: 3.5px solid var(--class-0);">
+            <div class="calc-step-header">
+              <span>Step 5: Output Loss & Blame Signal (δₒ)</span>
+              ${curPhase === 4 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span style="color:var(--class-0);">Output Error Gradient</span>
+            </div>
+            ${sample.y !== null ? `
+              <div>• Residual Error: <code>e = (ŷ - y) = (${bp.yHat.toFixed(3)} - ${bp.target}) = <strong>${bp.err.toFixed(4)}</strong></code></div>
+              <div>• MSE Loss: <code>L = ½(ŷ - y)² = ½(${bp.err.toFixed(3)})² = <strong>${bp.loss.toFixed(4)}</strong></code></div>
+              <div>• Sigmoid Derivative: <code>σ'(zₒ) = ŷ(1 - ŷ) = ${bp.yHat.toFixed(3)} × (1 - ${bp.yHat.toFixed(3)}) = <strong>${bp.dSigmoid.toFixed(4)}</strong></code></div>
+              <div>• Output Delta: <code>δₒ = ∂L/∂zₒ = (ŷ - y)·σ'(zₒ) = (${bp.err.toFixed(3)}) × (${bp.dSigmoid.toFixed(3)}) = </code><span class="calc-highlight" style="background:#FFE2D6; border-color:#D9561E;">δₒ = ${bp.deltaO.toFixed(4)}</span></div>
+            ` : `
+              <div>• <em>Custom coordinate probe active. Target label y is undefined for arbitrary continuous coordinates. Select one of the 4 XOR data points to evaluate error and loss.</em></div>
+            `}
+          </div>
+
+          <!-- Step 6: Backprop ŷ -> H₁ (Output Synapse w_o1 & H₁ Blame) -->
+          <div class="calc-step ${curPhase === 5 ? 'step-active' : ''}" id="calc-step-6" style="border-left: 3.5px solid var(--accent-ochre);">
+            <div class="calc-step-header">
+              <span>Step 6: Backprop ŷ → H₁ (Synapse wₒ₁ & Blame δ₁)</span>
+              ${curPhase === 5 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span>Chain Rule: δₒ → H₁</span>
+            </div>
+            <div>• Synapse Gradient: <code>∂L/∂wₒ₁ = δₒ × H₁ = (${bp.deltaO.toFixed(4)}) × (${bp.h1.toFixed(3)}) = <strong>${bp.grads.wo1.toFixed(4)}</strong></code></div>
+            <div>• Activation Derivative: <code>f'(z₁) [${Activations[STATE.activation].name}] = <strong>${bp.dAct1.toFixed(4)}</strong></code></div>
+            <div>• Blame on H₁: <code>δ₁ = (δₒ·wₒ₁)·f'(z₁) = (${bp.deltaO.toFixed(3)} × ${STATE.wo1.toFixed(2)}) × ${bp.dAct1.toFixed(3)} = </code><span class="calc-highlight" style="background:#FFF0D6; border-color:#C9972B;">δ₁ = ${bp.delta1.toFixed(4)}</span></div>
+          </div>
+
+          <!-- Step 7: Backprop ŷ -> H₂ (Output Synapse w_o2, Bias b_o & H₂ Blame) -->
+          <div class="calc-step ${curPhase === 6 ? 'step-active' : ''}" id="calc-step-7" style="border-left: 3.5px solid var(--line-h2);">
+            <div class="calc-step-header">
+              <span>Step 7: Backprop ŷ → H₂ (Synapse wₒ₂, Bias bₒ & Blame δ₂)</span>
+              ${curPhase === 6 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span>Chain Rule: δₒ → H₂</span>
+            </div>
+            <div>• Synapse Gradient: <code>∂L/∂wₒ₂ = δₒ × H₂ = (${bp.deltaO.toFixed(4)}) × (${bp.h2.toFixed(3)}) = <strong>${bp.grads.wo2.toFixed(4)}</strong></code></div>
+            <div>• Output Bias Gradient: <code>∂L/∂bₒ = δₒ × 1 = <strong>${bp.grads.bo.toFixed(4)}</strong></code></div>
+            <div>• Activation Derivative: <code>f'(z₂) [${Activations[STATE.activation].name}] = <strong>${bp.dAct2.toFixed(4)}</strong></code></div>
+            <div>• Blame on H₂: <code>δ₂ = (δₒ·wₒ₂)·f'(z₂) = (${bp.deltaO.toFixed(3)} × ${STATE.wo2.toFixed(2)}) × ${bp.dAct2.toFixed(3)} = </code><span class="calc-highlight" style="background:#FFE6D8; border-color:#8C4B2D;">δ₂ = ${bp.delta2.toFixed(4)}</span></div>
+          </div>
+
+          <!-- Step 8: Backprop H₁ -> Inputs (w₁₁, w₁₂, b₁) -->
+          <div class="calc-step ${curPhase === 7 ? 'step-active' : ''}" id="calc-step-8" style="border-left: 3.5px solid var(--accent-ochre);">
+            <div class="calc-step-header">
+              <span>Step 8: Backprop H₁ → Inputs (∂L/∂Wₕ₁)</span>
+              ${curPhase === 7 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span>Chain Rule: δ₁ × Inputs</span>
+            </div>
+            <div><code>∂L/∂w₁₁ = δ₁ × x₁ = (${bp.delta1.toFixed(3)}) × ${sample.x1} = <strong>${bp.grads.w11.toFixed(4)}</strong></code></div>
+            <div><code>∂L/∂w₁₂ = δ₁ × x₂ = (${bp.delta1.toFixed(3)}) × ${sample.x2} = <strong>${bp.grads.w12.toFixed(4)}</strong></code></div>
+            <div><code>∂L/∂b₁  = δ₁ × 1  = <strong>${bp.grads.b1.toFixed(4)}</strong></code></div>
+          </div>
+
+          <!-- Step 9: Backprop H₂ -> Inputs (w₂₁, w₂₂, b₂) -->
+          <div class="calc-step ${curPhase === 8 ? 'step-active' : ''}" id="calc-step-9" style="border-left: 3.5px solid var(--line-h2);">
+            <div class="calc-step-header">
+              <span>Step 9: Backprop H₂ → Inputs (∂L/∂Wₕ₂)</span>
+              ${curPhase === 8 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span>Chain Rule: δ₂ × Inputs</span>
+            </div>
+            <div><code>∂L/∂w₂₁ = δ₂ × x₁ = (${bp.delta2.toFixed(3)}) × ${sample.x1} = <strong>${bp.grads.w21.toFixed(4)}</strong></code></div>
+            <div><code>∂L/∂w₂₂ = δ₂ × x₂ = (${bp.delta2.toFixed(3)}) × ${sample.x2} = <strong>${bp.grads.w22.toFixed(4)}</strong></code></div>
+            <div><code>∂L/∂b₂  = δ₂ × 1  = <strong>${bp.grads.b2.toFixed(4)}</strong></code></div>
+          </div>
+
+          <!-- Step 10: Parameter Updates -->
+          <div class="calc-step ${curPhase === 9 ? 'step-active' : ''}" id="calc-step-10" style="border-left: 3.5px solid var(--class-1);">
+            <div class="calc-step-header">
+              <span>Step 10: Gradient Descent Update (w ← w - η·∂L/∂w)</span>
+              ${curPhase === 9 ? '<span class="active-badge-tag">👉 Active Step</span>' : ''}
+              <span style="color:#21401D; font-weight:700;">Learning Rate η = ${STATE.learningRate}</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3px 8px; font-size:0.72rem; margin-top:2px;">
+              ${(() => {
+                const formatRow = (name, val, grad) => {
+                  const step = STATE.learningRate * grad;
+                  const next = Math.max(-10, Math.min(10, val - step));
+                  const gradSign = grad >= 0 ? `+${grad.toFixed(2)}` : grad.toFixed(2);
+                  const deltaSign = (-step) >= 0 ? `+${(-step).toFixed(2)}` : (-step).toFixed(2);
+                  return `<div><code>${name}: ${val.toFixed(2)} - (${STATE.learningRate}×${gradSign}) [Δ=${deltaSign}] → <strong>${next.toFixed(2)}</strong></code></div>`;
+                };
+                return `
+                  ${formatRow('w₁₁', STATE.w11, bp.grads.w11)}
+                  ${formatRow('w₁₂', STATE.w12, bp.grads.w12)}
+                  ${formatRow('w₂₁', STATE.w21, bp.grads.w21)}
+                  ${formatRow('w₂₂', STATE.w22, bp.grads.w22)}
+                  ${formatRow('wₒ₁', STATE.wo1, bp.grads.wo1)}
+                  ${formatRow('wₒ₂', STATE.wo2, bp.grads.wo2)}
+                  ${formatRow('b₁ ', STATE.b1, bp.grads.b1)}
+                  ${formatRow('b₂ ', STATE.b2, bp.grads.b2)}
+                  <div style="grid-column: span 2;">${formatRow('bₒ ', STATE.bo, bp.grads.bo)}</div>
+                `;
+              })()}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      // Intentionally no auto-scroll so the user stays focused on the visual architecture and decision boundaries.
+    }
+
+    /* ==========================================================================
+       6. TRUTH TABLE & GLOBAL ERROR TRACKING
+       ========================================================================== */
+
+    function renderTruthTable() {
+      const tbody = document.getElementById('truth-table-body');
+      tbody.innerHTML = '';
+
+      let totalSquareError = 0;
+      let correctCount = 0;
+
+      XOR_DATA.forEach((pt, idx) => {
+        const fwd = forward(pt.x1, pt.x2);
+        const predClass = fwd.yHat >= 0.5 ? 1 : 0;
+        const err = Math.abs(pt.y - fwd.yHat);
+        totalSquareError += Math.pow(pt.y - fwd.yHat, 2);
+
+        const isCorrect = (predClass === pt.y);
+        if (isCorrect) correctCount++;
+
+        const isCurrentActive = (STATE.customProbe === null && STATE.probeIdx === idx);
+
+        const tr = document.createElement('tr');
+        tr.className = `${isCorrect ? 'correct' : 'wrong'} ${isCurrentActive ? 'active-row' : ''}`;
+        tr.style.cursor = 'pointer';
+
+        tr.innerHTML = `
+          <td><strong>${pt.x1}</strong></td>
+          <td><strong>${pt.x2}</strong></td>
+          <td><strong>${pt.y}</strong></td>
+          <td>${fwd.h1.toFixed(2)}</td>
+          <td>${fwd.h2.toFixed(2)}</td>
+          <td><strong>${fwd.yHat.toFixed(2)}</strong></td>
+          <td>${err.toFixed(2)}</td>
+          <td class="${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? '✓ Pass' : '✗ Fail'}</td>
+        `;
+
+        tr.addEventListener('click', () => {
+          STATE.probeIdx = idx;
+          STATE.customProbe = null;
+          updatePointButtonSelection(idx);
+          updateAll();
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      const mse = totalSquareError / 4;
+      document.getElementById('mse-label').textContent = `Total MSE: ${mse.toFixed(3)}`;
+
+      // Update Header Status Badge
+      const statusBadge = document.getElementById('status-badge');
+      const statusIcon = document.getElementById('status-icon');
+      const statusText = document.getElementById('status-text');
+
+      if (correctCount === 4) {
+        statusBadge.className = 'status-badge solved';
+        statusIcon.textContent = '★';
+        statusText.textContent = `Accuracy: 4/4 (100% Solved!)`;
+      } else {
+        statusBadge.className = 'status-badge unsolved';
+        statusIcon.textContent = '⚠️';
+        statusText.textContent = `Accuracy: ${correctCount}/4 (${(correctCount/4*100).toFixed(0)}%)`;
+      }
+    }
+
+    function updatePointButtonSelection(idx) {
+      document.querySelectorAll('.point-btn').forEach(btn => {
+        if (parseInt(btn.getAttribute('data-idx'), 10) === idx) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       7. STEPPING, ANIMATION & BACKPROPAGATION ENGINE
+       ========================================================================== */
+
+    const paramKeys = ['w11', 'w12', 'b1', 'w21', 'w22', 'b2', 'wo1', 'wo2', 'bo'];
+
+    function syncParamsToUI() {
+      paramKeys.forEach(k => {
+        const slider = document.getElementById(`slider-${k}`);
+        const num = document.getElementById(`num-${k}`);
+        if (slider) slider.value = STATE[k];
+        if (num) num.value = STATE[k];
+      });
+    }
+
+    function flashUpdatedSliders(keys) {
+      keys.forEach(k => {
+        const slider = document.getElementById(`slider-${k}`);
+        if (slider) {
+          const row = slider.closest('.param-row');
+          if (row) {
+            row.classList.remove('param-flash');
+            void row.offsetWidth; // trigger reflow
+            row.classList.add('param-flash');
+          }
+        }
+      });
+    }
+
+    function updatePhaseUI() {
+      const pills = document.querySelectorAll('.phase-pill');
+      pills.forEach(p => {
+        const phaseNum = parseInt(p.getAttribute('data-phase'), 10);
+        p.classList.remove('active', 'active-blame', 'active-update');
+        if (phaseNum === STATE.stepPhase) {
+          if (phaseNum >= 4 && phaseNum <= 8) {
+            p.classList.add('active-blame');
+          } else if (phaseNum === 9) {
+            p.classList.add('active-update');
+          } else {
+            p.classList.add('active');
+          }
+        }
+      });
+
+      const ticker = document.getElementById('phase-ticker-text');
+      const sample = getActiveSample();
+      const bp = computeBackpropGradients(sample);
+
+      const messages = {
+        0: '<strong>Ready:</strong> Click <strong>⚡ Step Phase</strong> to step through forward pass & backprop, or <strong>▶ Animate Cycle</strong> to watch the full learning loop.',
+        1: `<strong>Step 1/9 (Forward In → H₁):</strong> Inputs x₁=${sample.x1.toFixed(1)}, x₂=${sample.x2.toFixed(1)} travel along w₁₁, w₁₂ and bias b₁ into Hidden Neuron H₁ (z₁=${bp.z1.toFixed(2)}, H₁=${bp.h1.toFixed(3)}). H₂ remains idle.`,
+        2: `<strong>Step 2/9 (Forward In → H₂):</strong> Inputs x₁=${sample.x1.toFixed(1)}, x₂=${sample.x2.toFixed(1)} travel along w₂₁, w₂₂ and bias b₂ into Hidden Neuron H₂ (z₂=${bp.z2.toFixed(2)}, H₂=${bp.h2.toFixed(3)}). H₁ remains idle.`,
+        3: `<strong>Step 3/9 (Forward Hidden → ŷ):</strong> Activations H₁=${bp.h1.toFixed(3)} and H₂=${bp.h2.toFixed(3)} combine across wₒ₁, wₒ₂ and bias bₒ at Output Unit ŷ (zₒ=${bp.zo.toFixed(2)}, ŷ=${bp.yHat.toFixed(3)}).`,
+        4: `<strong>Step 4/9 (Loss & Output Blame δₒ):</strong> Ground target y=${sample.y}, prediction ŷ=${bp.yHat.toFixed(3)}. Error e = ŷ - y = ${bp.err.toFixed(3)}. Output blame δₒ = e·ŷ(1-ŷ) = ${bp.deltaO.toFixed(3)}.`,
+        5: `<strong>Step 5/9 (Backprop ŷ → H₁):</strong> Blame signal δₒ=${bp.deltaO.toFixed(3)} flows backward along synapse wₒ₁ into H₁! Gradient ∂L/∂wₒ₁ = δₒ·H₁ = ${bp.grads.wo1.toFixed(2)}. Blame on H₁: δ₁ = (δₒ·wₒ₁)·f'(z₁) = ${bp.delta1.toFixed(3)}.`,
+        6: `<strong>Step 6/9 (Backprop ŷ → H₂):</strong> Blame signal δₒ=${bp.deltaO.toFixed(3)} flows backward along synapse wₒ₂ into H₂ and bias bₒ! Gradient ∂L/∂wₒ₂ = ${bp.grads.wo2.toFixed(2)}, ∂L/∂bₒ = ${bp.grads.bo.toFixed(2)}. Blame on H₂: δ₂ = (δₒ·wₒ₂)·f'(z₂) = ${bp.delta2.toFixed(3)}.`,
+        7: `<strong>Step 7/9 (Backprop H₁ → In):</strong> Blame δ₁=${bp.delta1.toFixed(3)} travels backward from H₁ to input features. Synapse gradients: ∂L/∂w₁₁ = δ₁·x₁ = ${bp.grads.w11.toFixed(2)}, ∂L/∂w₁₂ = δ₁·x₂ = ${bp.grads.w12.toFixed(2)}, ∂L/∂b₁ = ${bp.grads.b1.toFixed(2)}.`,
+        8: `<strong>Step 8/9 (Backprop H₂ → In):</strong> Blame δ₂=${bp.delta2.toFixed(3)} travels backward from H₂ to input features. Synapse gradients: ∂L/∂w₂₁ = δ₂·x₁ = ${bp.grads.w21.toFixed(2)}, ∂L/∂w₂₂ = δ₂·x₂ = ${bp.grads.w22.toFixed(2)}, ∂L/∂b₂ = ${bp.grads.b2.toFixed(2)}.`,
+        9: `<strong>Step 9/9 (Gradient Descent Update ΔW):</strong> All weights update: w ← w - η·(∂L/∂w) with η=${STATE.learningRate}. Watch the sliders flash and the boundary lines shift on the Cartesian plane!`
+      };
+
+      if (ticker) {
+        ticker.innerHTML = messages[STATE.stepPhase] || messages[0];
+      }
+    }
+
+    function getAnimationDuration() {
+      if (STATE.animSpeed === 'fast') return 180;
+      if (STATE.animSpeed === 'slow') return 750;
+      return 420; // normal
+    }
+
+    /**
+     * Advance strictly ONE phase in the training cycle:
+     * Phase 1 (Fwd X->H1) -> Phase 2 (Fwd X->H2) -> Phase 3 (Fwd H->Y) ->
+     * Phase 4 (Loss/DeltaO) -> Phase 5 (BP Out->H1) -> Phase 6 (BP Out->H2) ->
+     * Phase 7 (BP H1->In) -> Phase 8 (BP H2->In) -> Phase 9 (Update)
+     */
+    function stepPhaseOnce(callback) {
+      if (STATE.stepPhase === 0 || STATE.stepPhase === 9) {
+        STATE.stepPhase = 1;
+      } else {
+        STATE.stepPhase++;
+      }
+
+      updatePhaseUI();
+
+      // If entering Phase 9 (Update weights)
+      if (STATE.stepPhase === 9) {
+        applyGradientUpdate();
+      }
+
+      // Run pulse animation for duration
+      const duration = getAnimationDuration();
+      triggerPulseAnimation(duration, () => {
+        if (callback) callback();
+      });
+
+      renderNetworkDiagram();
+      renderHandCalculations();
+      renderTruthTable();
+    }
+
+    /**
+     * Apply gradients using selected learning rate
+     */
+    function applyGradientUpdate() {
+      const lr = STATE.learningRate;
+      let gradsToApply;
+
+      if (STATE.targetMode === 'batch') {
+        const batch = computeBatchGradients();
+        gradsToApply = batch.avgGrads;
+      } else {
+        const sample = getActiveSample();
+        const bp = computeBackpropGradients(sample);
+        gradsToApply = bp.grads;
+      }
+
+      const changedKeys = [];
+      paramKeys.forEach(k => {
+        const g = gradsToApply[k];
+        let nextVal = parseFloat((STATE[k] - lr * g).toFixed(2));
+        nextVal = Math.max(-10, Math.min(10, nextVal));
+        if (Math.abs(nextVal - STATE[k]) > 0.001) changedKeys.push(k);
+        STATE[k] = nextVal;
+      });
+
+      syncParamsToUI();
+      flashUpdatedSliders(changedKeys);
+      renderDecisionGraph();
+      renderTruthTable();
+    }
+
+    /**
+     * Step through an entire cycle (Phases 1 to 9) smoothly animated
+     */
+    function stepFullCycle(onCycleComplete) {
+      let currentPhase = 1;
+
+      function next() {
+        STATE.stepPhase = currentPhase;
+        updatePhaseUI();
+
+        if (currentPhase === 9) {
+          applyGradientUpdate();
+        }
+
+        const dur = getAnimationDuration();
+        triggerPulseAnimation(dur, () => {
+          if (currentPhase < 9) {
+            currentPhase++;
+            next();
+          } else {
+            // Cycle finished
+            if (STATE.targetMode === 'point' && STATE.isPlaying) {
+              STATE.probeIdx = (STATE.probeIdx + 1) % 4;
+              updatePointButtonSelection(STATE.probeIdx);
+            }
+            if (onCycleComplete) onCycleComplete();
+          }
+        });
+
+        renderNetworkDiagram();
+        renderHandCalculations();
+      }
+
+      next();
+    }
+
+    /**
+     * Auto Continuous Training loop
+     */
+    let trainTimer = null;
+
+    function toggleContinuousTrain() {
+      const btn = document.getElementById('btn-train-auto');
+      if (STATE.isPlaying) {
+        STATE.isPlaying = false;
+        if (trainTimer) clearTimeout(trainTimer);
+        trainTimer = null;
+        if (btn) {
+          btn.innerHTML = '▶ Auto Train';
+          btn.classList.remove('primary');
+        }
+      } else {
+        STATE.isPlaying = true;
+        if (btn) {
+          btn.innerHTML = '⏸ Pause';
+          btn.classList.add('primary');
+        }
+
+        function loop() {
+          if (!STATE.isPlaying) return;
+          stepFullCycle(() => {
+            if (!STATE.isPlaying) return;
+            trainTimer = setTimeout(loop, 250);
+          });
+        }
+
+        loop();
+      }
+    }
+
+    /* ==========================================================================
+       8. CONTROL BINDINGS & EVENT LISTENERS
+       ========================================================================== */
+
+    function bindControls() {
+      paramKeys.forEach(k => {
+        const slider = document.getElementById(`slider-${k}`);
+        const num = document.getElementById(`num-${k}`);
+
+        if (slider && num) {
+          slider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            STATE[k] = val;
+            num.value = val.toFixed(1);
+            STATE.stepPhase = 0;
+            updatePhaseUI();
+            updateAll();
+          });
+
+          num.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            if (!isNaN(val)) {
+              STATE[k] = val;
+              slider.value = val;
+              STATE.stepPhase = 0;
+              updatePhaseUI();
+              updateAll();
+            }
+          });
+        }
+      });
+
+      // Nudge Buttons (Fine Step +/- 0.2)
+      document.querySelectorAll('.nudge-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-param');
+          const delta = parseFloat(btn.getAttribute('data-delta'));
+          let val = parseFloat((STATE[p] + delta).toFixed(2));
+          val = Math.max(-10, Math.min(10, val));
+          STATE[p] = val;
+          STATE.stepPhase = 0;
+          updatePhaseUI();
+          syncParamsToUI();
+          updateAll();
+        });
+      });
+
+      // Point Selection Buttons
+      document.querySelectorAll('.point-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          STATE.probeIdx = idx;
+          STATE.customProbe = null;
+          STATE.stepPhase = 0;
+          updatePointButtonSelection(idx);
+          updatePhaseUI();
+          updateAll();
+        });
+      });
+
+      // Layer / View Mode Selector (Combined, H1, H2, Corridor)
+      document.querySelectorAll('.view-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          STATE.viewMode = btn.getAttribute('data-view');
+          renderDecisionGraph();
+        });
+      });
+
+      // Corridor Guide Toggle
+      const btnCorridorGuide = document.getElementById('btn-toggle-corridor-guide');
+      if (btnCorridorGuide) {
+        btnCorridorGuide.addEventListener('click', () => {
+          STATE.showCorridorGuide = !STATE.showCorridorGuide;
+          btnCorridorGuide.textContent = STATE.showCorridorGuide ? 'Target Guide: ON' : 'Target Guide: OFF';
+          renderDecisionGraph();
+        });
+      }
+
+      // Shading / Heatmap Toggle
+      const btnToggleHeatmap = document.getElementById('btn-toggle-heatmap');
+      if (btnToggleHeatmap) {
+        btnToggleHeatmap.addEventListener('click', () => {
+          STATE.showHeatmap = !STATE.showHeatmap;
+          btnToggleHeatmap.textContent = STATE.showHeatmap ? 'Shading: ON' : 'Shading: OFF';
+          renderDecisionGraph();
+        });
+      }
+
+      // Stepping Controls
+      const btnStepPhase = document.getElementById('btn-step-phase');
+      if (btnStepPhase) {
+        btnStepPhase.addEventListener('click', () => {
+          if (STATE.isPlaying) toggleContinuousTrain();
+          stepPhaseOnce();
+        });
+      }
+
+      const btnStepCycle = document.getElementById('btn-step-cycle');
+      if (btnStepCycle) {
+        btnStepCycle.addEventListener('click', () => {
+          if (STATE.isPlaying) toggleContinuousTrain();
+          stepFullCycle();
+        });
+      }
+
+      const btnTrainAuto = document.getElementById('btn-train-auto');
+      if (btnTrainAuto) {
+        btnTrainAuto.addEventListener('click', () => {
+          toggleContinuousTrain();
+        });
+      }
+
+      // Learning Rate Input
+      const lrInput = document.getElementById('lr-input');
+      if (lrInput) {
+        lrInput.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (!isNaN(val) && val > 0) {
+            STATE.learningRate = val;
+            renderHandCalculations();
+          }
+        });
+      }
+
+      // Speed Selector
+      const speedSelect = document.getElementById('speed-select');
+      if (speedSelect) {
+        speedSelect.addEventListener('change', (e) => {
+          STATE.animSpeed = e.target.value;
+        });
+      }
+
+      // Target Mode Selector (Point SGD vs Batch)
+      const targetModeSelect = document.getElementById('target-mode-select');
+      if (targetModeSelect) {
+        targetModeSelect.addEventListener('change', (e) => {
+          STATE.targetMode = e.target.value;
+          updatePhaseUI();
+          renderHandCalculations();
+        });
+      }
+
+      // Activation selector
+      const actSelect = document.getElementById('act-select');
+      if (actSelect) {
+        actSelect.addEventListener('change', (e) => {
+          STATE.activation = e.target.value;
+          updateAll();
+        });
+      }
+
+      // Phase Pill Clicks
+      document.querySelectorAll('.phase-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const phase = parseInt(pill.getAttribute('data-phase'), 10);
+          STATE.stepPhase = phase;
+          if (phase === 9) applyGradientUpdate();
+          updatePhaseUI();
+          triggerPulseAnimation(getAnimationDuration());
+          renderNetworkDiagram();
+          renderHandCalculations();
+        });
+      });
+
+      // Walkthrough Tabs
+      document.querySelectorAll('.calc-tab-btn').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          document.querySelectorAll('.calc-tab-btn').forEach(b => b.classList.remove('active'));
+          tabBtn.classList.add('active');
+          STATE.calcTab = tabBtn.getAttribute('data-tab');
+          renderHandCalculations();
+        });
+      });
+
+      // Reset to Default (Initial Unsolved State)
+      const btnResetDef = document.getElementById('btn-reset-default');
+      if (btnResetDef) {
+        btnResetDef.addEventListener('click', () => {
+          if (STATE.isPlaying) toggleContinuousTrain();
+          Object.assign(STATE, DEFAULT_STATE);
+          if (actSelect) actSelect.value = STATE.activation;
+          if (lrInput) lrInput.value = STATE.learningRate;
+          if (speedSelect) speedSelect.value = STATE.animSpeed;
+          if (targetModeSelect) targetModeSelect.value = STATE.targetMode;
+          syncParamsToUI();
+          updatePhaseUI();
+          updateAll();
+        });
+      }
+
+      // Zero All
+      const btnZeros = document.getElementById('btn-zeros');
+      if (btnZeros) {
+        btnZeros.addEventListener('click', () => {
+          if (STATE.isPlaying) toggleContinuousTrain();
+          paramKeys.forEach(k => STATE[k] = 0.0);
+          STATE.stepPhase = 0;
+          syncParamsToUI();
+          updatePhaseUI();
+          updateAll();
+        });
+      }
+
+      // Randomize
+      const btnRandom = document.getElementById('btn-random');
+      if (btnRandom) {
+        btnRandom.addEventListener('click', () => {
+          if (STATE.isPlaying) toggleContinuousTrain();
+          paramKeys.forEach(k => {
+            STATE[k] = parseFloat(((Math.random() * 4) - 2).toFixed(1));
+          });
+          STATE.stepPhase = 0;
+          syncParamsToUI();
+          updatePhaseUI();
+          updateAll();
+        });
+      }
+    }
+
+    /* ==========================================================================
+       9. MASTER UPDATE DISPATCHER
+       ========================================================================== */
+
+    function updateAll() {
+      renderDecisionGraph();
+      renderNetworkDiagram();
+      renderHandCalculations();
+      renderTruthTable();
+    }
+
+    // Initialize on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      bindControls();
+      syncParamsToUI();
+      updatePhaseUI();
+      updateAll();
+    });
+
+  </script>
+</body>
+</html>

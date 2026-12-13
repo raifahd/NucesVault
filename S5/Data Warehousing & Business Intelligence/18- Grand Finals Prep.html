@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>DW &amp; BI — Grand Finals Prep</title>
+    <meta name="description" content="Cumulative revision, formula sheet, worked questions and a timed 50-mark mock" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../notes.css" />
+    <style>
+      .topic-card a { color: var(--ac); text-underline-offset: 0.18em; }
+      .table-scroll { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <button id="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+     - Add one .nav-section per module/lecture file
+     - Use <a class="nav-module-link" href="other-file.html"> to link between files
+     - Use <a onclick="showTopic('topic-N')"> for topics within this file
+     ═══════════════════════════════════════════════════════ -->
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-header-text">
+          <div class="sidebar-course-label">Course Notes</div>
+          <div class="sidebar-title">Data Warehousing &amp; Business Intelligence</div>
+        </div>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search topics…"
+          onkeyup="filterContent()"
+        />
+      </div>
+      <ul class="nav-list" id="nav-list">
+        <li><a class="nav-module-link" href="../index.html">All course notes</a></li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./1- Introduction to DW.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">01</span>Introduction to Data Warehousing</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-1"><span class="nav-num">01</span>What is a Data Warehouse?</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-2"><span class="nav-num">02</span>Source Data Types</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-3"><span class="nav-num">03</span>Target System Qualities</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-4"><span class="nav-num">04</span>Data Staging &amp; ETL</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-5"><span class="nav-num">05</span>DW Building Blocks &amp; Components</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-6"><span class="nav-num">06</span>Data Warehouse vs Data Marts</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-7"><span class="nav-num">07</span>Business Intelligence (BI)</a></li>
+            <li><a class="nav-cross-link" href="./1- Introduction to DW.html#topic-8"><span class="nav-num">08</span>Why is DW Hard? &amp; Scalability</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./2- Quiz Prep - Intro to DW.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">02</span>Chapter Notes &amp; Quiz Prep</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./2- Quiz Prep - Intro to DW.html#topic-1"><span class="nav-num">01</span>Chapter 1: The Compelling Need for Data Warehousing</a></li>
+            <li><a class="nav-cross-link" href="./2- Quiz Prep - Intro to DW.html#topic-2"><span class="nav-num">02</span>Chapter 2: Data Warehouse Building Blocks</a></li>
+            <li><a class="nav-cross-link" href="./2- Quiz Prep - Intro to DW.html#topic-3"><span class="nav-num">03</span>Chapter 1 &amp; 2 Review Questions</a></li>
+            <li><a class="nav-cross-link" href="./2- Quiz Prep - Intro to DW.html#topic-4"><span class="nav-num">04</span>Practice MCQs &amp; Matching Exercises</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./3- High Performance DSS Database Design.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">03</span>High Performance DSS Database Design</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./3- High Performance DSS Database Design.html#topic-1"><span class="nav-num">01</span>Review of Normalization (Database 101)</a></li>
+            <li><a class="nav-cross-link" href="./3- High Performance DSS Database Design.html#topic-2"><span class="nav-num">02</span>Pre-join Denormalization</a></li>
+            <li><a class="nav-cross-link" href="./3- High Performance DSS Database Design.html#topic-3"><span class="nav-num">03</span>Column Replication or Movement</a></li>
+            <li><a class="nav-cross-link" href="./3- High Performance DSS Database Design.html#topic-4"><span class="nav-num">04</span>Pre-aggregation</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./4- Quiz Prep - DSS Database Design.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">04</span>Quiz Prep: DSS Database Design</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./4- Quiz Prep - DSS Database Design.html#topic-1"><span class="nav-num">01</span>Database Design &amp; Normalization</a></li>
+            <li><a class="nav-cross-link" href="./4- Quiz Prep - DSS Database Design.html#topic-2"><span class="nav-num">02</span>Denormalization Techniques</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./5- OLAP Implementation Techniques.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">05</span>OLAP Implementation Techniques</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./5- OLAP Implementation Techniques.html#topic-1"><span class="nav-num">01</span>OLAP Framework &amp; Decision Support</a></li>
+            <li><a class="nav-cross-link" href="./5- OLAP Implementation Techniques.html#topic-2"><span class="nav-num">02</span>Multidimensional Analysis &amp; Cubes</a></li>
+            <li><a class="nav-cross-link" href="./5- OLAP Implementation Techniques.html#topic-3"><span class="nav-num">03</span>OLAP Operations</a></li>
+            <li><a class="nav-cross-link" href="./5- OLAP Implementation Techniques.html#topic-4"><span class="nav-num">04</span>MOLAP vs ROLAP vs HOLAP vs DOLAP</a></li>
+            <li><a class="nav-cross-link" href="./5- OLAP Implementation Techniques.html#topic-5"><span class="nav-num">05</span>Star Schema Design &amp; Aggregate Fact Tables</a></li>
+            <li><a class="nav-cross-link" href="./5- OLAP Implementation Techniques.html#topic-6"><span class="nav-num">06</span>Topic Summary &amp; Additional Practice</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./6- Dimensional Modeling.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">06</span>Dimensional Modeling</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-1"><span class="nav-num">01</span>Principles of Dimensional Modeling</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-2"><span class="nav-num">02</span>Fact Tables — Deep Dive</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-3"><span class="nav-num">03</span>Dimension Tables — Deep Dive</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-4"><span class="nav-num">04</span>Natural vs. Surrogate Keys</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-5"><span class="nav-num">05</span>Slowly Changing Dimensions (SCD)</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-6"><span class="nav-num">06</span>Snowflake Schema vs. Star Schema</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-7"><span class="nav-num">07</span>Physical Design for ROLAP Deployment</a></li>
+            <li><a class="nav-cross-link" href="./6- Dimensional Modeling.html#topic-8"><span class="nav-num">08</span>Topic Summary &amp; Practice Questions</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./7- Solved Sample Midterm.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">07</span>Solved Sample Mid-Term Paper</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./7- Solved Sample Midterm.html#topic-1"><span class="nav-num">01</span>Sample Paper &amp; Instructions</a></li>
+            <li><a class="nav-cross-link" href="./7- Solved Sample Midterm.html#topic-2"><span class="nav-num">02</span>Q1 — Short Answer (15 marks)</a></li>
+            <li><a class="nav-cross-link" href="./7- Solved Sample Midterm.html#topic-3"><span class="nav-num">03</span>Q2 — Star Schema Design (10 marks)</a></li>
+            <li><a class="nav-cross-link" href="./7- Solved Sample Midterm.html#topic-4"><span class="nav-num">04</span>Q3 — Cardinality &amp; Aggregation (8 marks)</a></li>
+            <li><a class="nav-cross-link" href="./7- Solved Sample Midterm.html#topic-5"><span class="nav-num">05</span>Q4 — Pre-Join Denormalization (7 marks)</a></li>
+            <li><a class="nav-cross-link" href="./7- Solved Sample Midterm.html#topic-6"><span class="nav-num">06</span>Past Paper Analysis &amp; Watchlist</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./8- Dimensional Modeling Concepts.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">08</span>Dimensional Modeling Concepts</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-1"><span class="nav-num">01</span>Dimensional Modeling Basics</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-2"><span class="nav-num">02</span>Star Schema vs. Snowflake Schema vs. Hybrid</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-3"><span class="nav-num">03</span>Factless Fact Table</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-4"><span class="nav-num">04</span>Multi-Fact Star Schema (Families of Stars)</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-5"><span class="nav-num">05</span>Shared &amp; Conforming Dimensions</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-6"><span class="nav-num">06</span>Multi Star Schema &amp; Degenerate Dimensions</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-7"><span class="nav-num">07</span>Junk Dimension</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-8"><span class="nav-num">08</span>Multi-Flavor Dimensions</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-9"><span class="nav-num">09</span>Natural vs. Surrogate Key Designs</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-10"><span class="nav-num">10</span>Slowly Changing Dimensions (SCD 1, 2, 3)</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-11"><span class="nav-num">11</span>Rapidly Changing (Large) Dimensions</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-12"><span class="nav-num">12</span>Additivity of Measures: Fully, Semi, Non-Additive</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-13"><span class="nav-num">13</span>Aggregate Fact Tables &amp; N-Way Aggregates</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-14"><span class="nav-num">14</span>Snapshot &amp; Transaction Fact Tables</a></li>
+            <li><a class="nav-cross-link" href="./8- Dimensional Modeling Concepts.html#topic-15"><span class="nav-num">15</span>Core and Custom Fact Tables</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./9- Lab Midterm Prep.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">09</span>Lab Midterm Prep — All 6 Labs</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-1"><span class="nav-num">01</span>OLTP vs DSS vs DW</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-2"><span class="nav-num">02</span>PostgreSQL Basics</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-3"><span class="nav-num">03</span>Analytical SQL</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-4"><span class="nav-num">04</span>Power BI</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-5"><span class="nav-num">05</span>Normalization &amp; Denormalization</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-6"><span class="nav-num">06</span>Dimensional Modeling</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-7"><span class="nav-num">07</span>OLAP: ROLLUP, CUBE &amp; Implementation Types</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-8"><span class="nav-num">08</span>DW Implementation &amp; ETL</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-9"><span class="nav-num">09</span>All Labs Concise Master Summary &amp; Cheatsheet</a></li>
+            <li><a class="nav-cross-link" href="./9- Lab Midterm Prep.html#topic-10"><span class="nav-num">10</span>Difficult &amp; Tricky Exam Questions (Worked Solutions)</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./10- Query Processing, Join Techniques &amp; ETL.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">10</span>Query Processing, Join Techniques &amp; ETL</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./10- Query Processing, Join Techniques &amp; ETL.html#topic-1"><span class="nav-num">01</span>Query Execution Engine Architecture</a></li>
+            <li><a class="nav-cross-link" href="./10- Query Processing, Join Techniques &amp; ETL.html#topic-2"><span class="nav-num">02</span>Join Techniques: DSS vs. OLTP &amp; Scalability</a></li>
+            <li><a class="nav-cross-link" href="./10- Query Processing, Join Techniques &amp; ETL.html#topic-3"><span class="nav-num">03</span>Sort-Merge vs. Hash Joins &amp; Graefe Duality</a></li>
+            <li><a class="nav-cross-link" href="./10- Query Processing, Join Techniques &amp; ETL.html#topic-4"><span class="nav-num">04</span>Query Optimization &amp; Cost Estimation</a></li>
+            <li><a class="nav-cross-link" href="./10- Query Processing, Join Techniques &amp; ETL.html#topic-5"><span class="nav-num">05</span>Data Extraction, Transformation &amp; Loading (ETL)</a></li>
+            <li><a class="nav-cross-link" href="./10- Query Processing, Join Techniques &amp; ETL.html#topic-6"><span class="nav-num">06</span>Master Comparison Matrix &amp; Practice Quiz</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">11</span>Lab Midterm: Sequential Query Guide &amp; Master Cheatsheet</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-1"><span class="nav-num">01</span>Master Exam Execution Roadmap</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-2"><span class="nav-num">02</span>Lab 6: Schemas, Staging &amp; Data Audit</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-3"><span class="nav-num">03</span>Lab 6: Dimensions &amp; DimDate Generation</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-4"><span class="nav-num">04</span>Lab 6: Fact Load &amp; Full Reconciliation</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-5"><span class="nav-num">05</span>Lab 4: Star Schema &amp; ROLAP Queries</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-6"><span class="nav-num">06</span>Lab 4: ROLLUP, CUBE &amp; Subtotal Labeling</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-7"><span class="nav-num">07</span>Lab 4: MOLAP Simulation &amp; Architectures</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-8"><span class="nav-num">08</span>Exam Question Types &amp; Viva Traps</a></li>
+            <li><a class="nav-cross-link" href="./11- Lab Midterm Sequential Codes &amp; Exam Guide.html#topic-9"><span class="nav-num">09</span>Master Syntax &amp; Functions Cheatsheet</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./12- Indexing Techniques &amp; Physical Design.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">12</span>Indexing Techniques &amp; Physical Design</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-1"><span class="nav-num">01</span>Indexing Fundamentals: B-Tree vs. Hash Indexing</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-2"><span class="nav-num">02</span>Primary &amp; Secondary Indexing: Teradata MPP</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-3"><span class="nav-num">03</span>Selectivity Math &amp; Break-Even Analysis</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-4"><span class="nav-num">04</span>Advanced Indexing: Bitmaps, Composite &amp; Covered</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-5"><span class="nav-num">05</span>Physical Storage &amp; Ponniah Chapter 18</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-6"><span class="nav-num">06</span>Quiz Review &amp; Solved MCQs</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-7"><span class="nav-num">07</span>Chapter 18 · Physical model and storage</a></li>
+            <li><a class="nav-cross-link" href="./12- Indexing Techniques &amp; Physical Design.html#topic-8"><span class="nav-num">08</span>Chapter 18 · Performance and review</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./13- Midterm 2 Grand Exam Prep Summary.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">13</span>Midterm 2 Grand Exam Prep Summary</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./13- Midterm 2 Grand Exam Prep Summary.html#topic-1"><span class="nav-num">01</span>Exam Blueprint &amp; Mathematical Nomenclature</a></li>
+            <li><a class="nav-cross-link" href="./13- Midterm 2 Grand Exam Prep Summary.html#topic-2"><span class="nav-num">02</span>ETL Architecture &amp; Engineering</a></li>
+            <li><a class="nav-cross-link" href="./13- Midterm 2 Grand Exam Prep Summary.html#topic-3"><span class="nav-num">03</span>Join Techniques &amp; Cost Modeling</a></li>
+            <li><a class="nav-cross-link" href="./13- Midterm 2 Grand Exam Prep Summary.html#topic-4"><span class="nav-num">04</span>Indexing Techniques &amp; Access Paths Masterclass</a></li>
+            <li><a class="nav-cross-link" href="./13- Midterm 2 Grand Exam Prep Summary.html#topic-5"><span class="nav-num">05</span>Grand Summary &amp; Exam Game Plan</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">14</span>Midterm 2 Solved Past Papers &amp; Practice Problems</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html#topic-1"><span class="nav-num">01</span>Fall 2024 Sessional-II Exam (Nov 4, 2024)</a></li>
+            <li><a class="nav-cross-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html#topic-2"><span class="nav-num">02</span>Fall 2023 Midterm-2 (+ Official FAST Solution)</a></li>
+            <li><a class="nav-cross-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html#topic-3"><span class="nav-num">03</span>Fall 2018 Midterm-2 Exam</a></li>
+            <li><a class="nav-cross-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html#topic-4"><span class="nav-num">04</span>Fall 2017 Midterm-2 Exam</a></li>
+            <li><a class="nav-cross-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html#topic-5"><span class="nav-num">05</span>Fall 2016 Midterm-2 Exam</a></li>
+            <li><a class="nav-cross-link" href="./14- Midterm 2 Solved Past Papers &amp; Practice Problems.html#topic-6"><span class="nav-num">06</span>Practice Problems 1, 2 &amp; 3 Master Solutions</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./15- Knowledge Discovery &amp; Data Mining.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">15</span>Knowledge Discovery &amp; Data Mining</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./15- Knowledge Discovery &amp; Data Mining.html#topic-1"><span class="nav-num">01</span>KDD, mining architectures and applications</a></li>
+            <li><a class="nav-cross-link" href="./15- Knowledge Discovery &amp; Data Mining.html#topic-2"><span class="nav-num">02</span>CRISP-DM and technique selection</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./16- Association Rule Mining.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">16</span>Association Rule Mining</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./16- Association Rule Mining.html#topic-1"><span class="nav-num">01</span>Frequent patterns and rule measures</a></li>
+            <li><a class="nav-cross-link" href="./16- Association Rule Mining.html#topic-2"><span class="nav-num">02</span>Apriori candidate generation</a></li>
+            <li><a class="nav-cross-link" href="./16- Association Rule Mining.html#topic-3"><span class="nav-num">03</span>Rule generation and confidence pruning</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">
+          <div class="nav-section-title" onclick="toggleSection(this)">
+            <a class="nav-module-link" href="./17- Big Data &amp; NoSQL Storage Systems.html" style="margin: 0; padding: 0; flex-grow: 1; text-decoration: none;" onclick="event.stopPropagation();"><span class="nav-mod-num">17</span>Big Data &amp; NoSQL Storage Systems</a>
+            <span class="chevron" style="transform: rotate(-90deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: none;">
+            <li><a class="nav-cross-link" href="./17- Big Data &amp; NoSQL Storage Systems.html#topic-1"><span class="nav-num">01</span>Big Data sources, four Vs and workflow</a></li>
+            <li><a class="nav-cross-link" href="./17- Big Data &amp; NoSQL Storage Systems.html#topic-2"><span class="nav-num">02</span>NoSQL, distribution and CAP</a></li>
+            <li><a class="nav-cross-link" href="./17- Big Data &amp; NoSQL Storage Systems.html#topic-3"><span class="nav-num">03</span>MongoDB and key-value stores</a></li>
+            <li><a class="nav-cross-link" href="./17- Big Data &amp; NoSQL Storage Systems.html#topic-4"><span class="nav-num">04</span>Wide columns and graph databases</a></li>
+          </ul>
+        </li>
+        <li class="nav-section active-module">
+          <div class="nav-section-title active-title" onclick="toggleSection(this)">
+            <span><span class="nav-mod-num">18</span>Grand Finals Prep</span>
+            <span class="chevron" style="transform: rotate(0deg);">▼</span>
+          </div>
+          <ul class="nav-sublist" style="display: block;">
+            <li><a href="#topic-1" onclick="showTopic('topic-1'); return false;"><span class="nav-num">01</span>Warehouse foundations and DSS design</a></li>
+            <li><a href="#topic-2" onclick="showTopic('topic-2'); return false;"><span class="nav-num">02</span>Dimensional modeling and OLAP</a></li>
+            <li><a href="#topic-3" onclick="showTopic('topic-3'); return false;"><span class="nav-num">03</span>ETL, analytical SQL and Power BI</a></li>
+            <li><a href="#topic-4" onclick="showTopic('topic-4'); return false;"><span class="nav-num">04</span>Query processing and join costs</a></li>
+            <li><a href="#topic-5" onclick="showTopic('topic-5'); return false;"><span class="nav-num">05</span>Index access paths and physical design</a></li>
+            <li><a href="#topic-6" onclick="showTopic('topic-6'); return false;"><span class="nav-num">06</span>Data mining, Apriori and Big Data</a></li>
+            <li><a href="#topic-7" onclick="showTopic('topic-7'); return false;"><span class="nav-num">07</span>Timed final mock and last-pass checklist</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <div id="main-content">
+      <div class="module-container">
+        <div class="module-header">
+          <div class="module-eyebrow">Data Warehousing &amp; Business Intelligence</div>
+          <h1 class="module-title">Grand Finals Prep</h1>
+        </div>
+
+        <div class="topic-card" id="topic-1">
+          <h2><span class="topic-num">1</span>Warehouse foundations and DSS design</h2>
+          <p class="topic-subtitle">Source material · <a href="1-%20Introduction%20to%20DW.html">DW foundations</a> · <a href="2-%20Quiz%20Prep%20-%20Intro%20to%20DW.html">Chapters 1–2</a> · <a href="3-%20High%20Performance%20DSS%20Database%20Design.html">DSS design</a> · <a href="4-%20Quiz%20Prep%20-%20DSS%20Database%20Design.html">DSS quiz</a> · <a href="7-%20Solved%20Sample%20Midterm.html">Solved Midterm 1</a></p>
+          <p>Start with foundations and a star schema sketch, then work OLAP, ETL and I/O problems. Trace Apriori, compare distributed stores and finish with the timed mock. Use the linked detailed notes to revisit missed topics.</p>
+          <div class="definition"><div class="callout-label">Data warehouse</div>Subject-oriented, integrated, time-variant and nonvolatile analytical data. Strategic information should be integrated, accurate and consistent, credible, accessible and timely.</div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Concept</th><th scope="col">Recall in one line</th></tr></thead><tbody>
+          <tr><td>OLTP / DSS / DW / BI</td><td>OLTP records transactions. DSS supports decisions. The DW supplies reconciled history. BI delivers reports, OLAP, dashboards and analysis</td></tr>
+          <tr><td>Architecture</td><td>Production, internal, archived and external sources → staging → DW detail and summaries → marts/access. Metadata describes structure, lineage, rules and load status</td></tr>
+          <tr><td>Enterprise DW and marts</td><td>Inmon builds integrated enterprise data first. Kimball builds process-level stars connected by conformed dimensions. Dependent marts draw from integrated warehouse data</td></tr>
+          <tr><td>Normalization</td><td>1NF atomic values, 2NF no partial dependency on a candidate key, 3NF removes transitive non-key dependencies in the usual exam examples. Prevent insert, update and delete anomalies</td></tr>
+          <tr><td>Physical denormalization</td><td>Pre-join for repeated joins, replicate or move frequently needed columns, pre-aggregate repeated totals, co-locate for I/O locality. Maintain duplicated data through controlled refresh</td></tr>
+          <tr><td>Scalability</td><td>Plan for volume, model complexity, concurrency and query complexity. Amdahl speedup = 1/(s + (1−s)/p) for serial fraction s and p processors. The upper bound is 1/s</td></tr>
+          </tbody></table></div>
+          <div class="example"><div class="callout-label">Pick a DSS design</div><ol><li>Normalize sales entry to preserve one source of truth for product attributes.</li><li>For frequent month-by-category reporting, retain atomic sales and build that exact aggregate in the analytical system.</li><li>Refresh affected months after late sales and reconcile aggregate totals to detail.</li></ol></div>
+          <div class="note-box"><div class="callout-label">Answer structure</div>For comparisons, give workload, design choice, performance gain and maintenance cost.</div>
+          <div class="warning-box"><div class="callout-label">Summary grain</div>Choose a summary whose dimensions and filters match the query. Retain detail for questions below summary grain.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>2 marks · At a 20% serial fraction, what is the speedup ceiling?</summary><p>1/0.2 = 5×. On four processors the model gives 1/(0.2 + 0.8/4) = 2.5×.</p></details>
+          <details><summary>3 marks · Why does centralizing historical sources help strategic reporting?</summary><p>ETL standardizes keys, formats and business definitions, keeps history and documents lineage. Comparisons across systems and periods use consistent definitions.</p></details>
+          <details><summary>4 marks · A query repeatedly joins order lines to a large header table for order date. Pick a design.</summary><p>Move or replicate the date key to the line fact if logically valid at that grain. This saves the repeated header join. Set the key from the header during ETL and handle late corrections.</p></details>
+          </div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Name the four warehouse properties and follow the data flow.</li><li>Normalize for integrity and denormalize by measured query pattern.</li><li>Explain gains and refresh cost together.</li></ul></div>
+        </div>
+
+        <div class="topic-card" id="topic-2">
+          <h2><span class="topic-num">2</span>Dimensional modeling and OLAP</h2>
+          <p class="topic-subtitle">Source material · <a href="5-%20OLAP%20Implementation%20Techniques.html">OLAP</a> · <a href="6-%20Dimensional%20Modeling.html">Dimensional modeling</a> · <a href="7-%20Solved%20Sample%20Midterm.html">Worked star and cardinality</a> · <a href="8-%20Dimensional%20Modeling%20Concepts.html">Dimensional patterns</a></p>
+          <div class="definition"><div class="callout-label">Grain first</div>Select process → declare what one fact row means → identify dimensions → choose facts consistent with that grain. A star uses flattened dimensions, a snowflake normalizes hierarchies, and a hybrid mixes both.</div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Pattern</th><th scope="col">Exam recall</th></tr></thead><tbody>
+          <tr><td>Facts and keys</td><td>Surrogates decouple source keys and identify versions. Natural keys help lookup and deduplication. Dimensions provide descriptors and hierarchies, facts hold measures and FKs. Include event identifiers when needed for uniqueness</td></tr>
+          <tr><td>Fact shapes</td><td>Transaction = event. Periodic snapshot = entity and period. Accumulating snapshot = process instance with milestone dates. Factless = event or possible coverage. Find non-events with coverage minus events</td></tr>
+          <tr><td>Shared / conformed / specialized</td><td>Share compatible keys, domains and definitions for drill-across. Aggregate each fact separately before joining totals. Degenerate = ID in fact. Junk = low-cardinality flag combinations. Multi-flavor = common dimension plus subtype detail. Core/custom facts = comparable shared metrics plus subtype facts</td></tr>
+          <tr><td>SCD and rapidly changing attributes</td><td>Type 1 overwrite, Type 2 new surrogate with effective interval, Type 3 previous/current columns. Mini-dimension groups volatile attributes and can be keyed from the fact</td></tr>
+          <tr><td>Additivity and summaries</td><td>Sales sums across dimensions. Balance sums across accounts at the same time. Ratios use SUM(numerator)/SUM(denominator). Atomic detail can be sparse and rollups can become denser while shrinking possible cells. N-way summaries precompute selected combinations</td></tr>
+          <tr><td>Cube and operations</td><td>Roll up, drill down, slice one value, dice a subcube, pivot axes. Possible dense cells = product of dimension cardinalities, observed cells depend on data</td></tr>
+          <tr><td>OLAP storage</td><td>ROLAP uses relational facts, MOLAP stores multidimensional aggregates, HOLAP combines summaries and relational detail, DOLAP works with local extracts. STARjoin/STARindex use dimensional filters and physical access paths to restrict fact reads</td></tr>
+          </tbody></table></div>
+          <div class="example"><div class="callout-label">Design POS analytics</div><ol><li>Grain is one receipt line. Use Date, Store, Product and Customer dimensions, receipt ID as degenerate, quantity and extended sales as measures.</li><li>Compute month × category by grouping after joining the dimensions. Materialize it when frequently requested.</li><li>For sales vs. targets stored at different grains, aggregate each separately to common month × category before joining.</li></ol></div>
+          <div class="note-box"><div class="callout-label">Cube SQL memory aid</div>ROLLUP yields n + 1 prefix grouping sets. CUBE yields 2ⁿ grouping sets. GROUPING distinguishes subtotal placeholders from real NULLs.</div>
+          <div class="warning-box"><div class="callout-label">Check grain and density</div>Count possible cells separately from actual populated cells. Direct fact-to-fact joins can multiply rows before grouping.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>3 marks · A customer changes region and prior sales must keep their original region.</summary><p>Use Type 2. Close the old row, add a new surrogate with the new region, and resolve facts using the customer key and event timestamp.</p></details>
+          <details><summary>3 marks · Calculate margin percentage across multiple products.</summary><p>SUM(profit)/NULLIF(SUM(revenue),0). Averaging product percentages weights each product equally regardless of revenue.</p></details>
+          <details><summary>4 marks · Find students expected at a class who never attended.</summary><p>Design a roster factless coverage table and an attendance event table at student × session grain. Left join on the full grain and keep unmatched coverage rows, or use EXCEPT.</p></details>
+          </div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Write grain before measures or keys.</li><li>State valid aggregation dimensions for each measure.</li><li>Keep shared dimensions consistent across facts.</li></ul></div>
+        </div>
+
+        <div class="topic-card" id="topic-3">
+          <h2><span class="topic-num">3</span>ETL, analytical SQL and Power BI</h2>
+          <p class="topic-subtitle">Source material · <a href="9-%20Lab%20Midterm%20Prep.html">Lab prep</a> · <a href="10-%20Query%20Processing%2C%20Join%20Techniques%20%26%20ETL.html#topic-5">ETL engineering</a> · <a href="11-%20Lab%20Midterm%20Sequential%20Codes%20%26%20Exam%20Guide.html">Sequential lab guide</a></p>
+          <div class="definition"><div class="callout-label">ETL and CDC</div>Extract source changes, transform to warehouse conventions, and load dimensions and facts. CDC alternatives include timestamps or high-water marks, triggers, log capture and snapshot comparison. Initial loads seed history. Incremental loads apply changes including deletes where captured.</div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">Execution order</th></tr></thead><tbody>
+          <tr><td>Stage and audit</td><td>Land CSV/source values with permissive types, profile missing values, duplicates, ranges and broken references, then normalize strings, dates, currencies and IDs</td></tr>
+          <tr><td>Warehouse loads</td><td>Deduplicate by business key, generate Date rows, load dimensions before facts, match the correct surrogate version, reconcile counts, sums, duplicates and orphans. Make reruns idempotent</td></tr>
+          <tr><td>Analytical SQL</td><td>WHERE → GROUP BY → HAVING → windows over aggregated results → ORDER BY/LIMIT. Use ROW_NUMBER for one row or RANK/DENSE_RANK for ties. ROWS counts ordered rows, RANGE treats equal ordering values as peers</td></tr>
+          <tr><td>OLAP SQL</td><td>ROLLUP(year, quarter, month) follows hierarchy. CUBE(region, category) gives detail, each marginal and grand total. GROUPING flags 1 for synthesized subtotal columns</td></tr>
+          <tr><td>Power BI</td><td>Import → Power Query cleaning/types → model 1:* dimension-to-fact → DAX measures → KPI cards, trends, comparison charts and slicers. Measures evaluate in filter context. CALCULATE modifies that context</td></tr>
+          </tbody></table></div>
+          <div class="example"><div class="callout-label">Diagnose an ETL row inflation</div><ol><li>Check duplicate source business keys and which fact join multiplies the count.</li><li>If a Type 2 dimension is involved, enforce one matching interval per source key and event time.</li><li>Recheck source/fact row counts, totals and orphans, and rerun safely under the same batch key.</li></ol></div>
+          <pre><code>SELECT region, category, GROUPING(region, category) AS subtotal_mask,
+       SUM(amount) AS sales
+FROM sales_view
+GROUP BY CUBE (region, category);</code></pre>
+          <div class="note-box"><div class="callout-label">Lab cue</div>Use PostgreSQL schemas for staging and marts, generate_series for dates, and COALESCE or CASE for presentation. Filter labels with GROUPING before treating real NULLs as unknown.</div>
+          <div class="warning-box"><div class="callout-label">Record CDC progress after success</div>An advanced checkpoint can skip rows after a failed load. Use a deterministic timestamp/key boundary and account for deletes where required.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>3 marks · Decode GROUPING(region, category) masks 0, 1, 2, 3.</summary><p>0 keeps both, 1 keeps region, 2 keeps category and 3 is grand total. The rightmost argument is the low bit.</p></details>
+          <details><summary>3 marks · How do you answer top three products per region?</summary><p>Aggregate sales by region and product, then rank within region ordered by sales descending. Filter rank ≤ 3, choosing a tie policy consistent with the question.</p></details>
+          <details><summary>4 marks · Write a DAX category share measure.</summary><p>Use DIVIDE([Sales], CALCULATE([Sales], REMOVEFILTERS(Product[Category]))). The denominator removes the category filter and preserves unrelated filters such as date, subject to the relationships and other active product filters.</p></details>
+          </div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Load dimensions first and audit before and after loading.</li><li>Aggregate before ranking or drill-across.</li><li>Predict grouping sets and DAX filter context.</li></ul></div>
+        </div>
+
+        <div class="topic-card" id="topic-4">
+          <h2><span class="topic-num">4</span>Query processing and join costs</h2>
+          <p class="topic-subtitle">Source material · <a href="10-%20Query%20Processing%2C%20Join%20Techniques%20%26%20ETL.html">Query execution and join algorithms</a> · <a href="13-%20Midterm%202%20Grand%20Exam%20Prep%20Summary.html">Midterm 2 formula guide</a> · <a href="14-%20Midterm%202%20Solved%20Past%20Papers%20%26%20Practice%20Problems.html">Solved costing papers</a></p>
+          <p>Parse and validate SQL → rewrite relational expressions → estimate cardinalities and cost → choose a physical plan → execute. Push safe selections and projections early. Compare join orders and access methods using stats, selectivity, memory and required output order.</p>
+          <div class="definition"><div class="callout-label">Notation and cardinality</div><p>Let B be bytes per block, R row bytes, r row count, b relation blocks and K buffer blocks. For fixed-length unspanned rows without overhead, bfr = ⌊B/R⌋ and b = ⌈r/bfr⌉. An equijoin estimates r₁r₂/max(V₁,V₂) under uniformity and containment. A complete, non-null FK-to-PK join preserves fact cardinality.</p></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Plan</th><th scope="col">Block I/Os excluding final output writes</th><th scope="col">Decision cue</th></tr></thead><tbody>
+          <tr><td>Tuple nested loop</td><td>bₒ + rₒbᵢ</td><td>Small outer can reduce repeated scans</td></tr>
+          <tr><td>Block nested loop</td><td>bₒ + ⌈bₒ/(K−2)⌉bᵢ for K > 2</td><td>Compare both orientations</td></tr>
+          <tr><td>Index nested loop</td><td>bₒ + rₒ × cost per matching index probe and row fetch</td><td>Selective outer with suitable inner index</td></tr>
+          <tr><td>In-memory hash</td><td>b₁ + b₂ when the build input and hash overhead fit</td><td>Equality joins and no required order</td></tr>
+          <tr><td>Two-pass Grace hash</td><td>3(b₁ + b₂) with one partition pass and memory-fitting partitions</td><td>Check skew and extra passes</td></tr>
+          <tr><td>Sort-merge</td><td>Read both sorted streams plus any sort/setup cost under the stated accounting</td><td>Sorted input, ordered output or sort reuse</td></tr>
+          </tbody></table></div>
+          <p>For a fully materialized external sort of b blocks with K buffers, run count = ⌈b/K⌉, merge fan-in = K−1, passes = ⌈log<sub>K−1</sub>(run count)⌉ and I/O = 2b(1 + passes). If sorting fits in memory, the course convention can treat sorting overhead as zero and charge the input read once. If final merge is pipelined into the join, avoid counting a separate materialization and reread. Sort/merge divides into ordered runs and hash partitions by hash value. Graefe’s duality relates these divide-and-conquer approaches.</p>
+          <p>Left-deep, right-deep and bushy join trees permit different intermediate sizes and execution schedules. Pipelining can avoid intermediate writes. Materialization helps when a result must be reused or an operator blocks. In nested loops, reversing alternating inner sweeps can exploit buffered pages. Hash skew, costly random fetches and many-to-many groups can dominate the nominal estimates.</p>
+          <div class="example"><div class="callout-label">Choose a plan for 50 and 500 blocks with 12 buffers</div><ol><li>The smaller outer costs 50 + ⌈50/10⌉ × 500 = 2,550 I/Os. Reversing costs 500 + ⌈500/10⌉ × 50 = 3,000.</li><li>An in-memory hash build on 50 blocks exceeds 12 buffers. If one partition pass yields memory-fitting partitions, Grace hash costs 3 × 550 = 1,650.</li><li>Choose Grace hash under these assumptions and state the equality predicate and partition-fit condition.</li></ol></div>
+          <div class="note-box"><div class="callout-label">Write each charge once</div>If an outer filter materializes a smaller input, state filter read/write assumptions and cost the join using the reduced size. Include index height or output writes when the question requires them.</div>
+          <div class="warning-box"><div class="callout-label">Check the join type</div>Hash lookup is designed for equality. Duplicate join keys can produce multiple matches, requiring additional work and output blocks.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>3 marks · Estimate an equijoin of 1,000 and 4,000 rows with distinct counts 100 and 200.</summary><p>1,000 × 4,000 / 200 = 20,000 rows under the uniformity/containment model.</p></details>
+          <details><summary>3 marks · 240 blocks, 11 buffers. Materialized external sort cost?</summary><p>Run count = ⌈240/11⌉ = 22. Fan-in = 10, so two merge passes. Cost = 2 × 240 × 3 = 1,440 I/Os.</p></details>
+          <details><summary>4 marks · When might index nested loop beat hash?</summary><p>A selective outer filter produces few rows, and the inner has an efficient index on the join key. The probe cost can then stay below the cost of scanning the full inner input.</p></details>
+          </div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Write row and block sizes before costing.</li><li>Check memory and compare orientations or access paths.</li><li>Distinguish materialized and pipelined I/O.</li></ul></div>
+        </div>
+
+        <div class="topic-card" id="topic-5">
+          <h2><span class="topic-num">5</span>Index access paths and physical design</h2>
+          <p class="topic-subtitle">Source material · <a href="12-%20Indexing%20Techniques%20%26%20Physical%20Design.html">Indexing and physical design</a> · <a href="13-%20Midterm%202%20Grand%20Exam%20Prep%20Summary.html">Course index formula conventions</a> · <a href="14-%20Midterm%202%20Solved%20Past%20Papers%20%26%20Practice%20Problems.html">Worked problems</a> · <a href="TextBook_Chapters_Handout/DW_chp18.pdf">Ponniah, Chapter 18, pp. 463–487</a></p>
+          <div class="definition"><div class="callout-label">Indexing vocabulary</div>B-tree supports ordered/range access, hash favors equality, clustered data places matches together, covered queries can read only their index, and static bitmaps store one bit per row per value. Dynamic bitmaps combine found row IDs at runtime. In Teradata, PI hashes rows to AMPs (UPI unique, NUPI nonunique). USI is a unique alternate index. NUSI is a nonunique alternate index typically searched locally on all AMPs unless other criteria restrict the request.</div>
+          <p>Use Ri = index entry bytes, bfri = ⌊B/Ri⌋ and bi = ⌈r/bfri⌉ for a dense index with one entry per row. Q = r × predicate selectivity. For independent predicates use AND product and OR inclusion–exclusion. For equalities on one attribute, distinct values are mutually exclusive. Use provided counts before uniformity assumptions.</p>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Access path</th><th scope="col">Course leaf/data cost convention</th></tr></thead><tbody>
+          <tr><td>Full scan</td><td>b</td></tr>
+          <tr><td>Single unclustered</td><td>⌈Qbest/bfri⌉ + min(Qbest, b)</td></tr>
+          <tr><td>Combined RID / dynamic bitmap</td><td>Σ⌈Qᵢ/bfri⌉ + min(Qcombined, b)</td></tr>
+          <tr><td>Static bitmap</td><td>number of vectors × ⌈r/(8B)⌉ + min(Qcombined, b)</td></tr>
+          <tr><td>Composite</td><td>Σ⌈Qcombination/bfri⌉ + data fetches after applying conditions. Use leading key order and the requested cap/placement model</td></tr>
+          <tr><td>Clustered</td><td>⌈Q/bfri⌉ + ⌈Q/bfr⌉ under the course’s packed-match model</td></tr>
+          <tr><td>Covered</td><td>Index cost only when the DBMS can answer entirely from the index</td></tr>
+          </tbody></table></div>
+          <p>Formulas model leaf pages and data pages with the course simplifications. Index height, caching, row clustering, random-vs-sequential cost and DBMS internals change actual I/O. Compare total cost against the full scan. The base-table cap assumes distinct-page accounting or an equivalent scan alternative.</p>
+          <div class="example"><div class="callout-label">Compare three paths for 80,000 rows</div><ol><li>B=4,000 bytes, R=100, Ri=20 → bfr=40, bfri=200 and b=2,000. At 5% selectivity Q=4,000.</li><li>Unclustered leaf + data = ⌈4,000/200⌉ + min(4,000,2,000) = 2,020. Full scan is 2,000.</li><li>Clustered leaf + data = 20 + ⌈4,000/40⌉ = 120, assuming contiguous matches. This path has the least estimated I/O.</li></ol></div>
+          <p><strong>Chapter 18</strong> proceeds from standards through aggregates, partitioning, clustering, indexes and storage placement to a complete DBMS model. Know DDL, types, PK/FK, constraints, roles and files. Tune block size, PCTFREE (growth reserve), PCTUSED (eligibility threshold), migration, extents and striping. Estimate data, indexes and workspace now and at 6/12 months. RAID 0 stripes, 1 mirrors, 2 uses correction codes, 3/4 dedicated parity, 5 distributed parity. Coordinate partition pruning, clustering, parallelism, summaries, controlled RI validation, DBMS initialization and time-series arrays.</p>
+          <div class="note-box"><div class="callout-label">Numerical answer order</div>Show floor for rows/block, ceiling for blocks, predicate cardinalities, index blocks, data blocks and minimum total.</div>
+          <div class="warning-box"><div class="callout-label">Avoid fixed break-even rules</div>At identical block costs ignoring traversal, an unclustered index in this model wins only if its leaf cost + data cost is below b. The result depends on row width, index width and selectivity.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>3 marks · r = 160,000 and B = 4,000. How many blocks for 3 bitmap vectors?</summary><p>Each block holds 32,000 bits. One vector uses ⌈160,000/32,000⌉ = 5 blocks. Three use 15 blocks before data reads.</p></details>
+          <details><summary>3 marks · Why avoid a four-value column as the sole NUPI in a 100-AMP system?</summary><p>The four hash keys can place rows on at most four AMPs, concentrating storage, work and spool and leaving most AMPs unused for this table.</p></details>
+          <details><summary>4 marks · A frequent filter is customer plus sale date range. Propose a B-tree.</summary><p>Use (customer, sale_date) so equality on the leading key and a trailing range form a contiguous probe. Consider included output columns only if coverage offsets size and maintenance.</p></details>
+          </div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Compare leaf and base cost with the scan.</li><li>Know PI/SI, clustering, covering, bitmaps and composites.</li><li>Tie the physical design to queries, loading and storage growth.</li></ul></div>
+        </div>
+
+        <div class="topic-card" id="topic-6">
+          <h2><span class="topic-num">6</span>Data mining, Apriori and Big Data</h2>
+          <p class="topic-subtitle">Detailed notes · <a href="15-%20Knowledge%20Discovery%20%26%20Data%20Mining.html">Knowledge discovery</a> · <a href="16-%20Association%20Rule%20Mining.html">Apriori</a> · <a href="17-%20Big%20Data%20%26%20NoSQL%20Storage%20Systems.html">Big Data and NoSQL</a></p>
+          <p class="topic-subtitle">Source material · <a href="DW_ppt_slides/11-1-%20Knowledge%20Discovery%20and%20Data%20Mining%20Basics.pptx">Lecture 11.1 slides</a> · <a href="DW_ppt_slides/11-2-%20Intro%20to%20Association%20Rule%20Mining.pptx">Lecture 11.2 slides</a> · <a href="DW_ppt_slides/12-1-%20Introduction%20to%20Big%20Data.pptx">Lecture 12.1 slides</a> · <a href="DW_ppt_slides/12-2-%20NOSQL%20Databases%20and%20Big%20Data%20Storage%20Systems.pptx">Lecture 12.2 slides</a></p>
+          <div class="table-scroll"><table><thead><tr><th scope="col">Topic</th><th scope="col">Revision cues</th></tr></thead><tbody>
+          <tr><td>Knowledge discovery</td><td>Select/integrate → preprocess → transform → mine → interpret. Mining applies algorithms within the process. Coupling progresses from stand-alone files → database retrieval/storage → partial pushdown → integrated execution</td></tr>
+          <tr><td>CRISP-DM and tasks</td><td>Business understanding → data understanding → preparation → modeling → evaluation → deployment. Association co-occurs, classification predicts labels, clustering finds groups, regression predicts numbers. Consider privacy, security, accuracy and misuse</td></tr>
+          <tr><td>Association rules</td><td>Support = σ(X ∪ Y)/N. Confidence = σ(X ∪ Y)/σ(X). Interest = confidence − s(Y). Lift = confidence/s(Y). Use inclusive support and confidence tests</td></tr>
+          <tr><td>Apriori</td><td>Build Cₖ, prune by missing subsets, scan and keep Lₖ. A k-item union gives 2<sup>k</sup> − 2 directional rules. For fixed union, extending RHS cannot improve confidence</td></tr>
+          <tr><td>Big Data</td><td>Sources are transactions, social media, sensors and unstructured media. Volume, velocity, variety, veracity. Acquire → store → analyze → visualize → manage → share → integrate</td></tr>
+          <tr><td>Distribution</td><td>Replicate copies, shard disjoint groups. Partition by range for locality or hash for spread. In a network partition, CP limits operations for consistency and AP serves requests with possible stale/conflicting data</td></tr>
+          <tr><td>NoSQL families</td><td>MongoDB uses BSON collections and replica sets. DynamoDB and Redis support key lookups. Voldemort uses consistent hashing and vector clocks. HBase uses families, versions and regions. Neo4j queries property graphs in Cypher. Cassandra draws on two models.</td></tr>
+          </tbody></table></div>
+          <div class="definition"><div class="callout-label">Support pruning in one line</div>For A ⊆ B, σ(B) ≤ σ(A). Prune any itemset with an infrequent subset. Confidence pruning is a separate step and applies only for rules with the same union.</div>
+          <div class="example"><div class="callout-label">Calculate and interpret a rule</div><ol><li>In 200 baskets, 80 contain tea, 50 contain biscuits, 40 contain both.</li><li>Tea → biscuits has support 20%, confidence 50%, baseline 25% and lift 2. The reverse direction has 80% confidence.</li><li>At minsup 15% and minconf 60%, keep only biscuits → tea between those two rules.</li></ol></div>
+          <div class="note-box"><div class="callout-label">Case answer</div>For store choice, give the access pattern, model, shard or key choice, then explain one tradeoff during reads, updates or failures.</div>
+          <div class="warning-box"><div class="callout-label">Association and CAP language</div>Support and confidence describe observations. CAP tradeoffs need a network partition and a concrete operation.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>3 marks · Classify “predict churn”, “discover customer groups” and “find products bought together”.</summary><p>Churn is classification, emergent groups are clustering and co-purchase is association.</p></details>
+          <details><summary>4 marks · AB and BC are frequent but AC fails. Can ABC be in C₃ after pruning?</summary><p>No. AC is an infrequent size-2 subset of ABC, so σ(ABC) ≤ σ(AC) and ABC fails.</p></details>
+          <details><summary>4 marks · Match shopping carts by ID, related product paths and sparse versioned sensor columns to models.</summary><p>Key-value by cart ID, graph for path traversals, wide-column for keyed sparse cells with versions. Document storage also works for carts queried by fields within the document.</p></details>
+          </div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Memorize both KDD and CRISP-DM sequences.</li><li>Write Lₖ sets before checking rule confidence.</li><li>Explain NoSQL with data shape, access pattern and failure behavior.</li></ul></div>
+        </div>
+
+        <div class="topic-card" id="topic-7">
+          <h2><span class="topic-num">7</span>Timed final mock and last-pass checklist</h2>
+          <p>Allow 60 minutes for this original 50-mark mock. Spend roughly 1 minute per mark and reserve 10 minutes to review. Solve on paper before opening each answer. Use the linked midterm notes for extra numerical or schema practice.</p>
+          <p class="topic-subtitle">Source material · <a href="7-%20Solved%20Sample%20Midterm.html">Midterm 1 worked questions</a> · <a href="14-%20Midterm%202%20Solved%20Past%20Papers%20%26%20Practice%20Problems.html">Midterm 2 worked questions</a></p>
+          <div class="definition"><div class="callout-label">Self-marking rule</div>Award method marks for the grain, threshold, key assumptions or formula even when arithmetic slips. Use the model answer to identify the exact step to redo.</div>
+          <div class="practice-section"><div class="practice-section-label">Exam-style practice</div>
+          <details><summary>Q1 · 8 marks · Design an online retail star and preserve customer region history. Add a returns comparison.</summary><p>State one row per purchased order line (1). Date, Product and Customer keys plus receipt/order ID (2). Quantity and net line sales as additive measures (1). Type 2 region with new surrogate and event-time lookup (2). Model returns separately at return event grain and aggregate sales and returns to the same conformed month and product grain before joining (2).</p></details>
+          <details><summary>Q2 · 8 marks · Plan a daily repeatable load and write the grouping sets for ROLLUP(year, month).</summary><p>Use an incremental timestamp/key boundary or log CDC and process relevant deletes (2). Stage, clean and deduplicate (1). Load dimensions then facts, resolving surrogate keys (2). Reconcile counts and sums, check orphans and checkpoint only after success (1). The grouping sets are (year, month), (year), and () (2).</p></details>
+          <details><summary>Q3 · 10 marks · 60,000 rows, 4,000-byte blocks, 100-byte rows, 20-byte index entries, 0.5% match. Compare scan, random unclustered and packed clustered I/O.</summary><p>bfr=40, bfri=200 (2). b=1,500 and Q=300 (2). Index leaf pages=⌈300/200⌉=2 (1). Scan=1,500. Unclustered=2+300=302 and clustered=2+⌈300/40⌉=10 (4). Choose clustered under the packed-match assumptions (1).</p></details>
+          <details><summary>Q4 · 8 marks · Join 24 and 240 blocks with 10 buffers. Compare BNLJ both ways and two-pass Grace hash.</summary><p>Use 8 outer buffers (1). Small outer gives 24+⌈24/8⌉×240=744 (2). Large outer gives 240+⌈240/8⌉×24=960 (2). Grace hash gives 3(24+240)=792 assuming equality and memory-fitting partitions (2). The 744-I/O BNLJ is cheapest among these choices (1).</p></details>
+          <details><summary>Q5 · 10 marks · Baskets AB, ABC, AC, BC, ABC. Use minsup 60% and minconf 75%. Find L₁ through L₃ and all passing rules.</summary><p>Minimum count = ⌈5×0.60⌉ = 3 (1). L₁ has A, B, C each with count 4 (2). L₂ has AB, AC, BC each with count 3 (2). Generate ABC since all pairs pass, then drop it because count 2 falls short (2). All six directional pair rules pass with support 3/5 and confidence 3/4 (3).</p></details>
+          <details><summary>Q6 · 6 marks · Track instruments emitting rapidly, with inconsistent timestamps. Pick a data model and explain AP behavior during a split.</summary><p>Identify velocity from event rate and veracity from inconsistent timestamps (2). Use a wide-column model keyed for instrument/time range access, with versions and a key distribution that accounts for hotspots (2). AP serves both sides during the split, with possible stale or conflicting results, then reconciles after connectivity returns (2).</p></details>
+          </div>
+          <div class="table-scroll"><table><thead><tr><th scope="col">If you lost marks on…</th><th scope="col">Redo this before the exam</th></tr></thead><tbody>
+          <tr><td>Grain, additivity or SCD</td><td>Draw a single fact row, state its PK/FKs, and mark what can be summed</td></tr>
+          <tr><td>ETL and OLAP</td><td>Trace one incoming row to a fact and write every subtotal group explicitly</td></tr>
+          <tr><td>I/O</td><td>Label bytes, rows and blocks, then redo buffer and selectivity rounding</td></tr>
+          <tr><td>Apriori and CAP</td><td>List candidate and frequent levels separately. In CAP, name the request and what each side returns</td></tr>
+          </tbody></table></div>
+          <div class="note-box"><div class="callout-label">Last 10 minutes of the mock</div>Verify formulas, denominator direction, inclusive thresholds, subtotal labels and final plan choice. State any data assumptions left implicit.</div>
+          <div class="warning-box"><div class="callout-label">Cross-check total marks</div>Q1–Q6 sum to 50. Mark each substep before assigning a total so you can see which topic to revisit.</div>
+          <div class="summary-box"><h4>Quick recap</h4><ul><li>Use the mock to find missing steps in your answers.</li><li>Redo missed questions cold.</li><li>Use the chapter and lecture links for any topic you cannot explain in two sentences.</li></ul></div>
+        </div>
+      </div>
+      <!-- end module-container -->
+
+      <div class="bottom-nav">
+        <button id="prev-btn" onclick="goPrev()">
+          <div>
+            <span class="btn-label">← Previous</span>
+            <span class="btn-title" id="prev-title">Topic</span>
+          </div>
+        </button>
+        <button id="next-btn" onclick="goNext()">
+          <div>
+            <span class="btn-label">Next →</span>
+            <span class="btn-title" id="next-title">Topic</span>
+          </div>
+        </button>
+      </div>
+    </div>
+    <!-- end main-content -->
+
+    <button
+      id="back-to-top"
+      onclick="
+        document
+          .getElementById('main-content')
+          .scrollTo({ top: 0, behavior: 'smooth' })
+      "
+    >
+      ↑
+    </button>
+
+    <script>
+      const topics = ["topic-1", "topic-2", "topic-3", "topic-4", "topic-5", "topic-6", "topic-7"];
+      let currentTopicIndex = 0;
+
+      function getTopicTitle(id) {
+        const link = document.querySelector(`.nav-sublist a[onclick*="'${id}'"]`) ||
+                     document.querySelector(`.nav-sublist a[onclick*='"${id}"']`);
+        if (link) {
+          const numEl = link.querySelector('.nav-num');
+          if (numEl) {
+            return link.textContent.replace(numEl.textContent, '').trim();
+          }
+          return link.textContent.replace(/^\d+\s*/, '').trim();
+        }
+        const card = document.getElementById(id);
+        if (card) {
+          const h2 = card.querySelector('h2');
+          if (h2) {
+            const numEl = h2.querySelector('.topic-num');
+            if (numEl) {
+              return h2.textContent.replace(numEl.textContent, '').trim();
+            }
+            return h2.textContent.replace(/^\d+\s*/, '').trim();
+          }
+        }
+        return 'Topic';
+      }
+
+      
+      
+        
+      
+      function toggleSidebar() {
+        const sb = document.getElementById('sidebar');
+        const bd = document.getElementById('sidebar-backdrop');
+        if (sb) sb.classList.toggle('open');
+        if (bd) bd.classList.toggle('active');
+      }
+      function showTopic(id) {
+        document
+          .querySelectorAll(".topic-card")
+          .forEach((c) => (c.style.display = "none"));
+        const t = document.getElementById(id);
+        if (t) t.style.display = "block";
+        if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
+        currentTopicIndex = topics.indexOf(id);
+
+        document
+          .querySelectorAll(".nav-sublist a")
+          .forEach((a) => a.classList.remove("active"));
+        const lk = document.querySelector(`.nav-sublist a[onclick*="'${id}'"]`) ||
+                   document.querySelector(`.nav-sublist a[onclick*='"${id}"']`);
+        if (lk) {
+          lk.classList.add("active");
+          const sublist = lk.closest('.nav-sublist');
+          if (sublist && sublist.style.display === 'none') {
+            sublist.style.display = 'block';
+            const chevron = sublist.previousElementSibling ? sublist.previousElementSibling.querySelector('.chevron') : null;
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+          }
+        }
+
+        const pb = document.getElementById("prev-btn");
+        const nb = document.getElementById("next-btn");
+        const pt = document.getElementById("prev-title");
+        const nt = document.getElementById("next-title");
+
+        if (currentTopicIndex > 0) {
+          pb.style.display = "flex";
+          if (pt) pt.textContent = getTopicTitle(topics[currentTopicIndex - 1]);
+        } else {
+          pb.style.display = "none";
+        }
+
+        if (currentTopicIndex < topics.length - 1) {
+          nb.style.display = "flex";
+          if (nt) nt.textContent = getTopicTitle(topics[currentTopicIndex + 1]);
+        } else {
+          nb.style.display = "none";
+        }
+
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.innerWidth <= 768) {
+          const sb = document.getElementById('sidebar');
+          const bd = document.getElementById('sidebar-backdrop');
+          if (sb) sb.classList.remove('open');
+          if (bd) bd.classList.remove('active');
+        }
+      }
+
+      function goPrev() {
+        if (currentTopicIndex > 0) showTopic(topics[currentTopicIndex - 1]);
+      }
+      function goNext() {
+        if (currentTopicIndex < topics.length - 1)
+          showTopic(topics[currentTopicIndex + 1]);
+      }
+
+      function toggleSection(el) {
+        const s = el.nextElementSibling,
+          c = el.querySelector(".chevron");
+        if (s.style.display === "none") {
+          s.style.display = "block";
+          c.style.transform = "rotate(0deg)";
+        } else {
+          s.style.display = "none";
+          c.style.transform = "rotate(-90deg)";
+        }
+      }
+
+      function filterContent() {
+        const query = document.getElementById("search-input").value.trim().toLowerCase();
+        document.querySelectorAll(".nav-section").forEach((section) => {
+          const list = section.querySelector(".nav-sublist");
+          const title = section.querySelector(".nav-section-title");
+          const titleMatches = title.textContent.toLowerCase().includes(query);
+          let matches = false;
+
+          list.querySelectorAll("li").forEach((item) => {
+            const visible = titleMatches || item.textContent.toLowerCase().includes(query);
+            item.hidden = !visible;
+            matches ||= visible;
+          });
+
+          section.hidden = !matches;
+          const expanded = query ? matches : section.classList.contains("active-module");
+          list.style.display = expanded ? "block" : "none";
+          section.querySelector(".chevron").style.transform = expanded ? "rotate(0deg)" : "rotate(-90deg)";
+        });
+      }
+
+      // Initialise
+      function openLinkedTopic() {
+        const topic = location.hash.slice(1);
+        showTopic(topics.includes(topic) ? topic : topics[0]);
+      }
+      window.addEventListener("hashchange", openLinkedTopic);
+      openLinkedTopic();
+      const mc = document.getElementById("main-content");
+      const bb = document.getElementById("back-to-top");
+      mc.addEventListener(
+        "scroll",
+        () => (bb.style.display = mc.scrollTop > 300 ? "flex" : "none"),
+      );
+    </script>
+  </body>
+</html>

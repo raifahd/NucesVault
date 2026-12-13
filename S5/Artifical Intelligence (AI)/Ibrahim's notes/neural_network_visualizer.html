@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Lab // First-Principles Training Visualizer</title>
+  <!-- Google Fonts: Fraunces (Headings), IBM Plex Sans (Body), IBM Plex Mono (Data/Math) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       PAPER & INK LAB-NOTEBOOK THEME (Strictly No Blue/Purple/Neon/AI Slop)
+       ========================================================================== */
+    :root {
+      --bg-paper: #F1E9DA;
+      --paper-panel: #EAE0CF;
+      --paper-card: #F7F1E5;
+      --paper-hover: #E3D7C1;
+      --ink: #1D1A16;
+      --ink-soft: #38332B;
+      --muted-lines: #8A7F6E;
+      --muted-border: #C2B8A3;
+      --muted-text: #6A6050;
+      
+      /* Semantic ML Palette */
+      --class-a: #D9561E;       /* Ember Orange (Circles) */
+      --class-a-light: #F7D7C7;
+      --class-b: #3F6B3A;       /* Deep Moss Green (Triangles) */
+      --class-b-light: #D2E3CF;
+      --accent-ochre: #C9972B;  /* Ochre for forward signals and active focus */
+      --heat-mid: #EDE3CF;      /* Diverging neutral midpoint for 50% boundary */
+      --pulse-back: #1D1A16;    /* Blame pulse ink body */
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 2rem;
+    }
+
+    /* Tactile Paper Grain Overlay via inline SVG pattern */
+    #grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+    }
+
+    /* Container */
+    .lab-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+    }
+
+    /* Millimeter-ruled notebook header */
+    header.lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .brand-title span.stamp {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border: 1px solid var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--paper-panel);
+    }
+    .subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--muted-text);
+      margin-top: 1px;
+    }
+
+    /* 3-Level Cognitive Mode Segmented Control */
+    .mode-switch-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .mode-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-text);
+    }
+    .segmented-control {
+      display: inline-flex;
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      padding: 2px;
+    }
+    .segmented-control button {
+      background: transparent;
+      border: none;
+      padding: 5px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .segmented-control button.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      box-shadow: 0 1px 3px rgba(29, 26, 22, 0.2);
+    }
+
+    /* Guided Intro Tour Button */
+    .btn-tour {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 6px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn-tour:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Sub-header Banner: The Blindfolded Hiker Status Ticker */
+    .hiker-ticker {
+      background: var(--paper-panel);
+      border: 1px solid var(--muted-lines);
+      border-left: 4px solid var(--accent-ochre);
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .ticker-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+    }
+    .ticker-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .ticker-quote {
+      font-style: italic;
+      color: var(--ink);
+    }
+    .step-phase-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .phase-pill {
+      padding: 3px 8px;
+      border: 1px solid var(--muted-lines);
+      background: var(--paper-card);
+      color: var(--muted-text);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .phase-pill.active {
+      background: var(--accent-ochre);
+      color: var(--ink);
+      font-weight: 600;
+      border-color: var(--ink);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* Main Responsive Grid Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 370px 1fr 340px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1200px) {
+      .workspace-grid {
+        grid-template-columns: 360px 1fr;
+      }
+      .right-column {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .right-column {
+        grid-column: span 1;
+      }
+    }
+
+    /* Section Panels */
+    .panel-box {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--muted-lines);
+      padding: 1rem;
+      position: relative;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--muted-border);
+      padding-bottom: 0.45rem;
+    }
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .panel-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted-text);
+      border: 1px solid var(--muted-border);
+      padding: 1px 5px;
+    }
+
+    /* 1. DATA PANEL & SCATTER HEATMAP */
+    .scatter-canvas-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--heat-mid);
+      border: 1.5px solid var(--ink);
+      overflow: hidden;
+      cursor: crosshair;
+    }
+    #data-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      color: var(--ink-soft);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-shape-a {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--class-a);
+      border: 1px solid var(--ink);
+      display: inline-block;
+    }
+    .legend-shape-b {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 11px solid var(--class-b);
+      display: inline-block;
+    }
+    .legend-boundary {
+      width: 18px;
+      height: 0;
+      border-top: 2px dashed var(--ink);
+      display: inline-block;
+    }
+
+    /* Dataset selector row */
+    .dataset-picker {
+      margin-top: 0.85rem;
+    }
+    .dataset-picker label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted-text);
+      margin-bottom: 0.35rem;
+    }
+    .dataset-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+    }
+    .dataset-btn {
+      background: var(--paper-panel);
+      border: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 2px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .dataset-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+    }
+    .dataset-lesson-note {
+      font-size: 0.78rem;
+      background: var(--bg-paper);
+      border-left: 3px solid var(--muted-lines);
+      padding: 0.45rem 0.6rem;
+      margin-top: 0.45rem;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    /* Probe Card */
+    .probe-card {
+      margin-top: 0.85rem;
+      background: var(--paper-panel);
+      border: 1px solid var(--ink);
+      padding: 0.65rem;
+    }
+    .probe-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted-text);
+      margin-bottom: 0.35rem;
+    }
+    .probe-text {
+      font-size: 0.82rem;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+    }
+    .probe-meter-bar {
+      height: 12px;
+      background: var(--muted-border);
+      display: flex;
+      border: 1px solid var(--ink);
+      overflow: hidden;
+    }
+    .probe-bar-a {
+      background: var(--class-a);
+      height: 100%;
+      transition: width 0.15s ease;
+    }
+    .probe-bar-b {
+      background: var(--class-b);
+      height: 100%;
+      transition: width 0.15s ease;
+    }
+    .probe-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      margin-top: 2px;
+    }
+
+    /* 2. NETWORK DIAGRAM PANEL */
+    .network-container {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--muted-lines);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .network-svg-wrapper {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--ink);
+      overflow: hidden;
+    }
+    #network-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Network Diagram Legend */
+    .network-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted-text);
+      padding: 0.4rem 0.2rem;
+      border-top: 1px solid var(--muted-border);
+    }
+
+    /* Mini-Map Feature Gallery ("What each neuron sees") */
+    .minimap-gallery-box {
+      margin-top: 0.85rem;
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--muted-lines);
+      padding: 0.75rem 0.9rem;
+    }
+    .minimap-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+      border-bottom: 1px solid var(--muted-border);
+      padding-bottom: 0.35rem;
+    }
+    .minimap-title {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .minimap-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted-text);
+      background: var(--bg-paper);
+      border: 1px solid var(--muted-border);
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+    .minimap-layers-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .minimap-layer-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .minimap-layer-title {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      min-width: 58px;
+    }
+    .minimap-cards-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .minimap-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--ink);
+      padding: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .minimap-card:hover, .minimap-card.active-hover {
+      border-color: var(--accent-ochre);
+      box-shadow: 0 0 0 2px var(--accent-ochre), 2px 2px 0 var(--ink);
+      transform: translateY(-1px);
+    }
+    .minimap-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .minimap-canvas {
+      width: 60px;
+      height: 60px;
+      display: block;
+      border: 1px solid var(--muted-border);
+      background: #EDE3CF;
+      image-rendering: pixelated;
+    }
+    .minimap-footer {
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--muted-border);
+      min-height: 22px;
+      line-height: 1.35;
+    }
+    .minimap-kid-text {
+      font-family: var(--font-sans);
+      color: var(--ink-soft);
+      font-size: 0.73rem;
+      font-weight: 500;
+    }
+    .minimap-eq-text {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 0.70rem;
+      word-break: break-all;
+    }
+
+    /* 3. CONTROLS BAR (Bottom or Attached) */
+    .controls-panel {
+      margin-top: 1.25rem;
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--muted-lines);
+      padding: 0.9rem 1.1rem;
+    }
+    .controls-row-primary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--muted-lines);
+    }
+    .btn-action-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    /* Prominent Step & Play buttons */
+    .btn-step {
+      background: var(--accent-ochre);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn-step:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .btn-step:hover {
+      background: #dbaa37;
+    }
+
+    .btn-play {
+      background: var(--ink);
+      color: var(--bg-paper);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--muted-lines);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .btn-play.playing {
+      background: #8A4F1D;
+    }
+    .btn-play:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .btn-reset {
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      background: var(--paper-hover);
+    }
+
+    /* Sliders and Architecture Selectors */
+    .controls-row-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+    }
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .control-item label {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .control-item input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 95px;
+      height: 6px;
+      background: var(--muted-border);
+      border: 1px solid var(--ink);
+      outline: none;
+    }
+    .control-item input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      background: var(--ink);
+      cursor: pointer;
+      border: 1px solid var(--bg-paper);
+    }
+    .control-item select {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 3px 6px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* Warning callout for Learning Rate */
+    .lr-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 2px;
+    }
+    .lr-badge.warning {
+      background: #E8A87C;
+      color: #3B1C08;
+      border: 1px solid #C46824;
+    }
+    .lr-badge.slow {
+      background: #D9D2C5;
+      color: #4A4237;
+    }
+
+    /* 4. RIGHT COLUMN: MATH PANEL & METRIC CURVES */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Math Inspector Box */
+    .math-inspector {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--muted-lines);
+      padding: 1rem;
+    }
+    .math-content {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      min-height: 155px;
+      color: var(--ink);
+      background: var(--bg-paper);
+      border: 1px solid var(--muted-border);
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .math-step-title {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--muted-text);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .math-highlight {
+      background: rgba(201, 151, 43, 0.25);
+      padding: 1px 4px;
+      border-bottom: 1.5px solid var(--accent-ochre);
+      font-weight: 600;
+    }
+    .math-gradient-rule {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--muted-lines);
+    }
+
+    /* Loss and Accuracy Curves */
+    .curves-box {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--muted-lines);
+      padding: 1rem;
+    }
+    .curves-canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      background: var(--bg-paper);
+      border: 1px solid var(--ink);
+      margin-top: 0.5rem;
+    }
+    #curves-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .curves-legend {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-top: 0.4rem;
+      color: var(--ink-soft);
+    }
+    .curve-stat {
+      font-weight: 600;
+    }
+
+    /* Small Attached Tooltips (No generic popovers) */
+    .has-tooltip {
+      position: relative;
+    }
+    .has-tooltip:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg-paper);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      padding: 4px 8px;
+      white-space: nowrap;
+      z-index: 1000;
+      pointer-events: none;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+      border-radius: 2px;
+      line-height: 1.2;
+    }
+
+    /* Guided Tour Modal */
+    .tour-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 26, 22, 0.65);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .tour-modal-box {
+      background: var(--bg-paper);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      max-width: 540px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .tour-step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-ochre);
+      color: var(--ink);
+      padding: 2px 8px;
+      display: inline-block;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .tour-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+    .tour-body {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+    .tour-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--muted-lines);
+      padding-top: 1rem;
+    }
+    .tour-btn {
+      background: var(--paper-panel);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .tour-btn.primary {
+      background: var(--ink);
+      color: var(--bg-paper);
+      box-shadow: 2px 2px 0 var(--accent-ochre);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pure SVG Grain Noise for Authentic Paper Texture -->
+  <svg id="grain-overlay" aria-hidden="true">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.11   0 0 0 0 0.10   0 0 0 0 0.08   0 0 0 1 0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-grain)" />
+  </svg>
+
+  <div class="lab-container">
+    
+    <!-- Top Header -->
+    <header class="lab-header">
+      <div>
+        <div class="brand-title">
+          NEURAL LAB
+          <span class="stamp">First-Principles Visualizer</span>
+        </div>
+        <div class="subtitle" id="subtitle-text">
+          Watch a neural network learn from scratch: forward pass, loss, blame pulses & downhill step.
+        </div>
+      </div>
+
+      <!-- Controls on Header: Guided Tour + Cognitive Mode Toggle -->
+      <div style="display:flex; align-items:center; gap: 0.9rem; flex-wrap: wrap;">
+        <button id="btn-open-tour" class="btn-tour has-tooltip" data-tooltip="Walk through one complete training cycle step-by-step">
+          <span>🧭</span> <span>Guided Walkthrough</span>
+        </button>
+
+        <div class="mode-switch-wrapper">
+          <span class="mode-label">Mode:</span>
+          <div class="segmented-control" role="group" aria-label="Audience Cognitive Level">
+            <button id="btn-mode-kid" class="active" data-mode="kid" title="No math, simple plain words, volume knobs and blame pulses">
+              🧒 Kid
+            </button>
+            <button id="btn-mode-student" data-mode="student" title="Adds real numbers, activations, and weighted sums">
+              🎓 Student
+            </button>
+            <button id="btn-mode-engineer" data-mode="engineer" title="Full derivatives, chain rule, exact gradients, live math inspector">
+              ⚙️ Engineer
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hiker Status Ticker & Step Phase Track -->
+    <section class="hiker-ticker">
+      <div class="ticker-left">
+        <span class="ticker-badge" id="ticker-badge">🏔️ The Blindfolded Hiker</span>
+        <span class="ticker-quote" id="ticker-quote">
+          "I cannot see the whole mountain, but I feel the slope under my boots and take a careful step downhill."
+        </span>
+      </div>
+
+      <div class="step-phase-pills" id="phase-pills">
+        <div class="phase-pill active" id="pill-forward">
+          <span>1.</span> <span id="label-pill-forward">Forward Pass (Guess)</span>
+        </div>
+        <div class="phase-pill" id="pill-loss">
+          <span>2.</span> <span id="label-pill-loss">Loss (How Wrong?)</span>
+        </div>
+        <div class="phase-pill" id="pill-backward">
+          <span>3.</span> <span id="label-pill-backward">Backprop (Blame)</span>
+        </div>
+        <div class="phase-pill" id="pill-update">
+          <span>4.</span> <span id="label-pill-update">Update (Step)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 3-Column Workspace -->
+    <main class="workspace-grid">
+
+      <!-- ================= 1. DATA & DECISION BOUNDARY ================= -->
+      <section class="panel-box">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>2D Decision Field</span>
+          </h2>
+          <span class="panel-tag" id="accuracy-tag">Accuracy: 50.0%</span>
+        </div>
+
+        <div class="scatter-canvas-wrapper" id="scatter-canvas-container" title="Click anywhere to probe the network's prediction at that exact coordinate">
+          <canvas id="data-canvas" width="340" height="340"></canvas>
+        </div>
+
+        <div class="canvas-legend">
+          <div class="legend-item">
+            <span class="legend-shape-a"></span>
+            <span>Class A (Ember)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-shape-b"></span>
+            <span>Class B (Moss)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-boundary"></span>
+            <span id="boundary-legend-text">Boundary (50%)</span>
+          </div>
+        </div>
+
+        <!-- Dataset Picker -->
+        <div class="dataset-picker">
+          <label>Choose Teaching Problem:</label>
+          <div class="dataset-buttons">
+            <button class="dataset-btn active" data-ds="circle">Circle</button>
+            <button class="dataset-btn" data-ds="clusters">Clusters</button>
+            <button class="dataset-btn" data-ds="xor">XOR</button>
+            <button class="dataset-btn" data-ds="spiral">Spiral</button>
+          </div>
+          <div class="dataset-lesson-note" id="dataset-note">
+            <strong>Lesson:</strong> The circle cannot be separated by a straight line. It teaches why hidden neurons are needed to bend the boundary.
+          </div>
+        </div>
+
+        <!-- Interactive Point Probe -->
+        <div class="probe-card" id="probe-card">
+          <div class="probe-header">
+            <span>INSPECTION PROBE</span>
+            <span id="probe-coord">Click a point or field</span>
+          </div>
+          <p class="probe-text" id="probe-sentence">
+            Click any point in the 2D plane to see how confident the network is and if it gets it right.
+          </p>
+          <div class="probe-meter-bar">
+            <div class="probe-bar-a" id="probe-bar-a" style="width: 50%;"></div>
+            <div class="probe-bar-b" id="probe-bar-b" style="width: 50%;"></div>
+          </div>
+          <div class="probe-bar-labels">
+            <span id="probe-label-a">Class A: 50%</span>
+            <span id="probe-label-b">Class B: 50%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. NETWORK ARCHITECTURE & PULSES ================= -->
+      <section class="network-container">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>Synaptic Wiring & Signal Pulses</span>
+          </h2>
+          <span class="panel-tag" id="network-status-tag">Ready: Step 1 (Forward)</span>
+        </div>
+
+        <div class="network-svg-wrapper" id="network-svg-container">
+          <svg id="network-svg" viewBox="0 0 540 380" preserveAspectRatio="xMidYMid meet">
+            <!-- Dynamic definitions for marker arrows, filters & pulse animations -->
+            <defs>
+              <filter id="pulse-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <g id="svg-edges-group"></g>
+            <g id="svg-pulses-group"></g>
+            <g id="svg-nodes-group"></g>
+            <g id="svg-badges-group"></g>
+          </svg>
+        </div>
+
+        <div class="network-legend">
+          <div><span style="font-weight:bold; color:var(--ink);">Solid Edge</span> = Positive weight (+)</div>
+          <div><span style="font-weight:bold; color:var(--ink); border-bottom: 2px dashed var(--ink);">Dashed Edge</span> = Negative weight (−)</div>
+          <div><span style="display:inline-block; width:9px; height:9px; background:var(--accent-ochre); border-radius:50%; vertical-align:middle;"></span> Forward Signal</div>
+          <div><span style="display:inline-block; width:9px; height:9px; background:var(--pulse-back); border:1px solid var(--accent-ochre); border-radius:50%; vertical-align:middle;"></span> Blame Pulse</div>
+        </div>
+
+        <!-- New Feature 1: Mini-Map Feature Gallery ("What each neuron sees") -->
+        <div class="minimap-gallery-box" id="minimap-gallery-box">
+          <div class="minimap-header">
+            <span class="minimap-title">What Each Neuron Sees</span>
+            <span class="minimap-badge">Internal Feature Maps</span>
+          </div>
+          <div class="minimap-layers-container" id="minimap-layers-container">
+            <!-- Dynamically populated rows per hidden layer -->
+          </div>
+          <div class="minimap-footer" id="minimap-footer">
+            <div id="minimap-kid-label" class="minimap-kid-text">Each neuron draws its own simple picture. The output neuron mixes the pictures into the final boundary.</div>
+            <div id="minimap-eq-label" class="minimap-eq-text" style="display:none;"></div>
+          </div>
+        </div>
+
+        <!-- Controls Toolbar (Integrated into Center View) -->
+        <div class="controls-panel">
+          <div class="controls-row-primary">
+            <div class="btn-action-group">
+              <button id="btn-step" class="btn-step has-tooltip" data-tooltip="Advance strictly ONE phase: Forward → Loss → Backward → Update">
+                <span>⚡</span> <span>STEP (Space)</span>
+              </button>
+              <button id="btn-play" class="btn-play has-tooltip" data-tooltip="Run training continuously">
+                <span id="play-icon">▶</span> <span id="play-text">PLAY</span>
+              </button>
+              <button id="btn-reset" class="btn-reset has-tooltip" data-tooltip="Re-randomize weights with Xavier initialization">
+                ↺ Reset
+              </button>
+            </div>
+
+            <!-- Speed Control -->
+            <div class="control-item has-tooltip" data-tooltip="Speed of animation pulses and training pace">
+              <label for="speed-slider">Speed:</label>
+              <input type="range" id="speed-slider" min="1" max="100" value="45">
+              <span id="speed-label" style="font-family:var(--font-mono); font-size:0.75rem;">Normal</span>
+            </div>
+          </div>
+
+          <!-- Architecture & Learning Rate Controls -->
+          <div class="controls-row-secondary">
+            <!-- Learning Rate with explosion guard -->
+            <div class="control-item has-tooltip" data-tooltip="How big a step the hiker takes downhill each update">
+              <label for="lr-slider" id="lr-label-text">Learning Rate (η):</label>
+              <input type="range" id="lr-slider" min="0.01" max="2.5" step="0.01" value="0.25">
+              <span id="lr-val" style="font-family:var(--font-mono); font-weight:600;">0.25</span>
+              <span id="lr-badge" class="lr-badge">Balanced</span>
+            </div>
+
+            <!-- Hidden Layers -->
+            <div class="control-item has-tooltip" data-tooltip="Number of hidden computing layers">
+              <label for="hidden-layers-select">Hidden Layers:</label>
+              <select id="hidden-layers-select">
+                <option value="1">1 Layer</option>
+                <option value="2" selected>2 Layers</option>
+              </select>
+            </div>
+
+            <!-- Neurons Per Layer -->
+            <div class="control-item has-tooltip" data-tooltip="Neurons per hidden layer (1 to 4)">
+              <label for="neurons-select">Neurons/Layer:</label>
+              <select id="neurons-select">
+                <option value="2">2 Neurons</option>
+                <option value="3">3 Neurons</option>
+                <option value="4" selected>4 Neurons</option>
+              </select>
+            </div>
+
+            <!-- Activation Function -->
+            <div class="control-item has-tooltip" data-tooltip="Non-linear activation function used in hidden layers">
+              <label for="act-select">Activation:</label>
+              <select id="act-select">
+                <option value="relu" selected>ReLU</option>
+                <option value="tanh">Tanh</option>
+                <option value="sigmoid">Sigmoid</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. MATH INSPECTOR & LIVE METRICS ================= -->
+      <aside class="right-column">
+        
+        <!-- Live Math Panel -->
+        <div class="math-inspector">
+          <div class="panel-header">
+            <h2 class="panel-title" id="math-panel-title">Live Math & Blame Inspector</h2>
+            <span class="panel-tag" id="math-mode-tag">Kid Mode</span>
+          </div>
+          <div class="math-content" id="math-readout">
+            <!-- Dynamic content populated by JS depending on mode and active step -->
+          </div>
+        </div>
+
+        <!-- Loss & Accuracy Curves -->
+        <div class="curves-box">
+          <div class="panel-header">
+            <h2 class="panel-title">Training Curves</h2>
+            <span class="panel-tag" id="epoch-counter">Epoch: 0</span>
+          </div>
+
+          <div class="curves-canvas-wrapper">
+            <canvas id="curves-canvas" width="310" height="160"></canvas>
+          </div>
+
+          <div class="curves-legend">
+            <div>
+              <span style="display:inline-block; width:10px; height:2px; background:rgba(217, 86, 30, 0.45); vertical-align:middle; margin-right:2px;"></span>
+              <span style="display:inline-block; width:10px; height:2px; background:#D9561E; vertical-align:middle; margin-right:4px;"></span>
+              <span>Loss on all dots: <strong id="stat-loss" class="curve-stat">0.693</strong></span>
+            </div>
+            <div>
+              <span style="display:inline-block; width:12px; height:2px; background:var(--class-b); vertical-align:middle; margin-right:3px;"></span>
+              <span>Accuracy: <strong id="stat-acc" class="curve-stat">50.0%</strong></span>
+            </div>
+          </div>
+
+          <div id="curves-sgd-note" class="curves-note" style="display:none; font-family:var(--font-mono); font-size:0.68rem; color:var(--ink-soft); margin-top:6px; border-top:1px dashed var(--muted-border); padding-top:4px; line-height:1.35;">
+            <em>Note:</em> Single-sample SGD updates cause natural jumpiness in raw loss. Thin solid line displays exponential smoothed trend.
+          </div>
+        </div>
+
+        <!-- Hiker Pedagogy Quick Reference Card -->
+        <div class="panel-box" style="padding: 0.85rem;">
+          <div class="math-step-title" style="margin-bottom:6px;">Pedagogical Dictionary</div>
+          <table style="width:100%; font-size:0.75rem; border-collapse: collapse; font-family:var(--font-mono);">
+            <tr style="border-bottom:1px solid var(--muted-border);">
+              <td style="padding:4px 2px; font-weight:600;">Loss</td>
+              <td id="dict-loss" style="padding:4px 2px; color:var(--ink-soft);">"How wrong am I" score. Low = great!</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--muted-border);">
+              <td style="padding:4px 2px; font-weight:600;">Gradient</td>
+              <td id="dict-grad" style="padding:4px 2px; color:var(--ink-soft);">Which way is steepest downhill.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--muted-border);">
+              <td style="padding:4px 2px; font-weight:600;">Backprop</td>
+              <td id="dict-back" style="padding:4px 2px; color:var(--ink-soft);">Assigning blame for the mistake.</td>
+            </tr>
+            <tr>
+              <td style="padding:4px 2px; font-weight:600;">Learn Rate</td>
+              <td id="dict-lr" style="padding:4px 2px; color:var(--ink-soft);">Size of the downhill step we take.</td>
+            </tr>
+          </table>
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <!-- Guided Intro Walkthrough Dialog (4 to 5 Steps) -->
+  <div class="tour-modal-backdrop" id="tour-backdrop" style="display: none;">
+    <div class="tour-modal-box">
+      <div class="tour-step-badge" id="tour-badge">Step 1 of 5: The Challenge</div>
+      <h3 class="tour-title" id="tour-heading">The Blindfolded Hiker</h3>
+      <div class="tour-body" id="tour-text">
+        Imagine you are dropped onto a foggy mountain blindfolded. Your goal is to reach the lowest valley (minimum mistake score). You cannot see the landscape, but you can feel the slope under your boots and take steps downhill.
+      </div>
+      <div class="tour-actions">
+        <button class="tour-btn" id="tour-prev" style="visibility:hidden;">← Previous</button>
+        <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-text);" id="tour-dots">• ○ ○ ○ ○</span>
+        <button class="tour-btn primary" id="tour-next">Next Step →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: FROM-SCRATCH NEURAL NETWORK, ENGINE & VISUALIZERS
+       ========================================================================== -->
+  <script>
+    'use strict';
+
+    /* ==========================================================================
+       PART 1: PURE MATHEMATICAL NEURAL NETWORK (Decoupled from DOM/Drawing)
+       ========================================================================== */
+
+    /**
+     * Activation functions and their analytic derivatives
+     */
+    const Activations = {
+      relu: {
+        fn: (z) => Math.max(0, z),
+        df: (z, a) => (z > 0 ? 1 : 0),
+        name: 'ReLU'
+      },
+      tanh: {
+        fn: (z) => Math.tanh(z),
+        df: (z, a) => {
+          const t = a !== undefined ? a : Math.tanh(z);
+          return 1 - t * t;
+        },
+        name: 'Tanh'
+      },
+      sigmoid: {
+        fn: (z) => 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z)))),
+        df: (z, a) => {
+          const s = a !== undefined ? a : (1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z)))));
+          return s * (1 - s);
+        },
+        name: 'Sigmoid'
+      }
+    };
+
+    /**
+     * Binary Cross-Entropy Loss
+     * L = -(y * ln(p + eps) + (1 - y) * ln(1 - p + eps))
+     */
+    function bceLoss(p, y) {
+      const eps = 1e-7;
+      const clampedP = Math.max(eps, Math.min(1 - eps, p));
+      return -(y * Math.log(clampedP) + (1 - y) * Math.log(1 - clampedP));
+    }
+
+    /**
+     * Multilayer Perceptron with Xavier/Glorot Initialization
+     */
+    class NeuralNetwork {
+      constructor(layerSizes = [2, 4, 4, 1], hiddenAct = 'relu') {
+        this.layerSizes = layerSizes; // e.g. [2, 4, 4, 1]
+        this.hiddenActName = hiddenAct;
+        this.hiddenAct = Activations[hiddenAct];
+        this.outputAct = Activations.sigmoid; // Output layer is sigmoid for binary classification
+
+        this.weights = []; // weights[l] is 2D array: [out_dim][in_dim]
+        this.biases = [];  // biases[l] is 1D array: [out_dim]
+
+        // Forward and backward cache for single sample inspection & stepping
+        this.cachedA = []; // cachedA[0] = inputs, cachedA[l] = layer activations
+        this.cachedZ = []; // cachedZ[l] = linear sums before activation
+        this.cachedDeltas = []; // error gradients delta[l]
+        this.cachedGradW = [];  // dL/dW[l]
+        this.cachedGradB = [];  // dL/db[l]
+        this.activeSample = null; // {x1, x2, y}
+
+        this.initWeights();
+      }
+
+      /**
+       * Xavier (Glorot) Initialization:
+       * W ~ Uniform(-sqrt(6 / (nin + nout)), sqrt(6 / (nin + nout)))
+       */
+      initWeights() {
+        this.weights = [];
+        this.biases = [];
+
+        for (let l = 0; l < this.layerSizes.length - 1; l++) {
+          const nIn = this.layerSizes[l];
+          const nOut = this.layerSizes[l + 1];
+          const limit = Math.sqrt(6 / (nIn + nOut));
+
+          const layerW = [];
+          for (let j = 0; j < nOut; j++) {
+            const row = [];
+            for (let i = 0; i < nIn; i++) {
+              row.push((Math.random() * 2 - 1) * limit);
+            }
+            layerW.push(row);
+          }
+          this.weights.push(layerW);
+
+          // Biases initialized to small values
+          const layerB = [];
+          for (let j = 0; j < nOut; j++) {
+            layerB.push(this.hiddenActName === 'relu' ? 0.02 : 0.0);
+          }
+          this.biases.push(layerB);
+        }
+      }
+
+      /**
+       * Fast prediction without affecting stepping cache
+       */
+      predict(x1, x2) {
+        let a = [x1, x2];
+        const numLayers = this.weights.length;
+
+        for (let l = 0; l < numLayers; l++) {
+          const W = this.weights[l];
+          const b = this.biases[l];
+          const isOutput = (l === numLayers - 1);
+          const act = isOutput ? this.outputAct : this.hiddenAct;
+
+          const nextA = [];
+          for (let j = 0; j < W.length; j++) {
+            let z = b[j];
+            for (let i = 0; i < a.length; i++) {
+              z += W[j][i] * a[i];
+            }
+            nextA.push(act.fn(z));
+          }
+          a = nextA;
+        }
+        return a[0]; // Output probability p(class B)
+      }
+
+      /**
+       * Compute activation of a specific hidden neuron at coordinate (x1, x2) via partial forward pass.
+       * Decoupled from drawing code and training cache.
+       * @param {number} layerIdx - 1-based hidden layer index (1 .. numHiddenLayers)
+       * @param {number} neuronIdx - Index of neuron in that hidden layer (0 .. layerSizes[layerIdx] - 1)
+       * @param {number} x1 - Feature x1
+       * @param {number} x2 - Feature x2
+       * @returns {number} Activation value
+       */
+      getNeuronActivation(layerIdx, neuronIdx, x1, x2) {
+        let a = [x1, x2];
+        for (let l = 0; l < layerIdx; l++) {
+          const W = this.weights[l];
+          const b = this.biases[l];
+          const isOutput = (l === this.weights.length - 1);
+          const act = isOutput ? this.outputAct : this.hiddenAct;
+
+          const nextA = [];
+          for (let j = 0; j < W.length; j++) {
+            let z = b[j];
+            for (let i = 0; i < a.length; i++) {
+              z += W[j][i] * a[i];
+            }
+            nextA.push(act.fn(z));
+          }
+          a = nextA;
+        }
+        return (a && a[neuronIdx] !== undefined) ? a[neuronIdx] : 0;
+      }
+
+      /**
+       * Forward pass caching step-by-step activations
+       */
+      forwardSample(sample) {
+        this.activeSample = sample;
+        this.cachedA = [[sample.x1, sample.x2]];
+        this.cachedZ = [];
+
+        const numLayers = this.weights.length;
+        for (let l = 0; l < numLayers; l++) {
+          const W = this.weights[l];
+          const b = this.biases[l];
+          const prevA = this.cachedA[l];
+          const isOutput = (l === numLayers - 1);
+          const act = isOutput ? this.outputAct : this.hiddenAct;
+
+          const layerZ = [];
+          const layerA = [];
+
+          for (let j = 0; j < W.length; j++) {
+            let z = b[j];
+            for (let i = 0; i < prevA.length; i++) {
+              z += W[j][i] * prevA[i];
+            }
+            layerZ.push(z);
+            layerA.push(act.fn(z));
+          }
+
+          this.cachedZ.push(layerZ);
+          this.cachedA.push(layerA);
+        }
+
+        const pred = this.cachedA[numLayers][0];
+        const loss = bceLoss(pred, sample.y);
+        return { pred, loss };
+      }
+
+      /**
+       * Backward pass: backpropagate error gradients (delta)
+       * For sigmoid + BCE output: dL/dz_out = pred - y
+       * For hidden layers: delta_l = (W_{l+1}^T * delta_{l+1}) * f'(z_l)
+       */
+      backwardSample() {
+        if (!this.activeSample) return;
+        const numLayers = this.weights.length;
+        const y = this.activeSample.y;
+        const pred = this.cachedA[numLayers][0];
+
+        this.cachedDeltas = new Array(numLayers);
+        this.cachedGradW = new Array(numLayers);
+        this.cachedGradB = new Array(numLayers);
+
+        // 1. Output Layer gradient
+        // Analytic simplification: (pred - y)
+        const outputDelta = [pred - y];
+        this.cachedDeltas[numLayers - 1] = outputDelta;
+
+        // 2. Hidden Layers backwards
+        for (let l = numLayers - 2; l >= 0; l--) {
+          const nextW = this.weights[l + 1];
+          const nextDelta = this.cachedDeltas[l + 1];
+          const currentZ = this.cachedZ[l];
+          const currentA = this.cachedA[l + 1];
+
+          const currentDelta = [];
+          for (let i = 0; i < this.layerSizes[l + 1]; i++) {
+            let sum = 0;
+            for (let j = 0; j < nextDelta.length; j++) {
+              sum += nextW[j][i] * nextDelta[j];
+            }
+            const deriv = this.hiddenAct.df(currentZ[i], currentA[i]);
+            currentDelta.push(sum * deriv);
+          }
+          this.cachedDeltas[l] = currentDelta;
+        }
+
+        // 3. Compute gradients dL/dW and dL/db
+        for (let l = 0; l < numLayers; l++) {
+          const delta = this.cachedDeltas[l];
+          const prevA = this.cachedA[l];
+
+          const gradW = [];
+          const gradB = [];
+
+          for (let j = 0; j < delta.length; j++) {
+            const row = [];
+            for (let i = 0; i < prevA.length; i++) {
+              row.push(delta[j] * prevA[i]);
+            }
+            gradW.push(row);
+            gradB.push(delta[j]);
+          }
+
+          this.cachedGradW[l] = gradW;
+          this.cachedGradB[l] = gradB;
+        }
+      }
+
+      /**
+       * Gradient descent update: W = W - lr * gradW
+       */
+      applyGradients(learningRate) {
+        if (!this.cachedGradW.length) return;
+
+        for (let l = 0; l < this.weights.length; l++) {
+          for (let j = 0; j < this.weights[l].length; j++) {
+            for (let i = 0; i < this.weights[l][j].length; i++) {
+              this.weights[l][j][i] -= learningRate * this.cachedGradW[l][j][i];
+            }
+            this.biases[l][j] -= learningRate * this.cachedGradB[l][j];
+          }
+        }
+      }
+
+      /**
+       * Fast batch evaluation over dataset
+       */
+      evaluate(dataset) {
+        let totalLoss = 0;
+        let correct = 0;
+
+        for (let i = 0; i < dataset.length; i++) {
+          const p = this.predict(dataset[i].x1, dataset[i].x2);
+          totalLoss += bceLoss(p, dataset[i].y);
+          const predictedClass = p >= 0.5 ? 1 : 0;
+          if (predictedClass === dataset[i].y) {
+            correct++;
+          }
+        }
+
+        return {
+          loss: totalLoss / dataset.length,
+          accuracy: (correct / dataset.length) * 100
+        };
+      }
+    }
+
+
+    /* ==========================================================================
+       PART 2: DATASET GENERATORS (Circle, Two Clusters, XOR, Spiral)
+       ========================================================================== */
+
+    const Datasets = {
+      circle: (n = 60) => {
+        const points = [];
+        // Class 0: inner circle
+        for (let i = 0; i < n / 2; i++) {
+          const r = Math.sqrt(Math.random()) * 0.52;
+          const theta = Math.random() * 2 * Math.PI;
+          points.push({ x1: r * Math.cos(theta), x2: r * Math.sin(theta), y: 0 });
+        }
+        // Class 1: outer ring
+        for (let i = 0; i < n / 2; i++) {
+          const r = 0.78 + Math.random() * 0.38;
+          const theta = Math.random() * 2 * Math.PI;
+          points.push({ x1: r * Math.cos(theta), x2: r * Math.sin(theta), y: 1 });
+        }
+        return points;
+      },
+
+      clusters: (n = 60) => {
+        const points = [];
+        // Class 0: cluster lower-left
+        for (let i = 0; i < n / 2; i++) {
+          points.push({
+            x1: -0.55 + (Math.random() + Math.random() - 1) * 0.38,
+            x2: -0.45 + (Math.random() + Math.random() - 1) * 0.38,
+            y: 0
+          });
+        }
+        // Class 1: cluster upper-right
+        for (let i = 0; i < n / 2; i++) {
+          points.push({
+            x1: 0.55 + (Math.random() + Math.random() - 1) * 0.38,
+            x2: 0.45 + (Math.random() + Math.random() - 1) * 0.38,
+            y: 1
+          });
+        }
+        return points;
+      },
+
+      xor: (n = 64) => {
+        const points = [];
+        const centers = [
+          { cx: 0.55, cy: 0.55, y: 1 },
+          { cx: -0.55, cy: 0.55, y: 0 },
+          { cx: -0.55, cy: -0.55, y: 1 },
+          { cx: 0.55, cy: -0.55, y: 0 },
+        ];
+        const countPer = Math.floor(n / 4);
+        centers.forEach(c => {
+          for (let i = 0; i < countPer; i++) {
+            points.push({
+              x1: c.cx + (Math.random() + Math.random() - 1) * 0.32,
+              x2: c.cy + (Math.random() + Math.random() - 1) * 0.32,
+              y: c.y
+            });
+          }
+        });
+        return points;
+      },
+
+      spiral: (n = 60) => {
+        const points = [];
+        const half = Math.floor(n / 2);
+        for (let i = 0; i < half; i++) {
+          const r = (i / half) * 1.05;
+          const theta = (i / half) * 2.8 * Math.PI;
+          points.push({
+            x1: r * Math.cos(theta) + (Math.random() - 0.5) * 0.08,
+            x2: r * Math.sin(theta) + (Math.random() - 0.5) * 0.08,
+            y: 0
+          });
+          points.push({
+            x1: -r * Math.cos(theta) + (Math.random() - 0.5) * 0.08,
+            x2: -r * Math.sin(theta) + (Math.random() - 0.5) * 0.08,
+            y: 1
+          });
+        }
+        return points;
+      }
+    };
+
+    const DatasetDescriptions = {
+      circle: "<strong>Lesson:</strong> Non-linearly separable. A single straight line cannot carve an enclosed boundary. It proves why hidden neurons with non-linear activation are essential.",
+      clusters: "<strong>Lesson:</strong> Linearly separable. Two distinct groups that can easily be divided with a single straight line. A single perceptron can solve this.",
+      xor: "<strong>Lesson:</strong> The famous XOR problem that stalled neural network research in 1969. Requires at least 2 hidden neurons to create intersecting boundary planes.",
+      spiral: "<strong>Lesson:</strong> Complex entangled manifold. Shows how a deep or wide network twists its internal representations to untangle winding curves."
+    };
+
+
+    /* ==========================================================================
+       PART 3: APPLICATION STATE & CONTROLLER
+       ========================================================================== */
+
+    const STATE = {
+      mode: 'kid', // 'kid' | 'student' | 'engineer'
+      currentDatasetKey: 'circle',
+      dataset: [],
+      sampleIndex: 0,
+      
+      // Step state machine: 0: FORWARD, 1: LOSS, 2: BACKWARD, 3: UPDATE
+      phase: 0,
+      
+      isPlaying: false,
+      speedVal: 45, // 1 to 100
+      learningRate: 0.25,
+      hiddenLayers: 2,
+      neuronsPerLayer: 4,
+      activation: 'relu',
+
+      epoch: 0,
+      historyLoss: [],
+      historyAcc: [],
+
+      // Interactive Hover & Inspection
+      hoveredElement: null, // { type: 'node' | 'edge', layer, index, src, dst }
+      lastLoss: 0.693,
+      lastAcc: 50.0,
+      activePred: 0.5,
+
+      // Guided tour step
+      tourStep: 0
+    };
+
+    let nn = null;
+    let animFrameId = null;
+    let pulseAnimStart = null;
+    let pulseProgress = 0; // 0 to 1 for pulse motion between layers
+
+
+    /* ==========================================================================
+       PART 4: 2D SCATTER & DECISION BOUNDARY RENDERER
+       ========================================================================== */
+
+    const dataCanvas = document.getElementById('data-canvas');
+    const dataCtx = dataCanvas.getContext('2d');
+    const COORD_RANGE = 1.25;
+
+    function toScreenX(x, width) {
+      return ((x + COORD_RANGE) / (COORD_RANGE * 2)) * width;
+    }
+    function toScreenY(y, height) {
+      return (1 - (y + COORD_RANGE) / (COORD_RANGE * 2)) * height;
+    }
+    function toMathX(px, width) {
+      return (px / width) * (COORD_RANGE * 2) - COORD_RANGE;
+    }
+    function toMathY(py, height) {
+      return (1 - py / height) * (COORD_RANGE * 2) - COORD_RANGE;
+    }
+
+    /**
+     * Color interpolation on diverging scale:
+     * 0.0 -> Ember Orange #D9561E
+     * 0.5 -> Neutral Midpoint #EDE3CF
+     * 1.0 -> Moss Green #3F6B3A
+     */
+    function getHeatmapColor(p) {
+      const ember = [217, 86, 30];
+      const neutral = [237, 227, 207];
+      const moss = [63, 107, 58];
+
+      let r, g, b;
+      if (p < 0.5) {
+        const t = p / 0.5; // 0 to 1
+        r = Math.round(ember[0] + (neutral[0] - ember[0]) * t);
+        g = Math.round(ember[1] + (neutral[1] - ember[1]) * t);
+        b = Math.round(ember[2] + (neutral[2] - ember[2]) * t);
+      } else {
+        const t = (p - 0.5) / 0.5; // 0 to 1
+        r = Math.round(neutral[0] + (moss[0] - neutral[0]) * t);
+        g = Math.round(neutral[1] + (moss[1] - neutral[1]) * t);
+        b = Math.round(neutral[2] + (moss[2] - neutral[2]) * t);
+      }
+      return `rgb(${r},${g},${b})`;
+    }
+
+    /**
+     * Single-hue sequential ramp for hidden neuron activation mini-maps:
+     * 0.0 -> Heat midpoint #EDE3CF rgb(237, 227, 207)
+     * 0.5 -> Accent ochre  #C9972B rgb(201, 151, 43)
+     * 1.0 -> Dark brown    #3D2612 rgb(61, 38, 18)
+     * Strictly no blue/purple and no class colors (ember/moss).
+     */
+    function getNeuronMapColor(norm) {
+      const clamped = Math.max(0, Math.min(1, norm));
+      let r, g, b;
+      if (clamped <= 0.5) {
+        const t = clamped / 0.5;
+        r = Math.round(237 + (201 - 237) * t);
+        g = Math.round(227 + (151 - 227) * t);
+        b = Math.round(207 + (43 - 207) * t);
+      } else {
+        const t = (clamped - 0.5) / 0.5;
+        r = Math.round(201 + (61 - 201) * t);
+        g = Math.round(151 + (38 - 151) * t);
+        b = Math.round(43 + (18 - 43) * t);
+      }
+      return `rgb(${r},${g},${b})`;
+    }
+
+    /**
+     * Render the 2D Decision Field:
+     * 1. Heatmap grid evaluated via neural network
+     * 2. Dashed 50% decision boundary contour
+     * 3. Class A circles & Class B triangles
+     * 4. Error highlight rings around misclassified points
+     * 5. Active training point highlight
+     */
+    function renderDataField() {
+      const w = dataCanvas.width;
+      const h = dataCanvas.height;
+
+      // 1. Draw Heatmap (resolution 42x42 cells for smooth 60fps performance)
+      const res = 42;
+      const cellW = w / res;
+      const cellH = h / res;
+
+      for (let i = 0; i < res; i++) {
+        for (let j = 0; j < res; j++) {
+          const mx = toMathX((i + 0.5) * cellW, w);
+          const my = toMathY((j + 0.5) * cellH, h);
+          const p = nn.predict(mx, my);
+          dataCtx.fillStyle = getHeatmapColor(p);
+          dataCtx.fillRect(i * cellW, j * cellH, cellW + 0.5, cellH + 0.5);
+        }
+      }
+
+      // 2. Subtle Coordinate Grid Lines
+      dataCtx.strokeStyle = 'rgba(138, 127, 110, 0.45)';
+      dataCtx.lineWidth = 1;
+      dataCtx.beginPath();
+      // X axis (y=0)
+      const zeroY = toScreenY(0, h);
+      dataCtx.moveTo(0, zeroY);
+      dataCtx.lineTo(w, zeroY);
+      // Y axis (x=0)
+      const zeroX = toScreenX(0, w);
+      dataCtx.moveTo(zeroX, 0);
+      dataCtx.lineTo(zeroX, h);
+      dataCtx.stroke();
+
+      // 3. Draw Data Points
+      const currentActive = STATE.dataset[STATE.sampleIndex];
+
+      STATE.dataset.forEach((pt, idx) => {
+        const px = toScreenX(pt.x1, w);
+        const py = toScreenY(pt.x2, h);
+        const pred = nn.predict(pt.x1, pt.x2);
+        const predClass = pred >= 0.5 ? 1 : 0;
+        const isWrong = (predClass !== pt.y);
+        const isActive = (idx === STATE.sampleIndex);
+
+        // If wrong: draw unmistakable error ring
+        if (isWrong) {
+          dataCtx.save();
+          dataCtx.strokeStyle = '#1D1A16';
+          dataCtx.lineWidth = 2.2;
+          dataCtx.setLineDash([3, 2]);
+          dataCtx.beginPath();
+          dataCtx.arc(px, py, 9, 0, Math.PI * 2);
+          dataCtx.stroke();
+          dataCtx.restore();
+        }
+
+        // Active sample highlight: glowing ochre target
+        if (isActive) {
+          dataCtx.save();
+          dataCtx.strokeStyle = '#C9972B';
+          dataCtx.lineWidth = 2.5;
+          dataCtx.beginPath();
+          dataCtx.arc(px, py, 13, 0, Math.PI * 2);
+          dataCtx.stroke();
+          // Crosshairs
+          dataCtx.beginPath();
+          dataCtx.moveTo(px - 16, py); dataCtx.lineTo(px + 16, py);
+          dataCtx.moveTo(px, py - 16); dataCtx.lineTo(px, py + 16);
+          dataCtx.stroke();
+          dataCtx.restore();
+        }
+
+        // Draw shape based on Class
+        dataCtx.strokeStyle = '#1D1A16';
+        dataCtx.lineWidth = 1.2;
+
+        if (pt.y === 0) {
+          // Class A: Ember Orange Circle
+          dataCtx.fillStyle = '#D9561E';
+          dataCtx.beginPath();
+          dataCtx.arc(px, py, 5.5, 0, Math.PI * 2);
+          dataCtx.fill();
+          dataCtx.stroke();
+        } else {
+          // Class B: Deep Moss Green Triangle
+          dataCtx.fillStyle = '#3F6B3A';
+          dataCtx.beginPath();
+          const r = 6.8;
+          dataCtx.moveTo(px, py - r);
+          dataCtx.lineTo(px + r * 0.866, py + r * 0.5);
+          dataCtx.lineTo(px - r * 0.866, py + r * 0.5);
+          dataCtx.closePath();
+          dataCtx.fill();
+          dataCtx.stroke();
+        }
+      });
+    }
+
+    /**
+     * Interactive Click / Hover Probe
+     */
+    dataCanvas.addEventListener('click', (e) => {
+      const rect = dataCanvas.getBoundingClientRect();
+      const clickPx = (e.clientX - rect.left) * (dataCanvas.width / rect.width);
+      const clickPy = (e.clientY - rect.top) * (dataCanvas.height / rect.height);
+      const mx = toMathX(clickPx, dataCanvas.width);
+      const my = toMathY(clickPy, dataCanvas.height);
+
+      // Check if clicked near an existing data point
+      let nearest = null;
+      let minDist = 0.15;
+      STATE.dataset.forEach(pt => {
+        const d = Math.hypot(pt.x1 - mx, pt.y - my);
+        if (d < minDist) {
+          minDist = d;
+          nearest = pt;
+        }
+      });
+
+      updateProbe(mx, my, nearest);
+    });
+
+    function updateProbe(mx, my, nearestPoint) {
+      const p = nn.predict(mx, my);
+      const probA = ((1 - p) * 100).toFixed(1);
+      const probB = (p * 100).toFixed(1);
+
+      const probeCoord = document.getElementById('probe-coord');
+      const probeSentence = document.getElementById('probe-sentence');
+      const probeBarA = document.getElementById('probe-bar-a');
+      const probeBarB = document.getElementById('probe-bar-b');
+      const probeLabelA = document.getElementById('probe-label-a');
+      const probeLabelB = document.getElementById('probe-label-b');
+
+      probeCoord.textContent = `(${mx.toFixed(2)}, ${my.toFixed(2)})`;
+      probeBarA.style.width = `${probA}%`;
+      probeBarB.style.width = `${probB}%`;
+      probeLabelA.textContent = `Class A: ${probA}%`;
+      probeLabelB.textContent = `Class B: ${probB}%`;
+
+      const predictedClass = p >= 0.5 ? 'Class B (Moss)' : 'Class A (Ember)';
+      const winningProb = p >= 0.5 ? probB : probA;
+
+      if (nearestPoint) {
+        const trueClass = nearestPoint.y === 1 ? 'Class B (Moss)' : 'Class A (Ember)';
+        const isCorrect = (nearestPoint.y === (p >= 0.5 ? 1 : 0));
+        const verdict = isCorrect ? '✅ and it is RIGHT!' : '❌ and it is WRONG!';
+
+        if (STATE.mode === 'kid') {
+          probeSentence.innerHTML = `The network is <strong>${winningProb}% sure</strong> this dot is <strong>${predictedClass}</strong>, ${verdict}`;
+        } else if (STATE.mode === 'student') {
+          probeSentence.innerHTML = `Sample: Target=${trueClass} | Prediction: P(B)=${(p).toFixed(3)} → ${predictedClass}. <strong>${verdict}</strong>`;
+        } else {
+          const sampleLoss = bceLoss(p, nearestPoint.y).toFixed(4);
+          probeSentence.innerHTML = `Input x=[${mx.toFixed(2)}, ${my.toFixed(2)}], y=${nearestPoint.y}. ŷ=${p.toFixed(4)}. BCE Loss=${sampleLoss}. ${verdict}`;
+        }
+      } else {
+        if (STATE.mode === 'kid') {
+          probeSentence.innerHTML = `At this empty spot, the network leans towards <strong>${predictedClass}</strong> with <strong>${winningProb}% confidence</strong>.`;
+        } else {
+          probeSentence.innerHTML = `Field probe at x₁=${mx.toFixed(2)}, x₂=${my.toFixed(2)}: Decision boundary output ŷ=${p.toFixed(4)} (${predictedClass}).`;
+        }
+      }
+    }
+
+
+    /* ==========================================================================
+       PART 5: SVG NETWORK DIAGRAM & PULSE ANIMATION
+       ========================================================================== */
+
+    const networkSvg = document.getElementById('network-svg');
+    const svgEdgesGroup = document.getElementById('svg-edges-group');
+    const svgPulsesGroup = document.getElementById('svg-pulses-group');
+    const svgNodesGroup = document.getElementById('svg-nodes-group');
+    const svgBadgesGroup = document.getElementById('svg-badges-group');
+
+    // Layout configuration for nodes
+    let nodeCoordinates = []; // [layer][nodeIdx] = { x, y }
+
+    function computeNodePositions() {
+      nodeCoordinates = [];
+      const svgW = 540;
+      const svgH = 380;
+      const numLayers = nn.layerSizes.length;
+      const layerSpacing = (svgW - 100) / (numLayers - 1);
+
+      for (let l = 0; l < numLayers; l++) {
+        const count = nn.layerSizes[l];
+        const layerX = 50 + l * layerSpacing;
+        const layerNodes = [];
+
+        // Vertical spacing
+        const verticalSpacing = Math.min(65, (svgH - 90) / Math.max(1, count - 1));
+        const totalHeight = (count - 1) * verticalSpacing;
+        const startY = (svgH - totalHeight) / 2;
+
+        for (let j = 0; j < count; j++) {
+          const y = (count === 1) ? svgH / 2 : startY + j * verticalSpacing;
+          layerNodes.push({ x: layerX, y });
+        }
+        nodeCoordinates.push(layerNodes);
+      }
+    }
+
+    /**
+     * Render the static architecture: connections and neurons
+     */
+    function renderNetworkDiagram() {
+      computeNodePositions();
+
+      svgEdgesGroup.innerHTML = '';
+      svgNodesGroup.innerHTML = '';
+      svgBadgesGroup.innerHTML = '';
+
+      const numLayers = nn.layerSizes.length;
+
+      // 1. Draw Edges
+      for (let l = 0; l < numLayers - 1; l++) {
+        const fromNodes = nodeCoordinates[l];
+        const toNodes = nodeCoordinates[l + 1];
+        const W = nn.weights[l];
+
+        for (let j = 0; j < toNodes.length; j++) {
+          for (let i = 0; i < fromNodes.length; i++) {
+            const wVal = W[j][i];
+            const p1 = fromNodes[i];
+            const p2 = toNodes[j];
+
+            // Edge thickness based on magnitude
+            const thickness = Math.max(1.0, Math.min(6.5, Math.abs(wVal) * 1.9));
+            // Solid for positive, dashed for negative
+            const dashArray = wVal < 0 ? '4,3' : 'none';
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', p1.x);
+            line.setAttribute('y1', p1.y);
+            line.setAttribute('x2', p2.x);
+            line.setAttribute('y2', p2.y);
+            line.setAttribute('stroke', '#1D1A16');
+            line.setAttribute('stroke-width', thickness);
+            line.setAttribute('stroke-dasharray', dashArray);
+            line.setAttribute('opacity', Math.max(0.25, Math.min(0.9, Math.abs(wVal) * 0.75)));
+            line.setAttribute('data-l', l);
+            line.setAttribute('data-src', i);
+            line.setAttribute('data-dst', j);
+            line.style.cursor = 'pointer';
+
+            // Hover inspection on connection
+            line.addEventListener('mouseenter', () => {
+              STATE.hoveredElement = { type: 'edge', l, i, j, w: wVal };
+              updateMathInspector();
+            });
+            line.addEventListener('mouseleave', () => {
+              STATE.hoveredElement = null;
+              updateMathInspector();
+            });
+
+            svgEdgesGroup.appendChild(line);
+          }
+        }
+      }
+
+      // 2. Draw Neurons
+      for (let l = 0; l < numLayers; l++) {
+        const nodes = nodeCoordinates[l];
+        const isInput = (l === 0);
+        const isOutput = (l === numLayers - 1);
+
+        for (let j = 0; j < nodes.length; j++) {
+          const pt = nodes[j];
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+          g.id = `svg-node-${l}-${j}`;
+          g.style.cursor = 'pointer';
+
+          // Outer neuron ring
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', 17);
+          circle.setAttribute('stroke', '#1D1A16');
+          circle.setAttribute('stroke-width', 2);
+          
+          // Activation fill
+          let actVal = 0;
+          if (nn.cachedA.length > l && nn.cachedA[l]) {
+            actVal = nn.cachedA[l][j] || 0;
+          }
+          
+          // Fill brightness based on activation level
+          circle.setAttribute('fill', '#F7F1E5');
+          g.appendChild(circle);
+
+          // Inner fill circle representing activation
+          const innerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          innerCircle.setAttribute('r', 13);
+          if (isOutput) {
+            innerCircle.setAttribute('fill', getHeatmapColor(actVal));
+          } else if (isInput) {
+            innerCircle.setAttribute('fill', actVal > 0 ? '#EAE0CF' : '#F1E9DA');
+          } else {
+            // Hidden activations: ochre/paper glow
+            const normA = Math.max(0, Math.min(1, actVal));
+            innerCircle.setAttribute('fill', `rgba(201, 151, 43, ${0.15 + normA * 0.75})`);
+          }
+          g.appendChild(innerCircle);
+
+          // Neuron Text / Label
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('dominant-baseline', 'central');
+          text.setAttribute('font-family', 'var(--font-mono)');
+          text.setAttribute('font-size', '10px');
+          text.setAttribute('font-weight', '600');
+          text.setAttribute('fill', '#1D1A16');
+
+          if (isInput) {
+            text.textContent = (j === 0 ? 'x₁' : 'x₂');
+          } else if (isOutput) {
+            text.textContent = 'ŷ';
+          } else {
+            if (STATE.mode === 'kid') {
+              text.textContent = `H${l}.${j+1}`;
+            } else {
+              text.textContent = actVal.toFixed(1);
+            }
+          }
+          g.appendChild(text);
+
+          // Layer title top label
+          if (j === 0) {
+            const layerLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            layerLabel.setAttribute('x', 0);
+            layerLabel.setAttribute('y', -26);
+            layerLabel.setAttribute('text-anchor', 'middle');
+            layerLabel.setAttribute('font-family', 'var(--font-sans)');
+            layerLabel.setAttribute('font-size', '11px');
+            layerLabel.setAttribute('font-weight', '600');
+            layerLabel.setAttribute('fill', '#6A6050');
+            
+            if (isInput) layerLabel.textContent = 'Input';
+            else if (isOutput) layerLabel.textContent = 'Output';
+            else layerLabel.textContent = `Hidden ${l}`;
+            g.appendChild(layerLabel);
+          }
+
+          // Hover handler for node
+          g.addEventListener('mouseenter', () => {
+            STATE.hoveredElement = { type: 'node', l, j, act: actVal };
+            updateMathInspector();
+            highlightMiniMap(l, j, true);
+          });
+          g.addEventListener('mouseleave', () => {
+            STATE.hoveredElement = null;
+            updateMathInspector();
+            highlightMiniMap(l, j, false);
+          });
+
+          svgNodesGroup.appendChild(g);
+        }
+      }
+    }
+
+    /**
+     * Render Pulses during Forward & Backward Passes
+     */
+    function renderPulses() {
+      svgPulsesGroup.innerHTML = '';
+      if (nodeCoordinates.length === 0) return;
+
+      const numLayers = nn.layerSizes.length;
+
+      // 1. FORWARD PASS PULSES: Ochre beads traveling Left -> Right
+      if (STATE.phase === 0) {
+        for (let l = 0; l < numLayers - 1; l++) {
+          const fromNodes = nodeCoordinates[l];
+          const toNodes = nodeCoordinates[l + 1];
+
+          for (let i = 0; i < fromNodes.length; i++) {
+            for (let j = 0; j < toNodes.length; j++) {
+              const p1 = fromNodes[i];
+              const p2 = toNodes[j];
+
+              // Interpolate pulse position based on pulseProgress
+              const cx = p1.x + (p2.x - p1.x) * pulseProgress;
+              const cy = p1.y + (p2.y - p1.y) * pulseProgress;
+
+              const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              circle.setAttribute('cx', cx);
+              circle.setAttribute('cy', cy);
+              circle.setAttribute('r', 4.5);
+              circle.setAttribute('fill', '#C9972B');
+              circle.setAttribute('stroke', '#1D1A16');
+              circle.setAttribute('stroke-width', 1.5);
+              svgPulsesGroup.appendChild(circle);
+            }
+          }
+        }
+      }
+
+      // 2. BACKWARD PASS PULSES: Ink beads with ochre outline traveling Right -> Left
+      else if (STATE.phase === 2) {
+        for (let l = numLayers - 2; l >= 0; l--) {
+          const fromNodes = nodeCoordinates[l + 1]; // starting from right
+          const toNodes = nodeCoordinates[l];       // moving to left
+
+          for (let j = 0; j < fromNodes.length; j++) {
+            for (let i = 0; i < toNodes.length; i++) {
+              const p1 = fromNodes[j];
+              const p2 = toNodes[i];
+
+              // Interpolate backwards
+              const cx = p1.x + (p2.x - p1.x) * pulseProgress;
+              const cy = p1.y + (p2.y - p1.y) * pulseProgress;
+
+              const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              circle.setAttribute('cx', cx);
+              circle.setAttribute('cy', cy);
+              circle.setAttribute('r', 5.0);
+              circle.setAttribute('fill', '#1D1A16');
+              circle.setAttribute('stroke', '#C9972B');
+              circle.setAttribute('stroke-width', 2.0);
+              svgPulsesGroup.appendChild(circle);
+            }
+          }
+        }
+
+        // Fix 1: Collision-free, readable blame tag badges offset above each layer transition in Kid mode
+        if (STATE.mode === 'kid') {
+          for (let l = numLayers - 2; l >= 0; l--) {
+            const pRight = nodeCoordinates[l + 1][0];
+            const pLeft = nodeCoordinates[l][0];
+            const midX = (pRight.x + pLeft.x) / 2;
+            const tagY = 28; // Elevated in top margin above layer labels (y>=66) and nodes
+
+            const tagG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            tagG.setAttribute('transform', `translate(${midX}, ${tagY})`);
+
+            const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            bgRect.setAttribute('x', -54);
+            bgRect.setAttribute('y', -10);
+            bgRect.setAttribute('width', 108);
+            bgRect.setAttribute('height', 20);
+            bgRect.setAttribute('rx', 4);
+            bgRect.setAttribute('fill', '#EDE3CF');
+            bgRect.setAttribute('stroke', '#1D1A16');
+            bgRect.setAttribute('stroke-width', '1.2');
+            tagG.appendChild(bgRect);
+
+            const tagText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            tagText.setAttribute('text-anchor', 'middle');
+            tagText.setAttribute('dominant-baseline', 'central');
+            tagText.setAttribute('font-family', 'var(--font-mono)');
+            tagText.setAttribute('font-size', '9px');
+            tagText.setAttribute('font-weight', '700');
+            tagText.setAttribute('fill', '#1D1A16');
+            tagText.textContent = '← who is to blame?';
+            tagG.appendChild(tagText);
+
+            svgPulsesGroup.appendChild(tagG);
+          }
+        }
+      }
+    }
+
+    /* ==========================================================================
+       NEW FEATURE 1: MINI-MAPS PER HIDDEN NEURON ("What each neuron sees")
+       ========================================================================== */
+
+    /**
+     * Build gallery DOM cards for each hidden neuron: one row per hidden layer
+     */
+    function initMiniMapGallery() {
+      const container = document.getElementById('minimap-layers-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const numLayers = nn.layerSizes.length;
+      // Hidden layers are l = 1 .. numLayers - 2
+      for (let l = 1; l < numLayers - 1; l++) {
+        const numNeurons = nn.layerSizes[l];
+        const row = document.createElement('div');
+        row.className = 'minimap-layer-row';
+
+        const title = document.createElement('div');
+        title.className = 'minimap-layer-title';
+        title.textContent = `Layer ${l}:`;
+        row.appendChild(title);
+
+        const cardsGroup = document.createElement('div');
+        cardsGroup.className = 'minimap-cards-group';
+
+        for (let j = 0; j < numNeurons; j++) {
+          const card = document.createElement('div');
+          card.className = 'minimap-card';
+          card.id = `minimap-card-${l}-${j}`;
+          card.setAttribute('data-layer', l);
+          card.setAttribute('data-neuron', j);
+
+          const tag = document.createElement('span');
+          tag.className = 'minimap-card-tag';
+          tag.textContent = `H${l}.${j + 1}`;
+          card.appendChild(tag);
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'minimap-canvas';
+          canvas.id = `minimap-canvas-${l}-${j}`;
+          canvas.width = 60;
+          canvas.height = 60;
+          card.appendChild(canvas);
+
+          card.addEventListener('mouseenter', () => highlightNeuronAndMiniMap(l, j, true));
+          card.addEventListener('mouseleave', () => highlightNeuronAndMiniMap(l, j, false));
+
+          cardsGroup.appendChild(card);
+        }
+
+        row.appendChild(cardsGroup);
+        container.appendChild(row);
+      }
+    }
+
+    /**
+     * Render the mini-map activation images across 24x24 sampled data-field grid.
+     * Uses single-hue sequential ramp from heat-mid (#EDE3CF) to ochre (#C9972B) to dark brown (#3D2612).
+     */
+    function renderMiniMaps() {
+      const numLayers = nn.layerSizes.length;
+      const res = 24;
+      const w = 60;
+      const h = 60;
+      const cellW = w / res;
+      const cellH = h / res;
+
+      for (let l = 1; l < numLayers - 1; l++) {
+        const numNeurons = nn.layerSizes[l];
+        for (let j = 0; j < numNeurons; j++) {
+          const canvas = document.getElementById(`minimap-canvas-${l}-${j}`);
+          if (!canvas) continue;
+          const ctx = canvas.getContext('2d');
+
+          // Precompute grid activations
+          const grid = new Float32Array(res * res);
+          let maxVal = 0.5;
+          for (let gy = 0; gy < res; gy++) {
+            const my = toMathY((gy + 0.5) * (dataCanvas.height / res), dataCanvas.height);
+            for (let gx = 0; gx < res; gx++) {
+              const mx = toMathX((gx + 0.5) * (dataCanvas.width / res), dataCanvas.width);
+              const val = nn.getNeuronActivation(l, j, mx, my);
+              grid[gy * res + gx] = val;
+              if (val > maxVal) maxVal = val;
+            }
+          }
+
+          // Render cells with single-hue sequential ramp
+          for (let gy = 0; gy < res; gy++) {
+            for (let gx = 0; gx < res; gx++) {
+              const act = grid[gy * res + gx];
+              let norm = 0;
+              if (nn.hiddenActName === 'sigmoid') {
+                norm = Math.max(0, Math.min(1, act));
+              } else if (nn.hiddenActName === 'tanh') {
+                norm = Math.max(0, Math.min(1, (act + 1) / 2));
+              } else { // relu
+                norm = Math.max(0, Math.min(1, act / Math.max(1.0, maxVal)));
+              }
+              ctx.fillStyle = getNeuronMapColor(norm);
+              ctx.fillRect(gx * cellW, gy * cellH, cellW + 0.5, cellH + 0.5);
+            }
+          }
+        }
+      }
+    }
+
+    /**
+     * Highlight a mini-map when hovering the corresponding neuron in the SVG network diagram
+     */
+    function highlightMiniMap(l, j, isHover) {
+      if (l < 1 || l >= nn.layerSizes.length - 1) return;
+      const card = document.getElementById(`minimap-card-${l}-${j}`);
+      const eqLabel = document.getElementById('minimap-eq-label');
+
+      if (isHover) {
+        if (card) card.classList.add('active-hover');
+        if (eqLabel && STATE.mode !== 'kid') {
+          const W = nn.weights[l - 1][j];
+          const b = nn.biases[l - 1][j];
+          let eqStr = '';
+          if (l === 1) {
+            eqStr = `<strong>H${l}.${j + 1} Equation:</strong> z = (${W[0] >= 0 ? '+' : ''}${W[0].toFixed(2)} · x₁) + (${W[1] >= 0 ? '+' : ''}${W[1].toFixed(2)} · x₂) + (${b >= 0 ? '+' : ''}${b.toFixed(2)}) &nbsp;→&nbsp; a = <strong>${nn.hiddenActName}</strong>(z)`;
+          } else {
+            const inputs = W.map((w, idx) => `(${w >= 0 ? '+' : ''}${w.toFixed(2)}·H${l - 1}.${idx + 1})`).join(' + ');
+            eqStr = `<strong>H${l}.${j + 1} Equation:</strong> z = ${inputs} + (${b >= 0 ? '+' : ''}${b.toFixed(2)}) &nbsp;→&nbsp; a = <strong>${nn.hiddenActName}</strong>(z)`;
+          }
+          if (STATE.mode === 'engineer') {
+            let actVal = 0;
+            if (nn.cachedA.length > l && nn.cachedA[l]) actVal = nn.cachedA[l][j] || 0;
+            const zVal = (nn.cachedZ[l - 1] && nn.cachedZ[l - 1][j] !== undefined) ? nn.cachedZ[l - 1][j] : 0;
+            eqStr += ` &nbsp;|&nbsp; Local f'(z) = ${nn.hiddenAct.df(zVal, actVal).toFixed(3)}`;
+          }
+          eqLabel.innerHTML = eqStr;
+        }
+      } else {
+        if (card) card.classList.remove('active-hover');
+        if (eqLabel && STATE.mode !== 'kid') {
+          eqLabel.innerHTML = '<em>Hover a neuron mini-map to inspect its linear projection plane and activation equation.</em>';
+        }
+      }
+    }
+
+    /**
+     * Interactivity when hovering a mini-map in the gallery: highlights neuron in diagram and updates equation
+     */
+    function highlightNeuronAndMiniMap(l, j, isHover) {
+      const card = document.getElementById(`minimap-card-${l}-${j}`);
+      const svgNode = document.getElementById(`svg-node-${l}-${j}`);
+      const eqLabel = document.getElementById('minimap-eq-label');
+
+      if (isHover) {
+        if (card) card.classList.add('active-hover');
+        if (svgNode) {
+          const outerCircle = svgNode.querySelector('circle');
+          if (outerCircle) {
+            outerCircle.setAttribute('stroke', '#C9972B');
+            outerCircle.setAttribute('stroke-width', '3.5');
+          }
+        }
+
+        let actVal = 0;
+        if (nn.cachedA.length > l && nn.cachedA[l]) {
+          actVal = nn.cachedA[l][j] || 0;
+        }
+        STATE.hoveredElement = { type: 'node', l, j, act: actVal };
+        updateMathInspector();
+
+        if (eqLabel && STATE.mode !== 'kid') {
+          const W = nn.weights[l - 1][j];
+          const b = nn.biases[l - 1][j];
+          let eqStr = '';
+          if (l === 1) {
+            eqStr = `<strong>H${l}.${j + 1} Equation:</strong> z = (${W[0] >= 0 ? '+' : ''}${W[0].toFixed(2)} · x₁) + (${W[1] >= 0 ? '+' : ''}${W[1].toFixed(2)} · x₂) + (${b >= 0 ? '+' : ''}${b.toFixed(2)}) &nbsp;→&nbsp; a = <strong>${nn.hiddenActName}</strong>(z)`;
+          } else {
+            const inputs = W.map((w, idx) => `(${w >= 0 ? '+' : ''}${w.toFixed(2)}·H${l - 1}.${idx + 1})`).join(' + ');
+            eqStr = `<strong>H${l}.${j + 1} Equation:</strong> z = ${inputs} + (${b >= 0 ? '+' : ''}${b.toFixed(2)}) &nbsp;→&nbsp; a = <strong>${nn.hiddenActName}</strong>(z)`;
+          }
+          if (STATE.mode === 'engineer') {
+            let actValCached = 0;
+            if (nn.cachedA.length > l && nn.cachedA[l]) actValCached = nn.cachedA[l][j] || 0;
+            const zVal = (nn.cachedZ[l - 1] && nn.cachedZ[l - 1][j] !== undefined) ? nn.cachedZ[l - 1][j] : 0;
+            eqStr += ` &nbsp;|&nbsp; Local f'(z) = ${nn.hiddenAct.df(zVal, actValCached).toFixed(3)}`;
+          }
+          eqLabel.innerHTML = eqStr;
+        }
+      } else {
+        if (card) card.classList.remove('active-hover');
+        if (svgNode) {
+          const outerCircle = svgNode.querySelector('circle');
+          if (outerCircle) {
+            outerCircle.setAttribute('stroke', '#1D1A16');
+            outerCircle.setAttribute('stroke-width', '2');
+          }
+        }
+        STATE.hoveredElement = null;
+        updateMathInspector();
+
+        if (eqLabel && STATE.mode !== 'kid') {
+          eqLabel.innerHTML = '<em>Hover a neuron mini-map to inspect its linear projection plane and activation equation.</em>';
+        }
+      }
+    }
+
+
+    /* ==========================================================================
+       PART 6: LIVE MATH & INSPECTOR PANEL (Kid / Student / Engineer)
+       ========================================================================== */
+
+    const mathReadout = document.getElementById('math-readout');
+    const mathModeTag = document.getElementById('math-mode-tag');
+
+    function updateMathInspector() {
+      mathModeTag.textContent = `${STATE.mode.toUpperCase()} MODE`;
+
+      const sample = STATE.dataset[STATE.sampleIndex];
+      const targetClass = sample ? (sample.y === 0 ? 'Class A (Ember)' : 'Class B (Moss)') : 'N/A';
+      const lastPred = STATE.activePred;
+      const lastL = STATE.lastLoss;
+
+      // 1. IF HOVERING A CONNECTION EDGE
+      if (STATE.hoveredElement && STATE.hoveredElement.type === 'edge') {
+        const { l, i, j } = STATE.hoveredElement;
+        const wOld = nn.weights[l][j][i];
+        const inA = (nn.cachedA[l] && nn.cachedA[l][i] !== undefined) ? nn.cachedA[l][i] : 0;
+        const delta = (nn.cachedDeltas[l] && nn.cachedDeltas[l][j] !== undefined) ? nn.cachedDeltas[l][j] : 0;
+        const grad = inA * delta;
+        const wNew = wOld - STATE.learningRate * grad;
+
+        if (STATE.mode === 'kid') {
+          const strength = Math.abs(wOld) > 1.2 ? 'Very Strong' : Math.abs(wOld) > 0.5 ? 'Moderate' : 'Gentle';
+          const direction = wOld >= 0 ? 'Excitatory (turns UP volume)' : 'Inhibitory (turns DOWN volume)';
+          mathReadout.innerHTML = `
+            <div class="math-step-title">Connection Knob (Layer ${l} → ${l+1})</div>
+            <div>• <strong>Current Dial Setting:</strong> ${wOld.toFixed(2)} (${strength})</div>
+            <div>• <strong>Role:</strong> ${direction}</div>
+            <div>• <strong>Blame Signal Passing:</strong> ${delta !== 0 ? (delta > 0 ? 'Pushed too high' : 'Pushed too low') : 'Neutral'}</div>
+            <div class="math-gradient-rule">
+              • <strong>Hiker's Adjustment:</strong> Dial nudged from <strong>${wOld.toFixed(2)}</strong> → <span class="math-highlight">${wNew.toFixed(2)}</span>
+            </div>
+          `;
+        } else if (STATE.mode === 'student') {
+          mathReadout.innerHTML = `
+            <div class="math-step-title">Synaptic Weight Inspection (w[${l}][${j}][${i}])</div>
+            <div>• Source Activation: <code>a = ${inA.toFixed(3)}</code></div>
+            <div>• Current Weight: <code>w = ${wOld.toFixed(3)}</code></div>
+            <div>• Downstream Error Signal: <code>δ = ${delta.toFixed(4)}</code></div>
+            <div>• Weight Gradient: <code>∂L/∂w = a × δ = ${grad.toFixed(4)}</code></div>
+            <div class="math-gradient-rule">
+              • <strong>Weight Update:</strong> <code>w_new = w - (η × ∂L/∂w)</code><br>
+              <code>${wOld.toFixed(3)} - (${STATE.learningRate} × ${grad.toFixed(4)}) = </code><span class="math-highlight">${wNew.toFixed(3)}</span>
+            </div>
+          `;
+        } else { // ENGINEER MODE
+          mathReadout.innerHTML = `
+            <div class="math-step-title">Differential Calculus: Weight Parameter ∂L/∂W</div>
+            <div>w_{${j}${i}}^{[${l}]}: Current = <code>${wOld.toFixed(5)}</code></div>
+            <div>Chain Rule: <code>\\frac{\\partial L}{\\partial w_{${j}${i}}} = \\frac{\\partial L}{\\partial z_{${j}}^{[${l+1}]}} \\cdot \\frac{\\partial z_{${j}}^{[${l+1}]}}{\\partial w_{${j}${i}}} = \\delta_{${j}}^{[${l+1}]} \\cdot a_{${i}}^{[${l}]}</code></div>
+            <div>Evaluation: <code>(${delta.toFixed(5)}) \\times (${inA.toFixed(5)}) = ${grad.toFixed(5)}</code></div>
+            <div class="math-gradient-rule">
+              <strong>Gradient Descent Step:</strong><br>
+              <code>W^{[${l}]} \\leftarrow W^{[${l}]} - \\eta \\cdot \\nabla_{W} L</code><br>
+              <code>${wOld.toFixed(5)} - (${STATE.learningRate} \\times ${grad.toFixed(5)}) = </code><span class="math-highlight">${wNew.toFixed(5)}</span>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      // 2. IF HOVERING A NEURON NODE
+      if (STATE.hoveredElement && STATE.hoveredElement.type === 'node') {
+        const { l, j, act } = STATE.hoveredElement;
+        const z = (nn.cachedZ[l-1] && nn.cachedZ[l-1][j] !== undefined) ? nn.cachedZ[l-1][j] : 0;
+        const b = (nn.biases[l-1] && nn.biases[l-1][j] !== undefined) ? nn.biases[l-1][j] : 0;
+        const delta = (nn.cachedDeltas[l-1] && nn.cachedDeltas[l-1][j] !== undefined) ? nn.cachedDeltas[l-1][j] : 0;
+
+        if (STATE.mode === 'kid') {
+          const excitement = act > 0.6 ? 'Fired Up 🔥' : act > 0.1 ? 'Mildly Active' : 'Quiet / Asleep 💤';
+          mathReadout.innerHTML = `
+            <div class="math-step-title">Neuron Node (Layer ${l}, #${j+1})</div>
+            <div>• <strong>Status:</strong> ${excitement} (Score: ${act.toFixed(2)})</div>
+            <div>• <strong>What it does:</strong> Adds up all incoming whispering dials and decides whether to shout forward!</div>
+            <div>• <strong>Blame Received:</strong> ${delta !== 0 ? Math.abs(delta).toFixed(3) : 'Zero error'}</div>
+          `;
+        } else if (STATE.mode === 'student') {
+          mathReadout.innerHTML = `
+            <div class="math-step-title">Neuron Unit (Layer ${l}, Unit ${j+1})</div>
+            <div>• Bias term: <code>b = ${b.toFixed(3)}</code></div>
+            <div>• Pre-activation Sum: <code>z = Σ(w_i × a_i) + b = ${z.toFixed(3)}</code></div>
+            <div>• Activation: <code>a = ${nn.hiddenActName}(${z.toFixed(3)}) = ${act.toFixed(3)}</code></div>
+            <div>• Backprop Error (Delta): <code>δ = ${delta.toFixed(4)}</code></div>
+          `;
+        } else {
+          mathReadout.innerHTML = `
+            <div class="math-step-title">Unit State Vector & Local Jacobian</div>
+            <div>Linear Pre-activation: <code>z_{${j+1}}^{[${l}]} = \\mathbf{w}_{${j+1}}^{T}\\mathbf{a}^{[${l-1}]} + b_{${j+1}} = ${z.toFixed(4)}</code></div>
+            <div>Non-linear Map: <code>a = f(z) = ${act.toFixed(4)}</code> | <code>f'(z) = ${nn.hiddenAct.df(z, act).toFixed(4)}</code></div>
+            <div>Sensitivity (Delta): <code>\\delta_{${j+1}}^{[${l}]} = \\frac{\\partial L}{\\partial z_{${j+1}}^{[${l}]}} = ${delta.toFixed(5)}</code></div>
+            <div>Bias Gradient: <code>\\frac{\\partial L}{\\partial b_{${j+1}}} = \\delta = ${delta.toFixed(5)}</code></div>
+          `;
+        }
+        return;
+      }
+
+      // 3. DEFAULT: ACTIVE PHASE & CYCLE MATH
+      const phaseNames = {
+        0: 'Phase 1: Forward Pass (Signal Flow)',
+        1: 'Phase 2: Loss Computation (The Error Slope)',
+        2: 'Phase 3: Backpropagation (Who is to Blame)',
+        3: 'Phase 4: Gradient Update (Taking the Step)'
+      };
+
+      if (STATE.mode === 'kid') {
+        const hikerNotes = [
+          "Signals travel left to right! Each neuron listens to its dials and passes excitement forward to make a guess.",
+          `The network made its guess! It guessed <strong>${(lastPred * 100).toFixed(0)}% Class B</strong>. True answer was <strong>${targetClass}</strong>. This dot's loss score = <strong>${lastL.toFixed(2)}</strong>. (Lower is better!)`,
+          "Ink pulses travel backwards from output to input! Each connection is questioned: 'Did you make this mistake worse?'",
+          `Every dial takes a step proportional to the step slider (η=${STATE.learningRate}). The decision boundary shifts!`
+        ];
+
+        mathReadout.innerHTML = `
+          <div class="math-step-title">${phaseNames[STATE.phase]}</div>
+          <div style="margin-top:4px;">${hikerNotes[STATE.phase]}</div>
+          <div class="math-gradient-rule">
+            • <strong>Current Target:</strong> ${targetClass}<br>
+            • <strong>This dot's loss:</strong> <span class="math-highlight">${lastL.toFixed(3)}</span> (Mistake score for this dot; see "Loss on all dots" in curves below)
+          </div>
+        `;
+      } else if (STATE.mode === 'student') {
+        mathReadout.innerHTML = `
+          <div class="math-step-title">${phaseNames[STATE.phase]}</div>
+          <div>• Active Point: <code>x₁ = ${sample ? sample.x1.toFixed(3) : 0}, x₂ = ${sample ? sample.x2.toFixed(3) : 0}</code></div>
+          <div>• Target: <code>y = ${sample ? sample.y : 0} (${targetClass})</code></div>
+          <div>• Output Probability: <code>ŷ = ${lastPred.toFixed(4)}</code></div>
+          <div>• This dot's loss (Binary Cross-Entropy): <code>L = -(y·ln(ŷ) + (1-y)·ln(1-ŷ)) = ${lastL.toFixed(4)}</code> (vs. "Loss on all dots" in curves)</div>
+          <div class="math-gradient-rule">
+            • Output error signal: <code>δ_out = ŷ - y = ${(lastPred - (sample ? sample.y : 0)).toFixed(4)}</code>
+          </div>
+        `;
+      } else { // ENGINEER MODE
+        const yVal = sample ? sample.y : 0;
+        const dOut = (lastPred - yVal).toFixed(4);
+        mathReadout.innerHTML = `
+          <div class="math-step-title">${phaseNames[STATE.phase]}</div>
+          <div>\\mathbf{x} = [${sample ? sample.x1.toFixed(3) : 0}, ${sample ? sample.x2.toFixed(3) : 0}]^T, y \\in \\{0, 1\\} = ${yVal}</div>
+          <div>This dot's loss: <code>L(\\theta) = -[y\\ln(\\hat{y}) + (1-y)\\ln(1-\\hat{y})] = ${lastL.toFixed(5)}</code></div>
+          <div>Exact Residual: <code>\\delta^{[L]} = \\frac{\\partial L}{\\partial z^{[L]}} = \\hat{y} - y = ${dOut}</code></div>
+          <div>Hidden Error Recurrence: <code>\\boldsymbol{\\delta}^{[l]} = ((\\mathbf{W}^{[l+1]})^T \\boldsymbol{\\delta}^{[l+1]}) \\odot f'(\\mathbf{z}^{[l]})</code></div>
+          <div class="math-gradient-rule">
+            Parameter Update: <code>\\theta_{t+1} = \\theta_t - \\eta \\cdot \\nabla_{\\theta} L</code> (with \\(\\eta = ${STATE.learningRate}\\))
+          </div>
+        `;
+      }
+    }
+
+
+    /* ==========================================================================
+       PART 7: TRAINING CURVES (Loss & Accuracy over Epochs)
+       ========================================================================== */
+
+    const curvesCanvas = document.getElementById('curves-canvas');
+    const curvesCtx = curvesCanvas.getContext('2d');
+    const statLoss = document.getElementById('stat-loss');
+    const statAcc = document.getElementById('stat-acc');
+    const epochCounter = document.getElementById('epoch-counter');
+
+    function renderCurves() {
+      const w = curvesCanvas.width;
+      const h = curvesCanvas.height;
+
+      curvesCtx.fillStyle = '#F1E9DA';
+      curvesCtx.fillRect(0, 0, w, h);
+
+      // Grid lines
+      curvesCtx.strokeStyle = 'rgba(138, 127, 110, 0.3)';
+      curvesCtx.lineWidth = 1;
+      curvesCtx.beginPath();
+      curvesCtx.moveTo(0, h * 0.25); curvesCtx.lineTo(w, h * 0.25);
+      curvesCtx.moveTo(0, h * 0.50); curvesCtx.lineTo(w, h * 0.50);
+      curvesCtx.moveTo(0, h * 0.75); curvesCtx.lineTo(w, h * 0.75);
+      curvesCtx.stroke();
+
+      if (STATE.historyLoss.length < 2) return;
+
+      const pointsCount = STATE.historyLoss.length;
+      const stepX = w / (pointsCount - 1);
+
+      // Max loss for scaling
+      const maxL = Math.max(1.2, Math.max(...STATE.historyLoss));
+
+      // 1. Draw Raw Loss Curve (Lighter Ember Orange, width 1.2 - shows natural SGD variance)
+      curvesCtx.strokeStyle = 'rgba(217, 86, 30, 0.40)';
+      curvesCtx.lineWidth = 1.2;
+      curvesCtx.beginPath();
+      for (let i = 0; i < pointsCount; i++) {
+        const x = i * stepX;
+        const normL = Math.min(1.0, STATE.historyLoss[i] / maxL);
+        const y = h - (normL * (h - 20) + 10);
+        if (i === 0) curvesCtx.moveTo(x, y);
+        else curvesCtx.lineTo(x, y);
+      }
+      curvesCtx.stroke();
+
+      // 2. Draw Smoothed Loss Curve (Thin solid Ember Orange #D9561E, EMA trendline)
+      const alpha = 0.25;
+      let smoothVal = STATE.historyLoss[0];
+      curvesCtx.strokeStyle = '#D9561E';
+      curvesCtx.lineWidth = 2.0;
+      curvesCtx.beginPath();
+      for (let i = 0; i < pointsCount; i++) {
+        smoothVal = alpha * STATE.historyLoss[i] + (1 - alpha) * smoothVal;
+        const x = i * stepX;
+        const normL = Math.min(1.0, smoothVal / maxL);
+        const y = h - (normL * (h - 20) + 10);
+        if (i === 0) curvesCtx.moveTo(x, y);
+        else curvesCtx.lineTo(x, y);
+      }
+      curvesCtx.stroke();
+
+      // 3. Draw Accuracy Curve (Moss Green #3F6B3A)
+      curvesCtx.strokeStyle = '#3F6B3A';
+      curvesCtx.lineWidth = 2.0;
+      curvesCtx.beginPath();
+      for (let i = 0; i < pointsCount; i++) {
+        const x = i * stepX;
+        const normA = STATE.historyAcc[i] / 100; // 0 to 1
+        const y = h - (normA * (h - 20) + 10);
+        if (i === 0) curvesCtx.moveTo(x, y);
+        else curvesCtx.lineTo(x, y);
+      }
+      curvesCtx.stroke();
+    }
+
+
+    /* ==========================================================================
+       PART 8: STEPPING & SYNCHRONIZED TRAINING ENGINE
+       ========================================================================== */
+
+    /**
+     * Advance strictly ONE phase in the training cycle:
+     * Phase 0 (FORWARD)  -> Phase 1 (LOSS)
+     * Phase 1 (LOSS)     -> Phase 2 (BACKWARD)
+     * Phase 2 (BACKWARD) -> Phase 3 (UPDATE)
+     * Phase 3 (UPDATE)   -> Advances sample / epoch -> Phase 0 (FORWARD)
+     */
+    function stepOnce() {
+      const sample = STATE.dataset[STATE.sampleIndex];
+
+      switch (STATE.phase) {
+        case 0: // FORWARD PASS
+          {
+            const fwd = nn.forwardSample(sample);
+            STATE.activePred = fwd.pred;
+            STATE.lastLoss = fwd.loss;
+            pulseProgress = 1.0;
+            STATE.phase = 1;
+            updateStatusTicker();
+          }
+          break;
+
+        case 1: // LOSS COMPUTATION
+          {
+            pulseProgress = 0.0;
+            STATE.phase = 2;
+            updateStatusTicker();
+          }
+          break;
+
+        case 2: // BACKWARD PASS (BACKPROP)
+          {
+            nn.backwardSample();
+            pulseProgress = 1.0;
+            STATE.phase = 3;
+            updateStatusTicker();
+          }
+          break;
+
+        case 3: // WEIGHT UPDATE
+          {
+            nn.applyGradients(STATE.learningRate);
+
+            // Redraw mini-maps on manual Step in update phase
+            if (!STATE.isPlaying) {
+              renderMiniMaps();
+            }
+
+            // Advance to next sample
+            STATE.sampleIndex++;
+            if (STATE.sampleIndex >= STATE.dataset.length) {
+              STATE.sampleIndex = 0;
+              STATE.epoch++;
+              // Record epoch metrics
+              const evalRes = nn.evaluate(STATE.dataset);
+              STATE.historyLoss.push(evalRes.loss);
+              STATE.historyAcc.push(evalRes.accuracy);
+              if (STATE.historyLoss.length > 50) {
+                STATE.historyLoss.shift();
+                STATE.historyAcc.shift();
+              }
+              statLoss.textContent = evalRes.loss.toFixed(3);
+              statAcc.textContent = `${evalRes.accuracy.toFixed(1)}%`;
+              epochCounter.textContent = `Epoch: ${STATE.epoch}`;
+              document.getElementById('accuracy-tag').textContent = `Accuracy: ${evalRes.accuracy.toFixed(1)}%`;
+              renderCurves();
+              renderMiniMaps(); // Redraw at the end of each epoch
+            }
+
+            pulseProgress = 0.0;
+            STATE.phase = 0;
+            updateStatusTicker();
+          }
+          break;
+      }
+
+      // Re-render components after step
+      renderDataField();
+      renderNetworkDiagram();
+      updateMathInspector();
+    }
+
+    /**
+     * Update Phase Pills and Ticker Text
+     */
+    function updateStatusTicker() {
+      const pills = [
+        document.getElementById('pill-forward'),
+        document.getElementById('pill-loss'),
+        document.getElementById('pill-backward'),
+        document.getElementById('pill-update')
+      ];
+
+      pills.forEach((p, idx) => {
+        if (idx === STATE.phase) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+
+      const netTag = document.getElementById('network-status-tag');
+      const phaseLabels = [
+        'Phase 1: Forward Pass (Signal Propagation)',
+        'Phase 2: Loss Assessment (Feeling Slope)',
+        'Phase 3: Backprop (Blame Assignment)',
+        'Phase 4: Gradient Update (Downhill Step)'
+      ];
+      netTag.textContent = phaseLabels[STATE.phase];
+
+      const tickerQuote = document.getElementById('ticker-quote');
+      if (STATE.mode === 'kid') {
+        const kidQuotes = [
+          "Signals are passing through connection volume knobs to make a guess...",
+          `How wrong am I? Loss score is ${STATE.lastLoss.toFixed(2)}. The hiker feels the steepness!`,
+          "Blame signals flow backwards: finding out who caused the error...",
+          "Nudging the knobs downhill! The line bends to fix mistakes."
+        ];
+        tickerQuote.textContent = `"${kidQuotes[STATE.phase]}"`;
+      } else if (STATE.mode === 'student') {
+        const studentQuotes = [
+          "Propagating activations: a[l] = f(W·a[l-1] + b)...",
+          `Evaluating BCE objective: L = -[y ln(ŷ) + (1-y)ln(1-ŷ)] = ${STATE.lastLoss.toFixed(3)}...`,
+          "Propagating error gradients: δ[l] = (W[l+1]^T δ[l+1]) ⊙ f'(z[l])...",
+          "Applying gradient descent: W ← W - η(∂L/∂W)..."
+        ];
+        tickerQuote.textContent = `"${studentQuotes[STATE.phase]}"`;
+      } else {
+        tickerQuote.textContent = `"${phaseLabels[STATE.phase]} | η=${STATE.learningRate} | Sample #${STATE.sampleIndex+1}/${STATE.dataset.length}"`;
+      }
+    }
+
+
+    /* ==========================================================================
+       PART 9: MAIN ANIMATION LOOP & SPEED SCALING
+       ========================================================================== */
+
+    let lastTickTime = 0;
+
+    function mainAnimationLoop(timestamp) {
+      if (!lastTickTime) lastTickTime = timestamp;
+      const dt = timestamp - lastTickTime;
+
+      if (STATE.isPlaying) {
+        // Speed scaling
+        // speedVal 1..100: at low speed, delay is 850ms per phase. At high speed, multiple steps per frame.
+        if (STATE.speedVal < 75) {
+          const delay = Math.max(30, (75 - STATE.speedVal) * 12);
+          if (dt > delay) {
+            stepOnce();
+            lastTickTime = timestamp;
+          }
+        } else {
+          // Fast / Turbo: perform several steps per frame
+          const stepsPerFrame = Math.floor(1 + (STATE.speedVal - 75) * 0.8);
+          for (let s = 0; s < stepsPerFrame; s++) {
+            stepOnce();
+          }
+          lastTickTime = timestamp;
+        }
+      }
+
+      // Smooth pulse animation during phases 0 & 2
+      if (STATE.phase === 0 || STATE.phase === 2) {
+        pulseProgress = (pulseProgress + 0.04) % 1.0;
+        renderPulses();
+      } else {
+        svgPulsesGroup.innerHTML = '';
+      }
+
+      animFrameId = requestAnimationFrame(mainAnimationLoop);
+    }
+
+
+    /* ==========================================================================
+       PART 10: USER CONTROLS, EVENTS & ACCESSIBILITY
+       ========================================================================== */
+
+    const btnStep = document.getElementById('btn-step');
+    const btnPlay = document.getElementById('btn-play');
+    const playText = document.getElementById('play-text');
+    const playIcon = document.getElementById('play-icon');
+    const btnReset = document.getElementById('btn-reset');
+    const speedSlider = document.getElementById('speed-slider');
+    const speedLabel = document.getElementById('speed-label');
+    const lrSlider = document.getElementById('lr-slider');
+    const lrVal = document.getElementById('lr-val');
+    const lrBadge = document.getElementById('lr-badge');
+    const hiddenLayersSelect = document.getElementById('hidden-layers-select');
+    const neuronsSelect = document.getElementById('neurons-select');
+    const actSelect = document.getElementById('act-select');
+
+    // Step Button
+    btnStep.addEventListener('click', () => {
+      if (STATE.isPlaying) togglePlay();
+      stepOnce();
+    });
+
+    // Spacebar Hotkey for Step
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+        if (STATE.isPlaying) togglePlay();
+        stepOnce();
+      }
+    });
+
+    // Play/Pause Button
+    function togglePlay() {
+      STATE.isPlaying = !STATE.isPlaying;
+      if (STATE.isPlaying) {
+        btnPlay.classList.add('playing');
+        playText.textContent = 'PAUSE';
+        playIcon.textContent = '⏸';
+      } else {
+        btnPlay.classList.remove('playing');
+        playText.textContent = 'PLAY';
+        playIcon.textContent = '▶';
+      }
+    }
+    btnPlay.addEventListener('click', togglePlay);
+
+    // Reset Button
+    function resetNetwork() {
+      const numHidden = STATE.hiddenLayers;
+      const neurons = STATE.neuronsPerLayer;
+      const layerSizes = (numHidden === 1) ? [2, neurons, 1] : [2, neurons, neurons, 1];
+
+      nn = new NeuralNetwork(layerSizes, STATE.activation);
+      STATE.sampleIndex = 0;
+      STATE.phase = 0;
+      STATE.epoch = 0;
+      STATE.historyLoss = [];
+      STATE.historyAcc = [];
+
+      // Initial forward pass
+      const evalInit = nn.evaluate(STATE.dataset);
+      STATE.historyLoss.push(evalInit.loss);
+      STATE.historyAcc.push(evalInit.accuracy);
+      statLoss.textContent = evalInit.loss.toFixed(3);
+      statAcc.textContent = `${evalInit.accuracy.toFixed(1)}%`;
+      document.getElementById('accuracy-tag').textContent = `Accuracy: ${evalInit.accuracy.toFixed(1)}%`;
+      epochCounter.textContent = 'Epoch: 0';
+
+      renderDataField();
+      renderNetworkDiagram();
+      renderCurves();
+      updateStatusTicker();
+      updateMathInspector();
+      initMiniMapGallery();
+      renderMiniMaps();
+    }
+    btnReset.addEventListener('click', resetNetwork);
+
+    // Speed Slider
+    speedSlider.addEventListener('input', (e) => {
+      STATE.speedVal = parseInt(e.target.value, 10);
+      if (STATE.speedVal < 30) speedLabel.textContent = 'Slow';
+      else if (STATE.speedVal < 70) speedLabel.textContent = 'Normal';
+      else if (STATE.speedVal < 90) speedLabel.textContent = 'Fast';
+      else speedLabel.textContent = 'Turbo';
+    });
+
+    // Learning Rate Slider
+    lrSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      STATE.learningRate = val;
+      lrVal.textContent = val.toFixed(2);
+
+      // Pedagogical warning for high/low learning rate
+      if (val >= 1.2) {
+        lrBadge.textContent = '⚠️ Too High! May Explode';
+        lrBadge.className = 'lr-badge warning';
+      } else if (val <= 0.04) {
+        lrBadge.textContent = '🐢 Slow Crawl';
+        lrBadge.className = 'lr-badge slow';
+      } else {
+        lrBadge.textContent = 'Balanced';
+        lrBadge.className = 'lr-badge';
+      }
+      updateMathInspector();
+    });
+
+    // Architecture Selectors
+    hiddenLayersSelect.addEventListener('change', (e) => {
+      STATE.hiddenLayers = parseInt(e.target.value, 10);
+      resetNetwork();
+    });
+    neuronsSelect.addEventListener('change', (e) => {
+      STATE.neuronsPerLayer = parseInt(e.target.value, 10);
+      resetNetwork();
+    });
+    actSelect.addEventListener('change', (e) => {
+      STATE.activation = e.target.value;
+      resetNetwork();
+    });
+
+    // Dataset Selectors
+    const datasetBtns = document.querySelectorAll('.dataset-btn');
+    const datasetNote = document.getElementById('dataset-note');
+
+    datasetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        datasetBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const dsKey = btn.getAttribute('data-ds');
+        STATE.currentDatasetKey = dsKey;
+        STATE.dataset = Datasets[dsKey]();
+        datasetNote.innerHTML = DatasetDescriptions[dsKey];
+        resetNetwork();
+      });
+    });
+
+    // Mode Toggle (Kid / Student / Engineer)
+    const btnModeKid = document.getElementById('btn-mode-kid');
+    const btnModeStudent = document.getElementById('btn-mode-student');
+    const btnModeEngineer = document.getElementById('btn-mode-engineer');
+
+    function setMode(newMode) {
+      STATE.mode = newMode;
+      [btnModeKid, btnModeStudent, btnModeEngineer].forEach(btn => {
+        if (btn.getAttribute('data-mode') === newMode) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      // Update Dictionary labels
+      const dictLoss = document.getElementById('dict-loss');
+      const dictGrad = document.getElementById('dict-grad');
+      const dictBack = document.getElementById('dict-back');
+      const dictLr = document.getElementById('dict-lr');
+
+      if (newMode === 'kid') {
+        dictLoss.textContent = 'This dot\'s loss = mistake on current dot; Loss on all dots = whole dataset score.';
+        dictGrad.textContent = 'Which way is steepest downhill.';
+        dictBack.textContent = 'Assigning blame for the mistake.';
+        dictLr.textContent = 'Size of the downhill step we take.';
+      } else if (newMode === 'student') {
+        dictLoss.textContent = 'Binary Cross-Entropy Loss: -ln(P_true)';
+        dictGrad.textContent = 'Vector of partial derivatives ∇L.';
+        dictBack.textContent = 'Applying chain rule backwards through layers.';
+        dictLr.textContent = 'Step scalar η in parameter update.';
+      } else {
+        dictLoss.textContent = 'Objective L(θ) = -Σ [y_i ln(ŷ_i) + (1-y_i)ln(1-ŷ_i)]';
+        dictGrad.textContent = 'Gradient vector ∂L/∂W and ∂L/∂b.';
+        dictBack.textContent = 'Reverse-mode automatic differentiation.';
+        dictLr.textContent = 'First-order optimization hyperparameter η.';
+      }
+
+      // Update Mini-map mode text
+      const minimapKidLabel = document.getElementById('minimap-kid-label');
+      const minimapEqLabel = document.getElementById('minimap-eq-label');
+      if (minimapKidLabel && minimapEqLabel) {
+        if (newMode === 'kid') {
+          minimapKidLabel.style.display = 'block';
+          minimapEqLabel.style.display = 'none';
+        } else {
+          minimapKidLabel.style.display = 'none';
+          minimapEqLabel.style.display = 'block';
+          minimapEqLabel.innerHTML = '<em>Hover a neuron mini-map to inspect its linear projection plane and activation equation.</em>';
+        }
+      }
+
+      // Update Curves SGD Note visibility
+      const curvesSgdNote = document.getElementById('curves-sgd-note');
+      if (curvesSgdNote) {
+        curvesSgdNote.style.display = (newMode === 'kid') ? 'none' : 'block';
+      }
+
+      updateStatusTicker();
+      updateMathInspector();
+      renderNetworkDiagram();
+    }
+
+    btnModeKid.addEventListener('click', () => setMode('kid'));
+    btnModeStudent.addEventListener('click', () => setMode('student'));
+    btnModeEngineer.addEventListener('click', () => setMode('engineer'));
+
+
+    /* ==========================================================================
+       PART 11: GUIDED INTRO WALKTHROUGH (4 to 5 Steps)
+       ========================================================================== */
+
+    const tourBackdrop = document.getElementById('tour-backdrop');
+    const btnOpenTour = document.getElementById('btn-open-tour');
+    const tourBadge = document.getElementById('tour-badge');
+    const tourHeading = document.getElementById('tour-heading');
+    const tourText = document.getElementById('tour-text');
+    const tourDots = document.getElementById('tour-dots');
+    const tourPrev = document.getElementById('tour-prev');
+    const tourNext = document.getElementById('tour-next');
+
+    const tourSteps = [
+      {
+        badge: "Step 1 of 5: The Mountain & The Hiker",
+        heading: "The Blindfolded Hiker",
+        text: "Welcome to Neural Lab! Imagine you are a blindfolded hiker on a foggy mountain trying to find the lowest valley. In our world, the mountain is the 'How Wrong Am I' score (Loss). We want this score to be as close to zero as possible!"
+      },
+      {
+        badge: "Step 2 of 5: Forward Pass (The Guess)",
+        heading: "Phase 1: Whispering Dials",
+        text: "When a data point arrives (x₁, x₂), it sends signals through connection dials (weights). Each neuron listens to its incoming connections, multiplies them, adds them up, and fires an ochre pulse forward to make a final guess (ŷ)."
+      },
+      {
+        badge: "Step 3 of 5: Loss Assessment",
+        heading: "Phase 2: Feeling the Slope",
+        text: "The network compares its guess to the true target. Was it right or wrong? The difference gives us our Loss score. It tells the blindfolded hiker whether the ground beneath their feet is steep or flat."
+      },
+      {
+        badge: "Step 4 of 5: Backpropagation (Blame)",
+        heading: "Phase 3: Who is to Blame?",
+        text: "Now dark ink pulses travel BACKWARDS through the network! Each neuron and connection asks: 'Did I contribute to this mistake?' Connections that caused the error receive a high blame signal (gradient)."
+      },
+      {
+        badge: "Step 5 of 5: Gradient Update",
+        heading: "Phase 4: Taking the Downhill Step",
+        text: "Every dial takes a careful step downhill, shrinking its connection if it made a mistake, or boosting it if it helped. Watch the decision boundary bend to separate the ember circles from the moss triangles! Click STEP to inspect phase-by-phase, or hit PLAY to watch it learn!"
+      }
+    ];
+
+    function showTourStep(idx) {
+      STATE.tourStep = idx;
+      const s = tourSteps[idx];
+      tourBadge.textContent = s.badge;
+      tourHeading.textContent = s.heading;
+      tourText.textContent = s.text;
+
+      tourPrev.style.visibility = (idx === 0) ? 'hidden' : 'visible';
+      tourNext.textContent = (idx === tourSteps.length - 1) ? 'Got It! Start Experimenting 🚀' : 'Next Step →';
+
+      // Dot indicator
+      let dots = '';
+      for (let i = 0; i < tourSteps.length; i++) {
+        dots += (i === idx) ? '● ' : '○ ';
+      }
+      tourDots.textContent = dots.trim();
+    }
+
+    btnOpenTour.addEventListener('click', () => {
+      showTourStep(0);
+      tourBackdrop.style.display = 'flex';
+    });
+
+    tourPrev.addEventListener('click', () => {
+      if (STATE.tourStep > 0) showTourStep(STATE.tourStep - 1);
+    });
+
+    tourNext.addEventListener('click', () => {
+      if (STATE.tourStep < tourSteps.length - 1) {
+        showTourStep(STATE.tourStep + 1);
+      } else {
+        tourBackdrop.style.display = 'none';
+      }
+    });
+
+    tourBackdrop.addEventListener('click', (e) => {
+      if (e.target === tourBackdrop) tourBackdrop.style.display = 'none';
+    });
+
+
+    /* ==========================================================================
+       PART 12: INITIALIZATION
+       ========================================================================== */
+
+    function init() {
+      try {
+        STATE.dataset = Datasets.circle();
+        resetNetwork();
+        setMode('kid');
+        requestAnimationFrame(mainAnimationLoop);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    }
+
+    // Launch safely whether DOM is still loading or already loaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+  </script>
+</body>
+</html>
